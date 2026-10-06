@@ -47,6 +47,27 @@ apps:
       LOG_LEVEL: debug
       SNAP_PYTHON: python3
 
+  ubuntu-desktop-bootstrap-installer:
+    command: bin/ubuntu_bootstrap --try-or-install
+    command-chain: [bin/launcher]
+    daemon: simple
+    daemon-scope: user
+    install-mode: disable
+    restart-condition: never
+    environment:
+      APPORT_DATA_DIR_ORIG: $APPORT_DATA_DIR
+      APPORT_DATA_DIR: $SNAP/usr/share/apport
+      PATH_ORIG: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+      PATH: $SNAP/usr/bin:$SNAP/bin:$PATH
+      PYTHON_ORIG: $PYTHON
+      PYTHONPATH_ORIG: $PYTHONPATH
+      LIBGL_DRIVERS_PATH: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/dri
+      GIO_MODULE_DIR: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/gio/modules
+      LD_LIBRARY_PATH: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR
+      LIVE_RUN: 1
+      LOG_LEVEL: debug
+      SNAP_PYTHON: python3
+
   # Debug tools for Subiquity
   probert:
     command: bin/subiquity/bin/subiquity-cmd $SNAP/usr/bin/python3.12 $SNAP/bin/probert
