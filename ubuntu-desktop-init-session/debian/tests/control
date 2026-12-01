@@ -1,0 +1,3 @@
+Tests: package
+Depends: @, systemd
+Restrictions: needs-root, allow-stderr

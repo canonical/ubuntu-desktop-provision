@@ -1,0 +1,12 @@
+# Debian build output
+*.deb
+*.changes
+*.buildinfo
+*.dsc
+debian/files
+debian/*.substvars
+debian/*.debhelper
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/ubuntu-desktop-init-session/
+/data/usr/share/ubuntu-desktop-init-session/gnome-initial-setup
