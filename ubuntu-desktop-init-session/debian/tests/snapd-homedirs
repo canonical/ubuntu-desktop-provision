@@ -1,0 +1,106 @@
+#!/bin/sh
+set -eu
+
+script=${SCRIPT:-/usr/libexec/ubuntu-desktop-init-session/set-homedirs}
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+fake=$tmp/bin
+state=$tmp/state
+mkdir "$fake"
+
+cat >"$fake/snap" <<'EOF'
+#!/bin/sh
+set -eu
+case "$1 $2 $3" in
+    "get system homedirs")
+        if [ ! -f "$SNAP_VALUE" ]; then
+            echo 'error: snap "core" has no "homedirs" configuration option' >&2
+            exit 1
+        fi
+        cat "$SNAP_VALUE"
+        ;;
+    "set system homedirs="*)
+        printf '%s\n' "${3#homedirs=}" > "$SNAP_VALUE"
+        printf '%s\n' set >> "$SNAP_CALLS"
+        ;;
+    *) exit 2 ;;
+esac
+EOF
+chmod 755 "$fake/snap"
+export PATH="$fake:$PATH"
+export SNAP_VALUE=$tmp/value SNAP_CALLS=$tmp/calls
+export UBUNTU_DESKTOP_INIT_SESSION_STATE_DIR=$state
+
+run_case() {
+    rm -f "$SNAP_VALUE" "$SNAP_CALLS"
+    rm -rf "$state"
+    if [ "$1" != UNSET ]; then
+        printf '%s\n' "$1" > "$SNAP_VALUE"
+    fi
+    "$script"
+    test -e "$state/homedirs-set"
+    test "$(cat "$SNAP_VALUE")" = "$2"
+}
+
+# Empty and unset values are both accepted and set to the required path.
+run_case '' /run/gdm3/home
+run_case UNSET /run/gdm3/home
+rm -f "$SNAP_VALUE"
+"$script"
+test "$(cat "$SNAP_VALUE")" = /run/gdm3/home
+
+run_case /home,/srv /home,/srv,/run/gdm3/home
+run_case /run/gdm3/home /run/gdm3/home
+test ! -e "$SNAP_CALLS"
+run_case /run/gdm3/homex /run/gdm3/homex,/run/gdm3/home
+
+# Other snapd failures must be reported without attempting snap set.
+cat >"$fake/snap" <<'EOF'
+#!/bin/sh
+set -eu
+case "$1 $2 $3" in
+    "get system homedirs")
+        echo 'error: snapd is unavailable' >&2
+        exit 1
+        ;;
+    "set system homedirs="*)
+        printf '%s\n' set >> "$SNAP_CALLS"
+        exit 1
+        ;;
+    *) exit 2 ;;
+esac
+EOF
+chmod 755 "$fake/snap"
+rm -f "$SNAP_CALLS"
+if "$script"; then
+    echo "unexpectedly accepted snap get failure" >&2
+    exit 1
+fi
+test ! -e "$SNAP_CALLS"
+
+# Globs in existing entries are literal path data, not pathname patterns.
+cat >"$fake/snap" <<'EOF'
+#!/bin/sh
+set -eu
+case "$1 $2 $3" in
+    "get system homedirs") printf '%s\n' '/run/gdm3/home/*' ;;
+    "set system homedirs="*) printf '%s\n' "${3#homedirs=}" > "$SNAP_VALUE"; printf '%s\n' set >> "$SNAP_CALLS" ;;
+    *) exit 2 ;;
+esac
+EOF
+chmod 755 "$fake/snap"
+rm -f "$SNAP_VALUE" "$SNAP_CALLS"
+rm -rf "$state"
+"$script"
+test "$(cat "$SNAP_VALUE")" = '/run/gdm3/home/*,/run/gdm3/home'
+
+# A marker makes the unit's negative condition false; no merge is attempted.
+test -e "$state/homedirs-set"
+systemd-analyze condition ConditionPathExists=!$state/homedirs-set 2>&1 |
+    grep -Fq 'Conditions failed.'
+
+test -f /usr/lib/tmpfiles.d/ubuntu-desktop-init-session.conf
+test -d /run/gdm3/home || systemd-tmpfiles --create
+test -d /run/gdm3/home
+systemd-analyze verify /lib/systemd/system/ubuntu-desktop-init-session-homedirs.service
+echo OK

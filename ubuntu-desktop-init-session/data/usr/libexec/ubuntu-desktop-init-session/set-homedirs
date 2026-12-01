@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+
+state_dir=${UBUNTU_DESKTOP_INIT_SESSION_STATE_DIR:-/var/lib/ubuntu-desktop-init-session}
+marker=$state_dir/homedirs-set
+home=/run/gdm3/home
+
+if ! command -v snap >/dev/null; then
+    echo "ubuntu-desktop-init-session: snap command not found" >&2
+    exit 1
+fi
+
+# snap get fails when the option is unset; treat that as empty. Other failures
+# are reported without attempting to change snapd's configuration.
+snap_error=$(mktemp)
+trap 'rm -f "$snap_error"' EXIT
+if ! current=$(snap get system homedirs 2>"$snap_error"); then
+    if grep -Fq 'has no "homedirs" configuration option' "$snap_error"; then
+        current=
+    else
+        cat "$snap_error" >&2
+        echo "ubuntu-desktop-init-session: unable to read snapd homedirs" >&2
+        exit 1
+    fi
+fi
+
+old_ifs=$IFS
+IFS=,
+found=false
+set -f
+for entry in $current; do
+    if [ "$entry" = "$home" ]; then
+        found=true
+        break
+    fi
+done
+set +f
+IFS=$old_ifs
+
+if [ "$found" = false ]; then
+    if [ -n "$current" ]; then
+        merged=$current,$home
+    else
+        merged=$home
+    fi
+    if ! snap set system homedirs="$merged"; then
+        echo "ubuntu-desktop-init-session: unable to set snapd homedirs" >&2
+        exit 1
+    fi
+fi
+
+if ! mkdir -p "$state_dir" || ! touch "$marker"; then
+    echo "ubuntu-desktop-init-session: unable to write homedirs marker" >&2
+    exit 1
+fi

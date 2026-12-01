@@ -1,0 +1,13 @@
+[Unit]
+Description=Configure snapd homedirs for Ubuntu Desktop first-boot setup
+Wants=snapd.seeded.service systemd-tmpfiles-setup.service
+After=snapd.seeded.service systemd-tmpfiles-setup.service
+Before=gdm.service
+ConditionPathExists=!/var/lib/ubuntu-desktop-init-session/homedirs-set
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/ubuntu-desktop-init-session/set-homedirs
+
+[Install]
+WantedBy=graphical.target
