@@ -1,0 +1,87 @@
+#!/bin/sh
+set -eu
+
+launch=/usr/libexec/ubuntu-desktop-init-session/launch
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+make_snap()
+{
+	cat >"$1" <<'EOF'
+#!/bin/sh
+test "$DBUS_SESSION_BUS_ADDRESS" = unix:path="$XDG_RUNTIME_DIR/bus"
+python3 - "$HOME/desktop-provision/init.socket" <<'PY'
+import socket
+import sys
+
+client = socket.socket(socket.AF_UNIX)
+client.connect(sys.argv[1])
+PY
+exit 0
+EOF
+	chmod 755 "$1"
+}
+
+make_provd()
+{
+	cat >"$1" <<'EOF'
+#!/bin/sh
+exec python3 - "$HOME/desktop-provision/init.socket" <<'PY'
+import socket
+import sys
+
+server = socket.socket(socket.AF_UNIX)
+server.bind(sys.argv[1])
+server.listen(1)
+server.accept()
+PY
+EOF
+	chmod 755 "$1"
+}
+
+runtime=$tmp/runtime
+mkdir -p "$runtime"
+make_provd "$tmp/provd-ok"
+make_snap "$tmp/snap-ok"
+home=$tmp/home-ok
+mkdir -p "$home"
+HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok UDIS_SNAP=$tmp/snap-ok \
+	UDIS_WAIT_SECONDS=2 "$launch"
+test -d "$home/desktop-provision"
+test -d "$home/.cache"
+
+cat >"$tmp/provd-dead" <<'EOF'
+#!/bin/sh
+exit 0
+EOF
+chmod 755 "$tmp/provd-dead"
+home=$tmp/home-dead
+mkdir -p "$home"
+if HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-dead UDIS_SNAP=$tmp/snap-ok \
+	UDIS_WAIT_SECONDS=2 "$launch"; then
+	echo "launcher accepted a dead provd" >&2
+	exit 1
+fi
+
+cat >"$tmp/provd-silent" <<'EOF'
+#!/bin/sh
+while :; do sleep 1; done
+EOF
+chmod 755 "$tmp/provd-silent"
+home=$tmp/home-timeout
+mkdir -p "$home"
+if HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-silent UDIS_SNAP=$tmp/snap-ok \
+	UDIS_WAIT_SECONDS=1 "$launch"; then
+	echo "launcher did not time out" >&2
+	exit 1
+fi
+
+home=$tmp/home-nosnap
+mkdir -p "$home"
+if HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-silent UDIS_SNAP=$tmp/not-a-snap \
+	UDIS_WAIT_SECONDS=1 "$launch"; then
+	echo "launcher accepted a missing snap" >&2
+	exit 1
+fi
+
+echo OK

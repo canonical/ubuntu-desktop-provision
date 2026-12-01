@@ -1,0 +1,15 @@
+[Unit]
+Description=Ubuntu Desktop first-boot setup
+RefuseManualStart=yes
+RefuseManualStop=yes
+BindsTo=gnome-session.target
+After=gnome-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/ubuntu-desktop-init-session/launch
+ExecStopPost=-/usr/libexec/gnome-session-ctl --shutdown
+Restart=no
+# Since 24.10 systemd's high fd limit makes pkexec and similar tools slow
+# while they close fds. GIS's wrapper set the same limit.
+LimitNOFILE=4096

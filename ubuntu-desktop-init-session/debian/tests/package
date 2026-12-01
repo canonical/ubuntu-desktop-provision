@@ -6,6 +6,8 @@ pkg=ubuntu-desktop-init-session
 for f in \
     /usr/share/gnome-session/sessions/gnome-initial-setup.session \
     /usr/lib/systemd/user/gnome-session@gnome-initial-setup.target.d/session.conf \
+    /usr/lib/systemd/user/gnome-initial-setup.service \
+    /usr/libexec/ubuntu-desktop-init-session/launch \
     /usr/share/gnome-shell/modes/initial-setup.json \
     /usr/lib/sysusers.d/$pkg.conf \
     /usr/share/polkit-1/rules.d/20-$pkg.rules \
@@ -14,15 +16,19 @@ for f in \
 do
     test -f "$f" || { echo "missing: $f"; exit 1; }
 done
+test -x /usr/libexec/ubuntu-desktop-init-session/launch
 
 systemd-sysusers
 getent group gnome-initial-setup
+XDG_RUNTIME_DIR=$(mktemp -d) systemd-analyze verify --user /usr/lib/systemd/user/gnome-initial-setup.service
 
 dpkg --remove "$pkg"
 dpkg-query -W -f='${Status}\n' "$pkg" 2>/dev/null | grep -Fxq 'unknown ok not-installed'
 for f in \
     /usr/share/gnome-session/sessions/gnome-initial-setup.session \
     /usr/lib/systemd/user/gnome-session@gnome-initial-setup.target.d/session.conf \
+    /usr/lib/systemd/user/gnome-initial-setup.service \
+    /usr/libexec/ubuntu-desktop-init-session/launch \
     /usr/share/gnome-shell/modes/initial-setup.json \
     /usr/lib/sysusers.d/$pkg.conf \
     /usr/share/polkit-1/rules.d/20-$pkg.rules \
