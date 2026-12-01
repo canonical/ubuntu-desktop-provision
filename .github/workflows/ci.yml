@@ -297,6 +297,30 @@ jobs:
           path: /tmp/coverage.out
           key: ${{ github.sha }}-go-test-coverage
 
+  ubuntu-desktop-init-session:
+    name: "ubuntu-desktop-init-session: Build and autopkgtest"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install packaging and autopkgtest dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autopkgtest
+          sudo apt-get build-dep -y ./ubuntu-desktop-init-session
+
+      - name: Build package
+        run: dpkg-buildpackage -us -uc -b
+        working-directory: ubuntu-desktop-init-session
+
+      - name: Run container autopkgtests
+        run: |
+          sudo apt-get install -y podman
+          autopkgtest-build-podman --vendor ubuntu --release devel
+          autopkgtest ../ubuntu-desktop-init-session_*.deb . \
+            -- podman autopkgtest/ubuntu:devel
+        working-directory: ubuntu-desktop-init-session
+
   tics-coverage:
     name: Convert and upload coverage reports for TiCS
     if: github.event_name == 'push'
