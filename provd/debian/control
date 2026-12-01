@@ -18,8 +18,8 @@ Rules-Requires-Root: no
 
 Package: provd
 Architecture: any
-Pre-Depends: gnome-initial-setup
-Depends: ${misc:Depends},
+Depends: ubuntu-desktop-init-session (>= 0.1),
+         ${misc:Depends},
          ${shlibs:Depends},
 Description: Ubuntu init backend
  Backend service used by Ubuntu init to

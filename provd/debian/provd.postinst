@@ -4,25 +4,13 @@ set -e
 
 case "$1" in
     configure)
-        # Create the provd user and group if they aren't already there
-        if ! getent passwd provd >/dev/null; then
-            adduser --system --group --force-badname --quiet \
-                --home /run/provd/ --no-create-home \
-                --shell /bin/false \
-                provd
+        # Remove the system user left by versions before 0.1.6.
+        if [ -n "$2" ] && dpkg --compare-versions "$2" lt 0.1.6; then
+            deluser --system provd || true
         fi
-
-        # Set ownership and permissions for launch-desktop-provision-init.sh
-        # GDM allocates the gnome-initial-setup user dynamically, but the group is permanent
-        chown root:gnome-initial-setup /usr/libexec/launch-desktop-provision-init
-        chmod 750 /usr/libexec/launch-desktop-provision-init
-
-        # Set ownership and permissions for bin's
-        chown root:provd /usr/libexec/provd
         ;;
 esac
 
 #DEBHELPER#
 
 exit 0
-
