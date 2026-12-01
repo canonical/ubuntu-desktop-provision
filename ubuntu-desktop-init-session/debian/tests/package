@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+pkg=ubuntu-desktop-init-session
+
+for f in \
+    /usr/share/gnome-session/sessions/gnome-initial-setup.session \
+    /usr/lib/systemd/user/gnome-session@gnome-initial-setup.target.d/session.conf \
+    /usr/share/gnome-shell/modes/initial-setup.json \
+    /usr/lib/sysusers.d/$pkg.conf \
+    /usr/share/polkit-1/rules.d/20-$pkg.rules \
+    /usr/share/dconf/profile/gnome-initial-setup \
+    /usr/share/$pkg/gnome-initial-setup
+do
+    test -f "$f" || { echo "missing: $f"; exit 1; }
+done
+
+systemd-sysusers
+getent group gnome-initial-setup
+
+dpkg --remove "$pkg"
+dpkg-query -W -f='${Status}\n' "$pkg" 2>/dev/null | grep -Fxq 'unknown ok not-installed'
+for f in \
+    /usr/share/gnome-session/sessions/gnome-initial-setup.session \
+    /usr/lib/systemd/user/gnome-session@gnome-initial-setup.target.d/session.conf \
+    /usr/share/gnome-shell/modes/initial-setup.json \
+    /usr/lib/sysusers.d/$pkg.conf \
+    /usr/share/polkit-1/rules.d/20-$pkg.rules \
+    /usr/share/dconf/profile/gnome-initial-setup \
+    /usr/share/$pkg/gnome-initial-setup
+do
+    test ! -e "$f" || { echo "shipped file remains: $f"; exit 1; }
+done
+echo OK

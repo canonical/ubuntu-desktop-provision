@@ -1,0 +1,5 @@
+ubuntu-desktop-init-session (0.1) UNRELEASED; urgency=medium
+
+  * Add the GDM initial-setup session for Ubuntu Desktop first boot.
+
+ -- Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>  Tue, 01 Dec 2026 00:00:00 +0000
