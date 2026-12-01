@@ -2,6 +2,10 @@ Tests: package
 Depends: @, systemd
 Restrictions: needs-root, allow-stderr
 
+Tests: snapd-homedirs
+Depends: @, systemd
+Restrictions: needs-root, allow-stderr
+
 Tests: launcher
 Depends: @, python3
 Restrictions: allow-stderr
