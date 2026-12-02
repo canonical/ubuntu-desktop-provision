@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   flutter-analyze:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,7 +30,7 @@ jobs:
       - run: melos analyze --fatal-infos
 
   bootstrap:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         target:
@@ -62,7 +62,7 @@ jobs:
           SUBIQUITY_REPLAY_TIMESCALE: 100
 
   flutter-format:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -73,7 +73,7 @@ jobs:
       - run: melos format:exclude
 
   init-e2e:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -112,7 +112,7 @@ jobs:
         working-directory: apps/ubuntu_init
 
   init:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         target:
@@ -133,7 +133,7 @@ jobs:
         working-directory: apps/ubuntu_init
 
   flutter-mocks:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       pull-requests: write
@@ -159,7 +159,7 @@ jobs:
           delete-branch: true
 
   subiquity-types:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -174,7 +174,7 @@ jobs:
         run: ./.github/scripts/check-outdated-files.sh
 
   l10n:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       pull-requests: write
@@ -200,7 +200,7 @@ jobs:
           delete-branch: true
 
   flutter-tests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -234,7 +234,7 @@ jobs:
 
   go-sanity:
     name: "Go: Code sanity"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: canonical/desktop-engineering/gh-actions/common/dpkg-install-speedup@main
       - name: Install dependencies
@@ -257,7 +257,7 @@ jobs:
 
   go-tests:
     name: "Go: Tests"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: canonical/desktop-engineering/gh-actions/common/dpkg-install-speedup@main
       - name: Install dependencies
@@ -300,7 +300,7 @@ jobs:
   tics-coverage:
     name: Convert and upload coverage reports for TiCS
     if: github.event_name == 'push'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs:
       - flutter-tests
       - go-tests
