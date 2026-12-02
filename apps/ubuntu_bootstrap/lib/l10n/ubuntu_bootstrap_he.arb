@@ -520,7 +520,7 @@
     "autoinstallValidationErrorMessage": "יש איזו בעיה עם קובץ ההתקנה האוטומטית (autoinstall) שסופק.",
     "passphraseTypePageBodyAuthRequired": "הצפנה בגיבוי חומרה דורשת אבטחה נוספת במחשב הזה.",
     "tpmActionErrorKindAddonDriversPresent": "מנהלי התקני תוספים קיימים.",
-    "tpmActionErrorKindNoHardwareRootOfTrust": "",
+    "tpmActionErrorKindNoHardwareRootOfTrust": "במחשב זה חסרה תכונת אבטחה נדרשת (שורש אמון חומרתי).",
     "stepIndicatorLabel": "שלב {CURRENT_STEP} מתוך {TOTAL_STEPS}",
     "@stepIndicatorLabel": {
         "placeholders": {
