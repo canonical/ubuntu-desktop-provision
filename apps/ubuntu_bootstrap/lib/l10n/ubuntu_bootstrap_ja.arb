@@ -452,7 +452,7 @@
     "recoveryKeyExceptionDisallowedPathBody": "USBメモリーなど別の場所に保存するか、他の方法にしてください。",
     "recoveryKeyFilePickerTitle": "リカバリーキーファイルの保存",
     "recoveryKeyFilePickerFilter": "テキストファイル",
-    "landscapeMagicAttachInstructions": "QRコードをスキャンするか、 <a href=\"https://{url}\">{url}</a> にあるコードを入力してください",
+    "landscapeMagicAttachInstructions": "QRコードをスキャンするか、<a href=\"https://{url}\">{url}</a> で以下のコードを入力してください",
     "@landscapeMagicAttachInstructions": {
         "placeholders": {
             "url": {
