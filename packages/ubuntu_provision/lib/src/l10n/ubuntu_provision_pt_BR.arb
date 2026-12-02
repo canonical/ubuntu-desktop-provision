@@ -79,7 +79,7 @@
     "networkNoneOption": "Não quero conectar à internet neste momento",
     "accessibilityPageHeader": "Acessibilidade para {DISTRO}",
     "accessibilityPageTitle": "Acessibilidade",
-    "accessibilityPageBody": "Personalize {DISTRO} para suas necessidades antes de se estabelecer. Você pode mudá-las nas configurações posteriormente.",
+    "accessibilityPageBody": "Personalize {DISTRO} de acordo com suas necessidades antes de configurar. Você pode mudá-las mais tarde no aplicativo Configurações.",
     "accessibilitySeeingLabel": "Visualização",
     "accessibilityTypingLabel": "Digitação",
     "accessibilityReduceAnimationLabel": "Reduzir a animação",
@@ -121,9 +121,9 @@
     "networkWifiSignalOk": "Sinal OK",
     "networkWifiSignalGood": "Sinal bom",
     "networkWifiSignalExcellent": "Sinal excelente",
-    "networkWifiOpenNetwork": "Abrir conexão de rede",
+    "networkWifiOpenNetwork": "Rede aberta",
     "networkWifiSecureNetwork": "Conexão de rede segura",
     "networkWifiConnecting": "Conectando…",
     "networkWifiConnected": "Conectado",
-    "logViewSemanticLabel": "Relatório"
+    "logViewSemanticLabel": "Registro"
 }
