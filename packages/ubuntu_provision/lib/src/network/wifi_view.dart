@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -113,8 +114,11 @@ class _WifiViewState extends ConsumerState<WifiView> {
   }
 }
 
-final wifiDeviceProvider = Provider.family<WifiDevice, int>(
-  (ref, index) => ref.watch(wifiModelProvider).devices[index],
+final wifiDeviceProvider = Provider.family<WifiDevice?, String>(
+  (ref, hwAddress) => ref
+      .watch(wifiModelProvider)
+      .devices
+      .firstWhereOrNull((device) => device.hwAddress == hwAddress),
 );
 
 class WifiListView extends ConsumerWidget {
@@ -130,6 +134,7 @@ class WifiListView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final model = ref.watch(wifiModelProvider);
+    final devices = model.devices;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxHeight: 200),
@@ -143,13 +148,14 @@ class WifiListView extends ConsumerWidget {
                   tabFocusNode?.requestFocus(),
             },
             child: ListView.builder(
-              itemCount: model.devices.length,
+              itemCount: devices.length,
               itemBuilder: (context, index) {
+                final device = devices[index];
                 return WifiListTile(
-                  key: ValueKey(index),
-                  selected: model.isSelectedDevice(model.devices[index]),
-                  showDevice: model.devices.length > 1,
-                  deviceIndex: index,
+                  key: ValueKey(device.hwAddress),
+                  selected: model.isSelectedDevice(device),
+                  showDevice: devices.length > 1,
+                  deviceId: device.hwAddress,
                   onSelected: (device, accessPoint) {
                     model.selectDevice(device);
                     onSelected(device, accessPoint);
@@ -168,7 +174,7 @@ class WifiListTile extends ConsumerWidget {
   const WifiListTile({
     required this.selected,
     required this.onSelected,
-    required this.deviceIndex,
+    required this.deviceId,
     this.showDevice = true,
     super.key,
   });
@@ -176,7 +182,9 @@ class WifiListTile extends ConsumerWidget {
   final bool selected;
   final OnWifiSelected onSelected;
   final bool showDevice;
-  final int deviceIndex;
+
+  /// The [WifiDevice.hwAddress] of the device shown by this tile.
+  final String deviceId;
 
   Widget _leadingIcon(
     AccessPoint accessPoint,
@@ -207,7 +215,9 @@ class WifiListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final device = ref.watch(wifiDeviceProvider(deviceIndex));
+    final device = ref.watch(wifiDeviceProvider(deviceId));
+    if (device == null) return const SizedBox.shrink();
+
     final lang = NetworkLocalizations.of(context);
     final textColor = Theme.of(context).textTheme.titleMedium!.color;
     final iconSize = IconTheme.of(context).size;

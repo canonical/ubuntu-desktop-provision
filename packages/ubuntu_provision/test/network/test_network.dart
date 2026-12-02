@@ -56,6 +56,7 @@ Widget buildNetworkPage({
 
   final wifiDevice = MockWifiDevice();
   when(wifiDevice.model).thenReturn('model');
+  when(wifiDevice.hwAddress).thenReturn('aa:aa');
   when(wifiDevice.isAvailable).thenReturn(true);
   when(wifiDevice.isConnecting).thenReturn(false);
   when(wifiDevice.scanning).thenReturn(false);
