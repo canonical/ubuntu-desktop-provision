@@ -300,7 +300,7 @@
     "recoveryKeyInfoHeader": "Vi eble perdos ĉiom da viaj datumoj sen restaŭra ŝlosilo",
     "recoveryKeyInfoBody": "Akiru restaŭran ŝlosilon tuj post unua saluto al {distro}, kaj konservu ĝin ie sekure.",
     "recoveryKeyConfirmation": "Mi konservis mian restaŭran ŝlosilon en sekura loko",
-    "recoveryKeyStorageAdvice": "Vi devos provizi ĉi tiun restaŭran ŝlosilon, se ĉifrado malsukcesas dum starto. Se la ŝlosilo mankos, vi perdos ĉiom da viaj datumoj. Konservu ĝin en sekura loko kiel ekzemple pasvortadministrilo.",
+    "recoveryKeyStorageAdvice": "Vi devos provizi ĉi tiun restaŭran ŝlosilon, se malĉifrado malsukcesas dum starto. Se la ŝlosilo mankos, vi perdos ĉiom da viaj datumoj. Konservu ĝin en sekura loko kiel ekzemple pasvortadministrilo.",
     "landscapeDomainHeader": "Tajpu nomregnon de Landscape (plene kvalifikitan nomregnon)",
     "landscapeDomainTextField": "Nomregno Landscape (plene kvalifikita nomregno)",
     "landscapeDomainNoInternetTitleWarning": "Konektu al Interreto por daŭrigi",
