@@ -61,7 +61,7 @@
     },
     "localeHeader": "Изберете јазик:",
     "identityPageTitle": "Создајте сметка",
-    "identityAutoLogin": "Најави автоматски",
+    "identityAutoLogin": "Најави се автоматски",
     "identityRequirePassword": "Барај лозинка за најавување",
     "identityRealNameLabel": "Вашето име",
     "identityRealNameRequired": "Името е задолжително",
