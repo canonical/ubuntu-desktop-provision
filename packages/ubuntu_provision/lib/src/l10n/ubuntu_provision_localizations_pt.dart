@@ -430,7 +430,7 @@ class UbuntuProvisionLocalizationsPtBr extends UbuntuProvisionLocalizationsPt {
 
   @override
   String accessibilityPageBody(String DISTRO) {
-    return 'Personalize $DISTRO para suas necessidades antes de se estabelecer. Você pode mudá-las nas configurações do sistema posteriormente.';
+    return 'Personalize $DISTRO de acordo com suas necessidades antes de configurar. Você pode mudá-las mais tarde no aplicativo Configurações.';
   }
 
   @override
@@ -480,7 +480,7 @@ class UbuntuProvisionLocalizationsPtBr extends UbuntuProvisionLocalizationsPt {
 
   @override
   String get errorPageUnexpected =>
-      'Pedimos desculpas, mas não temos certeza qual é o erro. Você pode tentar reiniciar seu computador e iniciar o processo de instalação novamente. Você também pode <a>reportar o problema</a>.';
+      'Sinto muito, mas não temos certeza qual é o erro. Você pode tentar reiniciar seu computador e iniciar o processo de instalação novamente. Você também pode <a>reportar o problema</a>.';
 
   @override
   String errorPageUbuntuBug(String SNAP) {
@@ -492,6 +492,9 @@ class UbuntuProvisionLocalizationsPtBr extends UbuntuProvisionLocalizationsPt {
 
   @override
   String get errorPageHideLog => 'Ocultar o log';
+
+  @override
+  String get errorPageTechnicalDetails => 'Detalhes técnicos';
 
   @override
   String get restart => 'Reiniciar';
@@ -574,6 +577,9 @@ class UbuntuProvisionLocalizationsPtBr extends UbuntuProvisionLocalizationsPt {
   String get identityRealNameTooLong => 'O nome é longo demais.';
 
   @override
+  String get identityInvalidRealName => 'O nome é inválido';
+
+  @override
   String get identityHostnameLabel => 'Nome do seu computador';
 
   @override
@@ -597,7 +603,7 @@ class UbuntuProvisionLocalizationsPtBr extends UbuntuProvisionLocalizationsPt {
 
   @override
   String get identityInvalidUsername =>
-      'O nome de usuário informado é inválido';
+      'O nome de usuário informado é inválido: deve começar com uma letra minúscula e só pode conter letras minúsculas, dígitos, hífens e sublinhados.';
 
   @override
   String get identityUsernameInUse => 'Esse nome de usuário já existe.';
@@ -790,4 +796,34 @@ class UbuntuProvisionLocalizationsPtBr extends UbuntuProvisionLocalizationsPt {
 
   @override
   String get collapseIconSemanticLabel => 'Recolher';
+
+  @override
+  String get networkWifiSignalNone => 'Sem sinal';
+
+  @override
+  String get networkWifiSignalWeak => 'Sinal fraco';
+
+  @override
+  String get networkWifiSignalOk => 'Sinal OK';
+
+  @override
+  String get networkWifiSignalGood => 'Sinal bom';
+
+  @override
+  String get networkWifiSignalExcellent => 'Sinal excelente';
+
+  @override
+  String get networkWifiOpenNetwork => 'Rede aberta';
+
+  @override
+  String get networkWifiSecureNetwork => 'Conexão de rede segura';
+
+  @override
+  String get networkWifiConnecting => 'Conectando…';
+
+  @override
+  String get networkWifiConnected => 'Conectado';
+
+  @override
+  String get logViewSemanticLabel => 'Registro';
 }

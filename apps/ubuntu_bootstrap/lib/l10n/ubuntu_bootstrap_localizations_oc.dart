@@ -105,7 +105,7 @@ class UbuntuBootstrapLocalizationsOc extends UbuntuBootstrapLocalizations {
       'Pels utilizaires avançats qu’an un autoinstall.yaml per de configuracions de sistèma coerentas e reproductiblas.';
 
   @override
-  String get autoinstallLandscapeOption => 'Aitomatizat ambé Landscape';
+  String get autoinstallLandscapeOption => 'Automatizat amb Landscape';
 
   @override
   String get autoinstallLandscapeDescription =>

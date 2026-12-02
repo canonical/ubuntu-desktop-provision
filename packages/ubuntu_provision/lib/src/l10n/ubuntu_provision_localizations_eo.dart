@@ -18,7 +18,7 @@ class UbuntuProvisionLocalizationsEo extends UbuntuProvisionLocalizations {
 
   @override
   String accessibilityPageBody(String DISTRO) {
-    return 'Adaptu $DISTRO al viaj bezonoj dum la instalado. Vi povas poste ŝanĝi la agordojn per la programo Agordoj.';
+    return 'Adaptu $DISTRO al viaj bezonoj dum la instalado. Vi povas poste ŝanĝi la agordojn per la apo Agordoj.';
   }
 
   @override
@@ -149,10 +149,10 @@ class UbuntuProvisionLocalizationsEo extends UbuntuProvisionLocalizations {
   String get identityPageTitle => 'Agordu vian konton';
 
   @override
-  String get identityAutoLogin => 'Aŭtomate saluti';
+  String get identityAutoLogin => 'Aŭtomate ensaluti';
 
   @override
-  String get identityRequirePassword => 'Postuli mian pasvorton por salutado';
+  String get identityRequirePassword => 'Postuli mian pasvorton por ensalutado';
 
   @override
   String get identityRealNameLabel => 'Via nomo';
@@ -235,7 +235,7 @@ class UbuntuProvisionLocalizationsEo extends UbuntuProvisionLocalizations {
   String get activeDirectoryTitle => 'Agordi Aktivan Dosierujon';
 
   @override
-  String get activeDirectoryHeader => 'Ĉu saluti en Aktivan Dosierujon?';
+  String get activeDirectoryHeader => 'Ĉu ensaluti en Aktivan Dosierujon?';
 
   @override
   String activeDirectoryInfo(String DISTRO) {

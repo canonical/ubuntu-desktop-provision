@@ -26,7 +26,7 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
   String get welcomeStartSubtitle => 'Pli simpla komenca agordado.';
 
   @override
-  String get welcomeStoreTitle => 'Novaspekta Programvendejo';
+  String get welcomeStoreTitle => 'Novaspekta Apovendejo';
 
   @override
   String get welcomeStoreSubtitle =>
@@ -54,16 +54,16 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String telemetryDescription(String distro) {
-    return 'Helpu nin plibonigi $distro sendante viajn sistemajn datenojn al ni. Tio inkluzivas interalie la modelon de via maŝino, instalitajn programojn kaj tiun lokon, kiun vi elektis por via horzono.';
+    return 'Helpu nin plibonigi $distro sendante viajn sistemajn datumojn al ni. Tio inkluzivas interalie la modelon de via maŝino, instalitajn programojn kaj tiun lokon, kiun vi elektis por via horzono.';
   }
 
   @override
   String telemetryLabelOn(String distro) {
-    return 'Jes, sendu sistemajn datenojn al la evoluigantoj de $distro';
+    return 'Jes, sendu sistemajn datumojn al la evoluigantoj de $distro';
   }
 
   @override
-  String get telemetryLabelOff => 'Ne, sendu neniom da sistemaj datenoj';
+  String get telemetryLabelOff => 'Ne, sendu neniom da sistemaj datumoj';
 
   @override
   String get telemetryReportLabel => 'Montri la unuan raporton';
@@ -76,7 +76,7 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get telemetryCollectError =>
-      'Malsukcesis kolekti telemetriajn datenojn';
+      'Malsukcesis kolekti telemetriajn datumojn';
 
   @override
   String get privacyPageTitle => 'Lokado-servo';
@@ -86,13 +86,13 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get privacyLocationSubtitle =>
-      'Sciigi vian geografian lokon al programoj.\nVi povas ŝanĝi ĉi tiun agordon iam ajn en Agordoj.';
+      'Sciigi vian geografian lokon al apoj.\nVi povas ŝanĝi ĉi tiun agordon iam ajn en Agordoj.';
 
   @override
   String get privacyLocationEnable => 'Lokado-servo';
 
   @override
-  String get privacyPolicyLink => 'Datena privateco';
+  String get privacyPolicyLink => 'Datuma privateco';
 
   @override
   String ubuntuProMagicAttachInstructions(String url) {
@@ -137,7 +137,7 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get ubuntuProOnBoardingSkipForNowDescription =>
-      'Vi povas ŝalti Ubuntu Pro per la programo «Programaroj kaj Ĝisdatigoj».';
+      'Vi povas ŝalti Ubuntu Pro per la apo «Programaroj kaj Ĝisdatigoj».';
 
   @override
   String get ubuntuProOnBoardingEnableUbuntuPro => 'Ŝalti Ubuntu Pro';
@@ -152,7 +152,7 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get ubuntuProSucessAttachDescription =>
-      'Vi povas administri viajn servojn de Ubuntu Pro per la programo «Programaroj kaj Ĝisdatigoj».';
+      'Vi povas administri viajn servojn de Ubuntu Pro per la apo «Programaroj kaj Ĝisdatigoj».';
 
   @override
   String get successIconSemanticLabel => 'Sukceso';

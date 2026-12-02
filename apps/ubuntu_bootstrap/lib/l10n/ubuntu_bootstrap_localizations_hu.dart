@@ -1625,7 +1625,8 @@ class UbuntuBootstrapLocalizationsHu extends UbuntuBootstrapLocalizations {
       'Absolute Persistence Module kézi letiltása';
 
   @override
-  String get tpmActionFixActionContactOem => 'Kapcsolatfelvétel az OEM-mel';
+  String get tpmActionFixActionContactOem =>
+      'Kapcsolatfelvétel a készülék eredeti gyártójával';
 
   @override
   String get tpmActionFixActionContactOsVendor =>

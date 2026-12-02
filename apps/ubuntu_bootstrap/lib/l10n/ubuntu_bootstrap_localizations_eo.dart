@@ -127,7 +127,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get autoinstallCloudInitSchemaValidationErrorMessage =>
-      'Ekzistas problemo pri la datenoj pri uzantoj por cloud-init en la dosiero por aŭtomata instalado.';
+      'Ekzistas problemo pri la datumoj pri uzantoj por cloud-init en la dosiero por aŭtomata instalado.';
 
   @override
   String get autoinstallErrorInstructions =>
@@ -254,11 +254,11 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
   String get hideSecurityKey => 'Kaŝi';
 
   @override
-  String get updatesOtherSoftwarePageTitle => 'Programoj kaj ĝisdatigoj';
+  String get updatesOtherSoftwarePageTitle => 'Apoj';
 
   @override
   String get updatesOtherSoftwarePageDescription =>
-      'Kiajn programojn vi volas instali por komenci?';
+      'Kiajn apojn vi volas instali por komenci?';
 
   @override
   String get codecsAndDriversPageTitle => 'Optimumigi vian komputilon';
@@ -269,7 +269,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String codecsAndDriversPageBody(String DISTRO) {
-    return 'Apriore, je $DISTRO mankas neliberaj programoj. Instalado de kromaj programoj eble plibonigos la rendimenton de via komputilo.';
+    return 'Defaŭlte, je $DISTRO mankas neliberaj programoj. Instalado de kromaj programoj eble plibonigos la rendimenton de via komputilo.';
   }
 
   @override
@@ -284,14 +284,14 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get fullInstallationSubtitle =>
-      'Senrete uzebla kolekto da laborprogramoj, utilaĵoj kaj TTT-legilo.';
+      'Senrete uzebla kolekto da laborprogramoj, utilaĵoj kaj retumilo.';
 
   @override
   String get minimalInstallationTitle => 'Implicita instalo';
 
   @override
   String get minimalInstallationSubtitle =>
-      'Nur la esencaĵoj: TTT-legilo kaj bazaj ilaĵoj.';
+      'Nur la esencaĵoj: retumilo kaj bazaj ilaĵoj.';
 
   @override
   String get otherOptions => 'Aliaj opcioj';
@@ -339,7 +339,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get choosePassphraseInfoBody =>
-      'Se vi perdos ĝin, vi perdos ĉiom da viaj datenoj.';
+      'Se vi perdos ĝin, vi perdos ĉiom da viaj datumoj.';
 
   @override
   String get chooseOptionalPassphraseInfoHeader =>
@@ -347,7 +347,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get chooseOptionalPassphraseInfoBody =>
-      'Se vi perdos vian pasfrazon, vi perdos ĉiom da viaj datenoj. La pasfrazo ne anstataŭigas la restaŭran ŝlosilon nek la pasvorton de la uzanto.';
+      'Se vi perdos vian pasfrazon, vi perdos ĉiom da viaj datumoj. La pasfrazo ne anstataŭigas la restaŭran ŝlosilon nek la pasvorton de la uzanto.';
 
   @override
   String get passphrasePageTitle => 'Ĉifrado';
@@ -413,7 +413,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get passphraseTypePageBody =>
-      'Apriore, la disko malŝlosiĝos aŭtomate dum starto. Ankaŭ ekzistas opcioj por plue gardi viajn datenojn.';
+      'Defaŭlte, la disko malŝlosiĝos aŭtomate dum starto. Ankaŭ ekzistas opcioj por plue gardi viajn datumojn.';
 
   @override
   String get passphraseTypePageBodyAuthRequired =>
@@ -474,7 +474,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get installationTypeEraseInfo =>
-      'Ĉiuj datenoj kaj subdiskoj sur la disko estas forviŝotaj, inkluzive de mastrumaj sistemoj.';
+      'Ĉiuj datumoj kaj subdiskoj sur la disko estas forviŝotaj, inkluzive de mastrumaj sistemoj.';
 
   @override
   String get installationTypeAdvancedLabel => 'Opcioj por spertuloj';
@@ -510,7 +510,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get installationTypeLVMEncryptionInfo2 =>
-      'Tio uzas la Logikan Volum-Mastrumanton (LVM) kun ĉifrado per la Linux-a Unuiĝinta Ŝlosilo-Agordo (LUKS).';
+      'Tio uzas la Logikan Volum-Mastrumanton (LVM) kun ĉifrado per la Linuksa Unuiĝinta Ŝlosilo-Agordo (LUKS).';
 
   @override
   String get installationTypeLVMEncryptionSelected =>
@@ -593,7 +593,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String installationTypeEraseAndInstallInfo(String os) {
-    return 'Ĉiuj dosieroj kaj datenoj en la ekzistanta instalo de $os estas nemalfareble forviŝotaj.';
+    return 'Ĉiuj dosieroj kaj datumoj en la ekzistanta instalo de $os estas nemalfareble forviŝotaj.';
   }
 
   @override
@@ -791,7 +791,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
   String get confirmDevicesTitle => 'Aparatoj';
 
   @override
-  String get confirmEntryApplications => 'Programoj';
+  String get confirmEntryApplications => 'Apoj';
 
   @override
   String get confirmEntryDiskSetup => 'Speco de instalo';
@@ -924,7 +924,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get bitlockerWarningTitle =>
-      'Vi povas perdi ĉiom da datenoj sen restaŭraj ŝlosiloj de BitLocker';
+      'Vi povas perdi ĉiom da datumoj sen restaŭraj ŝlosiloj de BitLocker';
 
   @override
   String get restartComputer => 'Restartigi komputilon';
@@ -972,12 +972,11 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
   }
 
   @override
-  String get installationSlidesSoftwareTitle =>
-      'Ĉiom da programoj, kiom vi bezonas';
+  String get installationSlidesSoftwareTitle => 'Ĉiom da apoj, kiom vi bezonas';
 
   @override
   String installationSlidesSoftwareBody(String DISTRO) {
-    return 'Instalu, administru kaj ĝisdatigu ĉiujn viajn programojn per Ubuntu-Programvendejo, inkluzive de miloj da programoj en la Snap-Vendejo kaj en la arkivoj de $DISTRO.';
+    return 'Instalu, administru kaj ĝisdatigu ĉiujn viajn apojn per Ubuntu-Programvendejo, inkluzive de miloj da apoj en la Snap-Vendejo kaj en la arkivoj de $DISTRO.';
   }
 
   @override
@@ -986,7 +985,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String installationSlidesDevelopmentBody(String DISTRO, Object OS) {
-    return '$DISTRO estas la ideala laborstacio por verkado de poŝaparataj kaj Interretaj programoj, datenscienco, artefarita intelekto, maŝina lernado, evoluoperacioj kaj servila administrado. Ĉiu versio de $DISTRO inkluzivas la plej novajn ilĉenojn kaj subtenas ĉiujn precipajn programadmediojn.';
+    return '$DISTRO estas la ideala laborstacio por verkado de apoj kaj Interretaj programoj, datumscienco, artefarita intelekto, maŝina lernado, evoluoperacioj kaj servila administrado. Ĉiu versio de $DISTRO inkluzivas la plej novajn ilĉenojn kaj subtenas ĉiujn precipajn programadmediojn.';
   }
 
   @override
@@ -994,7 +993,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String installationSlidesCreativityBody(String DISTRO) {
-    return 'Se vi estas movbildisto, dezajnisto, videoverkisto aŭ ludprogramisto, estas facile alporti viajn laborfluojn al $DISTRO uzante malfermitkodajn kaj industrie normajn programojn.';
+    return 'Se vi estas movbildisto, dezajnisto, videoverkisto aŭ ludprogramisto, estas facile alporti viajn laborfluojn al $DISTRO uzante malfermitkodajn kaj industrie normajn programojn kaj apojn.';
   }
 
   @override
@@ -1010,7 +1009,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String installationSlidesSecurityBody(String DISTRO) {
-    return '$DISTRO provizas ĉiujn ilojn, kiujn vi bezonas por resti privata kaj sekura Interrete. Per subtenataj fajroŝirmilo kaj virtuala privata reto kaj amaso da privatigaj programoj, vi povas certigi, ke vi plene regas viajn datenojn.';
+    return '$DISTRO provizas ĉiujn ilojn, kiujn vi bezonas por resti privata kaj sekura Interrete. Per subtenataj fajroŝirmilo kaj virtuala privata reto kaj amaso da privatigaj programoj, vi povas certigi, ke vi plene regas viajn datumojn.';
   }
 
   @override
@@ -1217,7 +1216,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String refreshSnapCopyData(String snap) {
-    return 'Kopiante datenojn pri $snap…';
+    return 'Kopiante datumojn pri $snap…';
   }
 
   @override
@@ -1266,14 +1265,14 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get recoveryKeyInfoHeader =>
-      'Vi eble perdos ĉiom da viaj datenoj sen restaŭra ŝlosilo';
+      'Vi eble perdos ĉiom da viaj datumoj sen restaŭra ŝlosilo';
 
   @override
   String get recoveryKeyTextFieldLabel => 'Restaŭra ŝlosilo';
 
   @override
   String get recoveryKeyStorageAdvice =>
-      'Vi devos provizi ĉi tiun restaŭran ŝlosilon, se ĉifrado malsukcesas dum starto. Se la ŝlosilo mankos, vi perdos ĉiom da viaj datenoj. Konservu ĝin en sekura loko kiel ekzemple pasvortadministrilo.';
+      'Vi devos provizi ĉi tiun restaŭran ŝlosilon, se malĉifrado malsukcesas dum starto. Se la ŝlosilo mankos, vi perdos ĉiom da viaj datumoj. Konservu ĝin en sekura loko kiel ekzemple pasvortadministrilo.';
 
   @override
   String get recoveryKeyConfirmation =>
@@ -1335,7 +1334,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
   String get landscapePageTitle => 'Aŭtomata instalado';
 
   @override
-  String get landscapeHeader => 'Saluti al Landscape';
+  String get landscapeHeader => 'Ensaluti al Landscape';
 
   @override
   String get landscapeDomainHeader =>
@@ -1347,7 +1346,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get landscapeDomainInstructions =>
-      'Provizu la nomregnon Landscape de via organizaĵo por saluti kaj elŝuti aŭtomatan instalan dosieron. La informadika subtena teamo de via organizaĵo povas provizi la plene kvalifikitan nomregnon.';
+      'Provizu la nomregnon Landscape de via organizaĵo por ensaluti kaj elŝuti aŭtomatan instalan dosieron. La informadika subtena teamo de via organizaĵo povas provizi la plene kvalifikitan nomregnon.';
 
   @override
   String get landscapeDomainTextField =>
@@ -1374,7 +1373,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get landscapeLoginFailedWarning =>
-      'Salutado malsukcesis; bonvolu reprovi';
+      'Ensalutado malsukcesis; bonvolu reprovi';
 
   @override
   String get landscapeErrorPageTitle =>
@@ -1533,7 +1532,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindAbsolutePresent =>
-      'Ĉeestas la modulo Absolute Persistence ĉe ĉi tiu komputilo.';
+      'La modulo Absolute Persistence estas aktivigita en ĉi tiu komputilo.';
 
   @override
   String get tpmActionErrorKindInvalidSecureBootMode =>
@@ -1692,7 +1691,7 @@ class UbuntuBootstrapLocalizationsEo extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionClearTpmWarningBody =>
-      'Vi perdos ĉiom da datenoj en tiuj ĉifritaj diskoj, kies restaŭrŝlosilojn vi ne havas. Tio ankaŭ rompos tiujn aliajn funkciojn, kiuj dependas de la fidata platforma modulo (TPM), kiel ekzemple aŭtentokontrolon kaj atestilojn.';
+      'Vi perdos ĉiom da datumoj en tiuj ĉifritaj diskoj, kies restaŭrŝlosilojn vi ne havas. Tio ankaŭ rompos tiujn aliajn funkciojn, kiuj dependas de la fidata platforma modulo (TPM), kiel ekzemple aŭtentokontrolon kaj atestilojn.';
 
   @override
   String get tpmActionFixActionClearTpmConfirmationLabel =>

@@ -9,110 +9,111 @@ class FactoryResetToolsLocalizationsMk extends FactoryResetToolsLocalizations {
   FactoryResetToolsLocalizationsMk([String locale = 'mk']) : super(locale);
 
   @override
-  String get appTitle => 'Factory reset tools';
+  String get appTitle => 'Алатки за фабричко ресетирање';
 
   @override
-  String get windowTitle => 'Factory reset tools';
+  String get windowTitle => 'Алатки за фабричко ресетирање';
 
   @override
-  String get homeTitle => 'What would you like to do?';
+  String get homeTitle => 'Што сакате да направите?';
 
   @override
-  String get createResetMedia => 'Create reset media';
+  String get createResetMedia => 'Создај медиум за ресетирање';
 
   @override
-  String get startFactoryReset => 'Start factory reset';
+  String get startFactoryReset => 'Започни фабричко ресетирање';
 
   @override
-  String get createUsbTitle => 'Create a USB reset media';
+  String get createUsbTitle => 'Создајте USB медиум за ресетирање';
 
   @override
   String get createUsbBody =>
-      'Create a USB reset media to restore the system, as well as customising your Ubuntu installations.';
+      'Создајте USB медиум за ресетирање за да го вратите системот, како и за прилагодување на инсталациите на Ubuntu.';
 
   @override
   String get createUsbListExplanation =>
-      'Select a USB flash drive. The drive must have **at least 16GB of space.**';
+      'Изберете USB флеш-меморија. Таа мора да има **најмалку 16 GB простор.**';
 
   @override
   String get createUsbWarning =>
-      'The flash drive will be reformatted and all data on the drive will be lost.';
+      'Флеш-меморијата ќе биде повторно форматирана и сите податоци на неа ќе бидат изгубени.';
 
   @override
-  String get resetMediaTitle => 'USB reset media';
+  String get resetMediaTitle => 'USB медиум за ресетирање';
 
   @override
-  String get noMediaDetected => 'No removable storage is detected';
+  String get noMediaDetected => 'Не е откриена преносна меморија';
 
   @override
   String get noMediaDetectedSubtitle =>
-      'You need a USB storage to create a Factory Reset Media.';
+      'Потребна ви е USB меморија за да создадете медиум за фабричко ресетирање.';
 
   @override
-  String get factoryResetTitle => 'Select an option to start factory reset';
+  String get factoryResetTitle =>
+      'Изберете опција за да започне фабричкото ресетирање';
 
   @override
-  String get loadingDrives => 'Please wait while we fetch the drives.';
+  String get loadingDrives => 'Почекајте додека ги вчитаме дисковите.';
 
   @override
-  String get resetMediaReadyTitle => 'USB reset media is ready';
+  String get resetMediaReadyTitle => 'USB медиумот за ресетирање е подготвен';
 
   @override
   String get resetMediaReadyBody =>
-      'When you want to use it, please insert the USB drive into the computer you want to reset and restart it.';
+      'Кога сакате да го користите, вметнете го USB дискот во компјутерот што сакате да го ресетирате и рестартирајте го.';
 
   @override
   String get errorLoadingDrives =>
-      'An error occurred while fetching the drives.';
+      'Се појави грешка при вчитувањето на дисковите.';
 
   @override
-  String get resetMediaInitializing => 'Initializing';
+  String get resetMediaInitializing => 'Иницијализирам';
 
   @override
-  String get resetMediaCopying => 'Copying';
+  String get resetMediaCopying => 'Копирам';
 
   @override
-  String get resetMediaFinalizing => 'Finalizing';
+  String get resetMediaFinalizing => 'Завршувам';
 
   @override
-  String get resetMediaFinished => 'Finished';
+  String get resetMediaFinished => 'Завршено';
 
   @override
-  String get resetMediaFailed => 'Failed';
+  String get resetMediaFailed => 'Неуспешно';
 
   @override
-  String get error => 'Error';
+  String get error => 'Грешка';
 
   @override
-  String get loading => 'Loading...';
+  String get loading => 'Се вчитува...';
 
   @override
-  String get warning => 'Warning';
+  String get warning => 'Предупредување';
 
   @override
-  String get restore => 'Restore';
+  String get restore => 'Врати';
 
   @override
-  String get restart => 'Restart';
+  String get restart => 'Рестартирај';
 
   @override
-  String get reformat => 'Reformat';
+  String get reformat => 'Форматирај повторно';
 
   @override
-  String get failed => 'Failed to run command';
+  String get failed => 'Командата не успеа да се изврши';
 
   @override
-  String get close => 'Close';
+  String get close => 'Затвори';
 
   @override
-  String get ok => 'OK';
+  String get ok => 'Во ред';
 
   @override
-  String get closeIconSemanticLabel => 'Close';
+  String get closeIconSemanticLabel => 'Затвори';
 
   @override
-  String get maximizeIconSemanticLabel => 'Maximize';
+  String get maximizeIconSemanticLabel => 'Максимизирај';
 
   @override
-  String get minimizeIconSemanticLabel => 'Minimize';
+  String get minimizeIconSemanticLabel => 'Минимизирај';
 }
