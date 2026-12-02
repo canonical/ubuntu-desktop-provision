@@ -432,7 +432,7 @@
     "tpmActionErrorKindHostSecurity": "Es gibt ein Problem mit der Sicherheitskonfiguration dieses Computers.",
     "tpmActionErrorKindPcrUnusable": "PCR unbrauchbar",
     "tpmActionErrorKindPcrUnsupported": "PCR nicht unterstützt",
-    "tpmActionErrorKindInvalidSecureBootMode": "Secure Boot ist auf diesem Computer deaktiviert oder im Bereitstellungsmodus nicht festgelegt.",
+    "tpmActionErrorKindInvalidSecureBootMode": "Secure Boot ist auf diesem Computer deaktiviert oder nicht auf den Bereitstellungsmodus eingestellt.",
     "tpmActionErrorKindWeakSecureBootAlgorithmDetected": "Einige der Zertifikate, die die Software auf diesem Computer verifizieren, sind veraltet oder weisen einen schwachen Schutz auf.",
     "tpmActionFixActionReboot": "Neustart",
     "tpmActionFixActionShutdown": "Ausschalten",
