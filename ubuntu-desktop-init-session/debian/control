@@ -4,7 +4,6 @@ Priority: optional
 Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
 Build-Depends: debhelper-compat (= 13), dconf-cli
 Standards-Version: 4.6.2.0
-Rules-Requires-Root: no
 
 Package: ubuntu-desktop-init-session
 Architecture: all
