@@ -9,7 +9,6 @@ make_snap()
 {
 	cat >"$1" <<'EOF'
 #!/bin/sh
-test "$DBUS_SESSION_BUS_ADDRESS" = unix:path="$XDG_RUNTIME_DIR/bus"
 python3 - "$HOME/desktop-provision/init.socket" <<'PY'
 import socket
 import sys
