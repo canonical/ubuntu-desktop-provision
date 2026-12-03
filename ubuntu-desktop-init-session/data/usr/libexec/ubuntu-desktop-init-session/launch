@@ -37,4 +37,4 @@ while [ ! -S "$HOME/desktop-provision/init.socket" ]; do
 done
 
 trap - 0 1 2 3 15
-exec env DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus" "$UDIS_SNAP"
+exec "$UDIS_SNAP"
