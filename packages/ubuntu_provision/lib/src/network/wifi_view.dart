@@ -113,10 +113,6 @@ class _WifiViewState extends ConsumerState<WifiView> {
   }
 }
 
-final wifiDeviceProvider = Provider.family<WifiDevice, int>(
-  (ref, index) => ref.watch(wifiModelProvider).devices[index],
-);
-
 class WifiListView extends ConsumerWidget {
   const WifiListView({
     required this.onSelected,
@@ -130,6 +126,7 @@ class WifiListView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final model = ref.watch(wifiModelProvider);
+    final devices = model.devices;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxHeight: 200),
@@ -143,13 +140,14 @@ class WifiListView extends ConsumerWidget {
                   tabFocusNode?.requestFocus(),
             },
             child: ListView.builder(
-              itemCount: model.devices.length,
+              itemCount: devices.length,
               itemBuilder: (context, index) {
+                final device = devices[index];
                 return WifiListTile(
-                  key: ValueKey(index),
-                  selected: model.isSelectedDevice(model.devices[index]),
-                  showDevice: model.devices.length > 1,
-                  deviceIndex: index,
+                  key: ValueKey(device.hwAddress),
+                  selected: model.isSelectedDevice(device),
+                  showDevice: devices.length > 1,
+                  device: device,
                   onSelected: (device, accessPoint) {
                     model.selectDevice(device);
                     onSelected(device, accessPoint);
@@ -164,23 +162,22 @@ class WifiListView extends ConsumerWidget {
   }
 }
 
-class WifiListTile extends ConsumerWidget {
+class WifiListTile extends StatelessWidget {
   const WifiListTile({
+    required this.device,
     required this.selected,
     required this.onSelected,
-    required this.deviceIndex,
     this.showDevice = true,
     super.key,
   });
 
+  final WifiDevice device;
   final bool selected;
   final OnWifiSelected onSelected;
   final bool showDevice;
-  final int deviceIndex;
 
   Widget _leadingIcon(
     AccessPoint accessPoint,
-    WifiDevice device,
     double? iconSize,
     UbuntuProvisionLocalizations lang,
   ) {
@@ -206,56 +203,61 @@ class WifiListTile extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final device = ref.watch(wifiDeviceProvider(deviceIndex));
-    final lang = NetworkLocalizations.of(context);
-    final textColor = Theme.of(context).textTheme.titleMedium!.color;
-    final iconSize = IconTheme.of(context).size;
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: device,
+      builder: (context, _) {
+        final lang = NetworkLocalizations.of(context);
+        final textColor = Theme.of(context).textTheme.titleMedium!.color;
+        final iconSize = IconTheme.of(context).size;
 
-    final accessPoints = <Widget>[
-      for (final accessPoint in device.accessPoints)
-        ThemedListTile(
-          // Not the name: distinct SSIDs can share it and keys must be unique.
-          key: ValueKey(accessPoint),
-          title: Text(accessPoint.name),
-          leading: _leadingIcon(accessPoint, device, iconSize, lang),
-          selected: selected && device.isSelectedAccessPoint(accessPoint),
-          trailing: Semantics(
-            label: _wifiSemanticsLabel(accessPoint, lang),
-            child: SizedBox(
-              width: iconSize,
-              height: iconSize,
-              child: Icon(_wifiIcon(accessPoint)),
+        final accessPoints = <Widget>[
+          for (final accessPoint in device.accessPoints)
+            ThemedListTile(
+              // Not the name: distinct SSIDs can share it and keys must be unique.
+              key: ValueKey(accessPoint),
+              title: Text(accessPoint.name),
+              leading: _leadingIcon(accessPoint, iconSize, lang),
+              selected: selected && device.isSelectedAccessPoint(accessPoint),
+              trailing: Semantics(
+                label: _wifiSemanticsLabel(accessPoint, lang),
+                child: SizedBox(
+                  width: iconSize,
+                  height: iconSize,
+                  child: Icon(_wifiIcon(accessPoint)),
+                ),
+              ),
+              onTap: () {
+                device.selectAccessPoint(accessPoint);
+                onSelected(device, accessPoint);
+              },
             ),
-          ),
-          onTap: () {
-            device.selectAccessPoint(accessPoint);
-            onSelected(device, accessPoint);
-          },
-        ),
-    ];
+        ];
 
-    return showDevice
-        ? ExpansionTile(
-            initiallyExpanded: true,
-            controlAffinity: ListTileControlAffinity.leading,
-            title: Text(device.model ?? device.interface),
-            textColor: textColor,
-            iconColor: textColor,
-            trailing: device.isConnecting
-                ? SizedBox(
-                    width: iconSize,
-                    height: iconSize,
-                    child: Semantics(
-                      label: lang.networkWifiConnecting,
-                      child:
-                          const YaruCircularProgressIndicator(strokeWidth: 3),
-                    ),
-                  )
-                : null,
-            children: accessPoints,
-          )
-        : Column(children: accessPoints);
+        return showDevice
+            ? ExpansionTile(
+                initiallyExpanded: true,
+                controlAffinity: ListTileControlAffinity.leading,
+                title: Text(device.model ?? device.interface),
+                textColor: textColor,
+                iconColor: textColor,
+                trailing: device.isConnecting
+                    ? SizedBox(
+                        width: iconSize,
+                        height: iconSize,
+                        child: Semantics(
+                          label: lang.networkWifiConnecting,
+                          child: const YaruCircularProgressIndicator(
+                            strokeWidth: 3,
+                          ),
+                        ),
+                      )
+                    : null,
+                children: accessPoints,
+              )
+            : Column(children: accessPoints);
+      },
+    );
   }
 }
 
