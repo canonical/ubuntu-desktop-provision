@@ -1,2 +1,2 @@
 user-db:user
-file-db:/usr/share/ubuntu-desktop-init-session/gnome-initial-setup
+file-db:/usr/share/ubuntu-desktop-init-session/ubuntu-desktop-init-session

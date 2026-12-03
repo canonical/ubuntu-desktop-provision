@@ -9,4 +9,4 @@ debian/*.debhelper
 debian/.debhelper/
 debian/debhelper-build-stamp
 debian/ubuntu-desktop-init-session/
-/data/usr/share/ubuntu-desktop-init-session/gnome-initial-setup
+/data/usr/share/ubuntu-desktop-init-session/ubuntu-desktop-init-session

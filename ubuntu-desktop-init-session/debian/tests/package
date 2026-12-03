@@ -15,7 +15,7 @@ for f in \
     /usr/lib/sysusers.d/$pkg.conf \
     /usr/share/polkit-1/rules.d/20-$pkg.rules \
     /usr/share/dconf/profile/gnome-initial-setup \
-    /usr/share/$pkg/gnome-initial-setup
+    /usr/share/$pkg/$pkg
 do
     test -f "$f" || { echo "missing: $f"; exit 1; }
 done
@@ -41,7 +41,7 @@ for f in \
     /usr/lib/sysusers.d/$pkg.conf \
     /usr/share/polkit-1/rules.d/20-$pkg.rules \
     /usr/share/dconf/profile/gnome-initial-setup \
-    /usr/share/$pkg/gnome-initial-setup
+    /usr/share/$pkg/$pkg
 do
     test ! -e "$f" || { echo "shipped file remains: $f"; exit 1; }
 done
