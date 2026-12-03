@@ -391,15 +391,14 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
   String get passphrasePageMismatchPin => 'PIN-koderna matchar inte';
 
   @override
-  String get passphraseTypePassphraseTileTitle =>
-      'Kräv en lösenfras vid uppstart';
+  String get passphraseTypePassphraseTileTitle => 'Kräv lösenfras vid uppstart';
 
   @override
   String get passphraseTypePassphraseTileSubTitle =>
       'Mest säker. Du måste ange en längre lösenfras varje gång du startar datorn.';
 
   @override
-  String get passphraseTypePinTileTitle => 'Kräv en PIN-kod vid uppstart';
+  String get passphraseTypePinTileTitle => 'Kräv PIN-kod vid uppstart';
 
   @override
   String get passphraseTypePinTileSubTitle =>
@@ -417,7 +416,7 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get passphraseTypePageBodyAuthRequired =>
-      'Hårdvarubaserad kryptering kräver ytterligare säkerhetsfunktionalitet i den här datorn.';
+      'Hårdvarubaserad kryptering kräver ytterligare säkerhet i den här datorn.';
 
   @override
   String get passphrasePagePassphraseEntropyBelowMin =>
@@ -1462,7 +1461,7 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
   String get tpmActionErrorKindUnexpectedAction => 'Oväntad åtgärd.';
 
   @override
-  String get tpmActionErrorKindMissingArgument => 'Argument saknas.';
+  String get tpmActionErrorKindMissingArgument => 'Saknar argument.';
 
   @override
   String get tpmActionErrorKindInvalidArgument => 'Ogiltigt argument.';
@@ -1476,7 +1475,7 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindSystemNotEfi =>
-      'Datorn använder äldre fast programvara (äldre BIOS) som inte är kompatibel med den här krypteringsmetoden.';
+      'Den här datorn använder äldre fast programvara (gammalt BIOS) som inte är kompatibel med den här krypteringsmetoden.';
 
   @override
   String get tpmActionErrorKindEfiVariableAccess =>
@@ -1484,27 +1483,27 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindNoSuitableTpm2Device =>
-      'Denna dator har inte den säkerhetshårdvara (TPM 2.0) som krävs för denna krypteringsmetod.';
+      'Den här datorn har inte den nödvändiga säkerhetshårdvaran (TPM 2.0) som behövs för den här krypteringsmetoden.';
 
   @override
   String get tpmActionErrorKindTpmDeviceDisabled =>
-      'Den här datorns TPM är inaktiverad.';
+      'Den här datorns TPM är avaktiverad.';
 
   @override
   String get tpmActionErrorKindTpmHierarchiesOwned =>
-      'Denna dators TPM används redan av ett annat system eller en annan applikation.';
+      'Den här datorns TPM används redan av ett annat system eller program.';
 
   @override
   String get tpmActionErrorKindTpmDeviceLockoutLockedOut =>
-      'Den här datorns TPM är för närvarande låst.';
+      'Den här datorns TPM är låst just nu.';
 
   @override
   String get tpmActionErrorKindInsufficientTpmStorage =>
-      'Denna dators TPM har inte tillräckligt med lagringsutrymme tillgängligt.';
+      'Den här datorns TPM har inte tillräckligt mycket ledigt lagringsutrymme.';
 
   @override
   String get tpmActionErrorKindUnsupportedPlatform =>
-      'Denna dator är inte kompatibel med hårdvarubaserad kryptering.';
+      'Den här datorn är inte kompatibel med hårdvarubaserad kryptering.';
 
   @override
   String get tpmActionErrorKindUefiDebuggingEnabled =>
@@ -1512,35 +1511,35 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindInsufficientDmaProtection =>
-      'Denna dator saknar en nödvändig säkerhetsfunktion (DMA-skydd).';
+      'Den här datorn saknar en nödvändig säkerhetsfunktion (DMA-skydd).';
 
   @override
   String get tpmActionErrorKindNoKernelIommu =>
-      'Denna dator saknar en nödvändig säkerhetsfunktion (IOMMU).';
+      'Den här datorn saknar en nödvändig säkerhetsfunktion (IOMMU).';
 
   @override
   String get tpmActionErrorKindHostSecurity =>
-      'Det finns ett problem med säkerhetskonfigurationen på den här datorn.';
+      'Det finns ett problem med den här datorns säkerhetskonfiguration.';
 
   @override
   String get tpmActionErrorKindSysPrepApplicationsPresent =>
-      'Det finns programvara som körs vid uppstart som kan förhindra en säker anslutning till datorns TPM.';
+      'Det finns programvara som körs vid uppstart som kan blockera en säker anslutning till datorns TPM.';
 
   @override
   String get tpmActionErrorKindAbsolutePresent =>
-      'Modulen Absolute Persistence är aktiverad på den här datorn.';
+      'Absolute Persistence Module är aktiverad i den här datorn.';
 
   @override
   String get tpmActionErrorKindInvalidSecureBootMode =>
-      'Secure Boot är inaktiverat på datorn eller är inte inställt på driftsatt läge.';
+      'Secure boot är avaktiverad i den här datorn, eller är inte satt till deployed mode.';
 
   @override
   String get tpmActionErrorKindWeakSecureBootAlgorithmDetected =>
-      'Några av certifikaten som verifierar programvara på datorn är föråldrade eller använder svagt skydd.';
+      'Vissa av certifikaten för att verifiera programvara i den här datorn har löpt ut eller använder svagt skydd.';
 
   @override
   String get tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests =>
-      'Denna dator använder en manuell tillåtelselista för att verifiera programvara vid uppstart.';
+      'Den här datorn använder en manuell vitlista för att verifiera programvara vid uppstart.';
 
   @override
   String get tpmActionErrorKindAddonDriversPresent =>
@@ -1548,11 +1547,11 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindNoHardwareRootOfTrust =>
-      'Datorn saknar en nödvändig säkerhetsfunktion (maskinvarans förtroendeankare).';
+      'Den här datorn saknar en nödvändig säklerhetsfunktion (root of trust i hårdvara).';
 
   @override
   String get tpmActionErrorKindGenericTpm =>
-      'Det finns ett problem med TPM på den här datorn.';
+      'Det finns ett problem med den här datorns TPM.';
 
   @override
   String get tpmActionErrorKindGenericFirmware =>
@@ -1566,7 +1565,7 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettings =>
-      'Starta om till inställningarna för fast programvara';
+      'Starta om till inställningar för fast programvara';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInstructions =>
@@ -1582,7 +1581,7 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootMode =>
-      'Aktivera säker uppstart manuellt';
+      'Aktivera secure boot manuellt';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsNoKernelIommu =>
@@ -1606,13 +1605,13 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsAbsolutePresent =>
-      'Inaktivera modulen Absolute Persistence manuellt';
+      'Avaktivera Absolute Persistence Module manuellt';
 
   @override
   String get tpmActionFixActionContactOem => 'Kontakta OEM';
 
   @override
-  String get tpmActionFixActionContactOsVendor => 'Kontakta OS-leverantör';
+  String get tpmActionFixActionContactOsVendor => 'Kontakta OS-leverantören';
 
   @override
   String get tpmActionFixActionEnableTpmViaFirmware =>
@@ -1620,44 +1619,44 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionEnableAndClearTpmViaFirmware =>
-      'Aktivera och töm TPM vid omstart';
+      'Aktivera och rensa TPM vid omstart';
 
   @override
-  String get tpmActionFixActionClearTpmViaFirmware => 'Töm TPM vid omstart';
+  String get tpmActionFixActionClearTpmViaFirmware => 'Rensa TPM vid omstart';
 
   @override
-  String get tpmActionFixActionClearTpm => 'Töm TPM';
+  String get tpmActionFixActionClearTpm => 'Rensa TPM';
 
   @override
   String get tpmActionFixActionProceed => 'Ignorera';
 
   @override
   String get tpmActionFixActionRebootDescription =>
-      'Starta om datorn för att slutföra tidigare åtgärder.';
+      'Starta om datorn för att slutföra föregående åtgärder.';
 
   @override
   String get tpmActionFixActionRebootTpmDeviceFailureDescription =>
-      'Om du startar om datorn kan problemet lösas.';
+      'Att starta om datorn kan lösa problemet.';
 
   @override
   String get tpmActionFixActionShutdownDescription =>
-      'Stäng av datorn för att slutföra tidigare åtgärder.';
+      'Stäng av datorn för att slutföra föregående åtgärder.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsDescription =>
-      'Du kan göra detta i datorns inställningar för fast programvara.';
+      'Du kan göra det här i din dators inställningar för fast programvara.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsWithDocsDescription =>
-      'Du kanske kan göra detta i datorns inställningar för fast programvara. Se CPU-tillverkarens dokumentation för vägledning.';
+      'Du kanske kan göra det här i din dators inställningar för fast programvara. Kontrollera dokumentationen från processorleverantören för vägledning.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootModeHint =>
-      'Kontrollera att Secure Boot-läget är inställt på ”driftsatt”.';
+      'Kontrollera att secure boot-läge är satt till ”deployed”.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsNoKernelIommuHint =>
-      'Funktionen kan kallas ”Virtualization Technology”, ”VT-d” eller ”AMD-Vi”.';
+      'Den här funktionen kan kallas ”Virtualization Technology”, ”VT-d” eller ”AMD-Vi”.';
 
   @override
   String get tpmActionFixActionProceedDescription =>
@@ -1677,11 +1676,11 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionClearTpmWarningTitle =>
-      'Att rensa TPM raderar alla krypteringsnycklar';
+      'Att rensa TPM:en kommer att radera alla krypteringsnycklar';
 
   @override
   String get tpmActionFixActionClearTpmWarningBody =>
-      'Du förlorar åtkomst till all data på krypterade enheter som saknar återställningsnycklar. Det påverkar också andra funktioner som är beroende av TPM, till exempel autentisering och certifikat.';
+      'Du kommer att förlora åtkomst till all data på krypterade enheter om du saknar återställningsnycklar. Det kommer också att störa andra funktioner som beror på TPM:en, som autentisering och certifikat.';
 
   @override
   String get tpmActionFixActionClearTpmConfirmationLabel =>
@@ -1689,7 +1688,7 @@ class UbuntuBootstrapLocalizationsSv extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionCaveatConfirm =>
-      'Du kan bli ombedd att bekräfta denna åtgärd vid omstart.';
+      'Du kan bli ombedd att bekräfta åtgärden vid omstart.';
 
   @override
   String get tpmActionFixActionCaveatRetry =>

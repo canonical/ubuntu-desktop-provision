@@ -2454,7 +2454,7 @@ class UbuntuBootstrapLocalizationsZhTw extends UbuntuBootstrapLocalizationsZh {
 
   @override
   String readyToUse(String system) {
-    return '$system 已完成安裝，且可以開始使用';
+    return '$system 已安裝好並可供使用';
   }
 
   @override
@@ -2468,7 +2468,7 @@ class UbuntuBootstrapLocalizationsZhTw extends UbuntuBootstrapLocalizationsZh {
   }
 
   @override
-  String get restartWarningBody => '重新啟動電腦以完成安裝或是繼續您的測試。\n任何您所做的變更將不會被保存。';
+  String get restartWarningBody => '重新啟動以完成安裝，或繼續進行試用。\n重啟前，您所做的任何變更都不會被儲存。';
 
   @override
   String get rebootToConfigureWarning => '您必須重新啟動電腦以繼續您的安裝流程。';

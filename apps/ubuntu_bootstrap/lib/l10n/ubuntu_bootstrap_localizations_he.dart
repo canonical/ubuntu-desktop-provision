@@ -385,14 +385,14 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
   String get passphrasePageMismatchPin => 'הקודים האישיים לא תואמים';
 
   @override
-  String get passphraseTypePassphraseTileTitle => 'לדרוש מילת צופן עם העלייה';
+  String get passphraseTypePassphraseTileTitle => 'דרישת מילת צופן בהפעלה';
 
   @override
   String get passphraseTypePassphraseTileSubTitle =>
       'הכי מאובטח. יש למלא מילת צופן ארוכה עם כל הדלקה של המחשב שלך.';
 
   @override
-  String get passphraseTypePinTileTitle => 'לדרוש קוד אישי עם העלייה';
+  String get passphraseTypePinTileTitle => 'דרישת קוד זיהוי אישי (PIN) בהפעלה';
 
   @override
   String get passphraseTypePinTileSubTitle =>
@@ -1405,7 +1405,7 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
 
   @override
   String tpmActionSolutionLabel(int n, String text) {
-    return 'פתרון $n‏: $text';
+    return 'פתרון $n:‏ $text';
   }
 
   @override
@@ -1433,13 +1433,13 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
   String get tpmActionErrorKindInternal => 'שגיאה פנימית.';
 
   @override
-  String get tpmActionErrorKindShutdownRequired => 'יש לכבות.';
+  String get tpmActionErrorKindShutdownRequired => 'נדרש כיבוי.';
 
   @override
-  String get tpmActionErrorKindRebootRequired => 'יש להפעיל מחדש.';
+  String get tpmActionErrorKindRebootRequired => 'נדרשת הפעלה מחדש.';
 
   @override
-  String get tpmActionErrorKindUnexpectedAction => 'פעולה מפתיעה.';
+  String get tpmActionErrorKindUnexpectedAction => 'פעולה לא צפויה.';
 
   @override
   String get tpmActionErrorKindMissingArgument => 'ארגומנט חסר.';
@@ -1460,26 +1460,26 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindEfiVariableAccess =>
-      'יש איזו בעיה עם הקושחה של המחשב הזה.';
+      'יש בעיה בקושחה של מחשב זה.';
 
   @override
   String get tpmActionErrorKindNoSuitableTpm2Device =>
-      'למחשב הזה אין את חומרת האבטחה ההכרחית (TPM 2.0) לשיטת ההצפנה הזאת.';
+      'במחשב זה לא נמצאת חומרת האבטחה הנדרשת (TPM 2.0) לשיטת הצפנה זו.';
 
   @override
-  String get tpmActionErrorKindTpmDeviceDisabled => 'ה־TPM של המחשב הזה כבוי.';
+  String get tpmActionErrorKindTpmDeviceDisabled => 'שבב ה־TPM מושבת במחשב זה.';
 
   @override
   String get tpmActionErrorKindTpmHierarchiesOwned =>
-      'ה־TPM של המחשב הזה כבר בשימוש של מערכת או יישום אחרים.';
+      'שבב ה־TPM במחשב זה כבר תפוס בידי מערכת אחרת או יישום אחר.';
 
   @override
   String get tpmActionErrorKindTpmDeviceLockoutLockedOut =>
-      'ה־TPM של המחשב הזה נעול כרגע.';
+      'שבב ה־TPM במחשב זה נעול כרגע.';
 
   @override
   String get tpmActionErrorKindInsufficientTpmStorage =>
-      'ל־TPM של המחשב הזה אין מספיק מקום אחסון זמין.';
+      'לשבב ה־TPM במחשב זה אין מספיק שטח אחסון זמין.';
 
   @override
   String get tpmActionErrorKindUnsupportedPlatform =>
@@ -1527,10 +1527,10 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindNoHardwareRootOfTrust =>
-      'למחשב הזה חסרה יכולת אבטחה נחוצה (שורש אמון חומרה).';
+      'במחשב זה חסרה תכונת אבטחה נדרשת (שורש אמון חומרתי).';
 
   @override
-  String get tpmActionErrorKindGenericTpm => 'יש תקלה עם ה־TPM של המחשב הזה.';
+  String get tpmActionErrorKindGenericTpm => 'יש בעיה עם שבב ה־TPM של מחשב זה.';
 
   @override
   String get tpmActionErrorKindGenericFirmware =>
@@ -1543,7 +1543,8 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
   String get tpmActionFixActionShutdown => 'כיבוי';
 
   @override
-  String get tpmActionFixActionRebootToFwSettings => 'הפעלה מחדש להגדרות קושחה';
+  String get tpmActionFixActionRebootToFwSettings =>
+      'הפעלה מחדש להגדרות הקושחה';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInstructions =>
@@ -1551,15 +1552,15 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInsufficientDmaProtection =>
-      'הפעלת הגנת DMA (גישה ישירה לזיכרון) ידנית';
+      'הפעלת הגנת DMA ידנית';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInsufficientTpmStorage =>
-      'מחיקת TPM ידנית';
+      'ניקוי TPM ידנית';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootMode =>
-      'הפעלת עלייה בטוחה (secure boot) ידנית';
+      'הפעלת אתחול מאובטח ידנית';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsNoKernelIommu =>
@@ -1575,11 +1576,11 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsTpmDeviceLockoutLockedOut =>
-      'מחיקת TPM ידנית';
+      'ניקוי TPM ידנית';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsTpmHierarchiesOwned =>
-      'מחיקת TPM ידנית';
+      'ניקוי TPM ידנית';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsAbsolutePresent =>
@@ -1593,26 +1594,24 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
       'יצירת קשר עם ספק מערכת ההפעלה';
 
   @override
-  String get tpmActionFixActionEnableTpmViaFirmware =>
-      'הפעלת TPM תוך כדי הפעלה מחדש';
+  String get tpmActionFixActionEnableTpmViaFirmware => 'הפעלת TPM בהפעלה מחדש';
 
   @override
   String get tpmActionFixActionEnableAndClearTpmViaFirmware =>
-      'הפעלת ומחיקת TPM תוך כדי הפעלה מחדש';
+      'הפעלה וניקוי של TPM בהפעלה מחדש';
 
   @override
-  String get tpmActionFixActionClearTpmViaFirmware =>
-      'פינוי TPM תוך כדי הפעלה מחדש';
+  String get tpmActionFixActionClearTpmViaFirmware => 'ניקוי TPM בהפעלה מחדש';
 
   @override
-  String get tpmActionFixActionClearTpm => 'פינוי TPM';
+  String get tpmActionFixActionClearTpm => 'ניקוי TPM';
 
   @override
   String get tpmActionFixActionProceed => 'התעלמות';
 
   @override
   String get tpmActionFixActionRebootDescription =>
-      'יש להפעיל את המחשב מחדש כדי להשלים את הפעולות הקודמות.';
+      'יש להפעיל מחדש את המחשב כדי להשלים פעולות קודמות.';
 
   @override
   String get tpmActionFixActionRebootTpmDeviceFailureDescription =>
@@ -1620,11 +1619,11 @@ class UbuntuBootstrapLocalizationsHe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionShutdownDescription =>
-      'יש לכבות את המחשב כדי להשלים את הפעולות הקודמות.';
+      'יש לכבות את המחשב כדי להשלים פעולות קודמות.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsDescription =>
-      'אפשר לבצע את זה דרך הגדרות הקושחה של המחשב שלך.';
+      'אפשר לעשות זאת בהגדרות הקושחה של המחשב.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsWithDocsDescription =>

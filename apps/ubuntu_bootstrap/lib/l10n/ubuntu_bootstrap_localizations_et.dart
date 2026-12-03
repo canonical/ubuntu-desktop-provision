@@ -269,7 +269,7 @@ class UbuntuBootstrapLocalizationsEt extends UbuntuBootstrapLocalizations {
 
   @override
   String codecsAndDriversPageBody(String DISTRO) {
-    return '$DISTRO distributsioonis vaikimisi ei leidu suletud ja omanduslikku tarkvara. Küll aga mõne sellise täiendava tarkvarapaketi lisamine võib sinu arvuti jõudlust parandada.';
+    return '$DISTRO distributsioonis vaikimisi ei leidu suletud lähtekoodiga ja omanduslikku tarkvara. Küll aga mõne sellise täiendava tarkvarapaketi lisamine võib sinu arvuti jõudlust parandada.';
   }
 
   @override
@@ -298,11 +298,11 @@ class UbuntuBootstrapLocalizationsEt extends UbuntuBootstrapLocalizations {
 
   @override
   String get installThirdPartyTitle =>
-      'Paigalda kolmandate osapoolte loodud tarkvara graafika- ja WiFi-kaardi jaoks ning teegid täiendavate meediavormingute kasutamiseks';
+      'Paigalda kolmandate osapoolte loodud tarkvara graafika- ja WiFi-kaardi jaoks ning teegid täiendavate meediumivormingute kasutamiseks';
 
   @override
   String get installThirdPartySubtitle =>
-      'Selle tarkvara kasutamine on võimalik nende dokumentatsioonis näidatud litsentsitingimustele. Osa sellest tarkvarast on suletud ja omanduslik tarkvara.';
+      'Selle tarkvara kasutamine on võimalik nende dokumentatsioonis näidatud litsentsitingimustele. Osa sellest tarkvarast on suletud lähtekoodiga ja omanduslik tarkvara.';
 
   @override
   String get installDriversTitle =>
@@ -310,11 +310,11 @@ class UbuntuBootstrapLocalizationsEt extends UbuntuBootstrapLocalizations {
 
   @override
   String get installDriversSubtitle =>
-      'Sealhulgas, aga mitte ainult, NVIDIA dariverid ja muu sarnane';
+      'Sealhulgas, aga mitte ainult, NVIDIA draiverid ja muu sarnane';
 
   @override
   String get installCodecsTitle =>
-      'Laadi alla ja paigalda täiendavate meediavormingute tugi';
+      'Laadi alla ja paigalda täiendavate meediumivormingute tugi';
 
   @override
   String get installCodecsSubtitle =>
@@ -514,7 +514,7 @@ class UbuntuBootstrapLocalizationsEt extends UbuntuBootstrapLocalizations {
 
   @override
   String get installationTypeLVMEncryptionInfo2 =>
-      'Sel puhul on kasutusel LVM koos LUKS-põhise krüptimisega.';
+      'Sel puhul on kasutusel LVM koos LUKS-i põhise krüptimisega.';
 
   @override
   String get installationTypeLVMEncryptionSelected =>
@@ -804,7 +804,7 @@ class UbuntuBootstrapLocalizationsEt extends UbuntuBootstrapLocalizations {
   String get confirmEntryDiskEncryption => 'Ketta krüptimine';
 
   @override
-  String get confirmEntryInstallationDisk => 'Paigaldusmeedia';
+  String get confirmEntryInstallationDisk => 'Paigalduse sihtmeedium';
 
   @override
   String get confirmEntryProprietarySoftware => 'Suletud lähtekoodiga tarkvara';
@@ -1036,7 +1036,7 @@ class UbuntuBootstrapLocalizationsEt extends UbuntuBootstrapLocalizations {
 
   @override
   String installationSlidesAccessibilityBody(String DISTRO) {
-    return '$DISTRO filosoofia põhineb arusaamal, et arvutid sobivad kõigile. Laia valiku hõlbustustarvikute ning võimaluste abil kohendada keelt, värve ja teksti suurust tagab $DISTRO arvutikasutuse mugavuse kõigile, kes iganes te pole või kus iganes te ka ei viibi.';
+    return '$DISTRO filosoofia põhineb arusaamal, et arvutid sobivad kõigile. Laia valiku hõlbustustarvikute ning võimaluste abil kohendada keelt, värve ja teksti suurust tagab $DISTRO arvutikasutuse mugavuse kõigile, kes iganes sa pole või kus iganes sa ka ei viibi.';
   }
 
   @override
