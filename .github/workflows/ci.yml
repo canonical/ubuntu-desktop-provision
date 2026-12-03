@@ -299,7 +299,7 @@ jobs:
 
   ubuntu-desktop-init-session:
     name: "ubuntu-desktop-init-session: Build and autopkgtest"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -308,16 +308,43 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y autopkgtest
           sudo apt-get build-dep -y ./ubuntu-desktop-init-session
+          sudo apt-get build-dep -y ./provd
 
-      - name: Build package
+      - name: Build ubuntu-desktop-init-session
         run: dpkg-buildpackage -us -uc -b
         working-directory: ubuntu-desktop-init-session
+
+      - name: Set up Go for provd
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: "./provd/go.mod"
+
+      - name: Build provd deb
+        working-directory: provd
+        run: |
+          set -eu
+          VERSION=$(dpkg-parsechangelog -S Version)
+          ARCH=$(dpkg --print-architecture)
+          PKGDIR=$(mktemp -d)
+          mkdir -p "$PKGDIR/usr/libexec" "$PKGDIR/DEBIAN"
+          go build -buildmode=pie -o "$PKGDIR/usr/libexec/provd" ./cmd/provd
+          cat > "$PKGDIR/DEBIAN/control" <<CTRL
+          Package: provd
+          Version: $VERSION
+          Architecture: $ARCH
+          Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+          Depends: libc6, libcrypt1, libglib2.0-0t64, libgtk-3-0t64
+          Description: Ubuntu init backend
+           Backend service used by Ubuntu init to
+           perform different system setup activities.
+          CTRL
+          dpkg-deb --build "$PKGDIR" ../provd_"$VERSION"_"$ARCH".deb
 
       - name: Run container autopkgtests
         run: |
           sudo apt-get install -y podman
           autopkgtest-build-podman --vendor ubuntu --release devel
-          autopkgtest ../ubuntu-desktop-init-session_*.deb . \
+          autopkgtest ../ubuntu-desktop-init-session_*.deb ../provd_*.deb . \
             -- podman autopkgtest/ubuntu:devel
         working-directory: ubuntu-desktop-init-session
 
