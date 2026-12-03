@@ -1542,7 +1542,7 @@ class UbuntuBootstrapLocalizationsSk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests =>
-      'Tento počítač používa manuálny zoznam povolených na overenie softvéru pri spustení.';
+      'Tento počítač používa manuálny zoznam povolení na overenie softvéru pri spustení.';
 
   @override
   String get tpmActionErrorKindAddonDriversPresent =>
@@ -1656,11 +1656,11 @@ class UbuntuBootstrapLocalizationsSk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootModeHint =>
-      'Skontrolujte, či je režim secure boot nastavený na \"deployed\".';
+      'Skontrolujte, či je režim secure boot nastavený na „deployed\".';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsNoKernelIommuHint =>
-      'Táto funkcia môže byť označovaná ako \"Virtualization Technology\", \"VT-d\" alebo \"AMD-Vi\".';
+      'Táto funkcia môže byť označená ako „Virtualization Technology“, „VT-d“ alebo „AMD-Vi“.';
 
   @override
   String get tpmActionFixActionProceedDescription =>
@@ -1680,11 +1680,11 @@ class UbuntuBootstrapLocalizationsSk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionClearTpmWarningTitle =>
-      'Vymazanie TPM vymaže všetky šifrovacie kľúče';
+      'Vymazaním TPM sa vymažú všetky šifrovacie kľúče';
 
   @override
   String get tpmActionFixActionClearTpmWarningBody =>
-      'Stratíte prístup ku všetkým údajom v šifrovaných jednotkách, pre ktoré nemáte kľúče na obnovenie. Naruší to aj ďalšie funkcie, ktoré závisia od TPM, ako je overovanie a certifikáty.';
+      'Stratíte prístup ku všetkým údajom na šifrovaných jednotkách, pre ktoré nemáte obnovovacie kľúče. Znefunkční to aj ďalšie funkcie závislé od TPM, ako je overovanie a certifikáty.';
 
   @override
   String get tpmActionFixActionClearTpmConfirmationLabel =>

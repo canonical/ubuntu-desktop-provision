@@ -113,11 +113,10 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String get autoinstallGenericErrorMessage =>
-      'Installation cannot continue with the provided autoinstall file.';
+      '提供された自動インストールファイルでインストールを続行できません。';
 
   @override
-  String get autoinstallValidationErrorMessage =>
-      'There is an issue with the provided autoinstall file.';
+  String get autoinstallValidationErrorMessage => '提供された自動インストールファイルに問題があります。';
 
   @override
   String get autoinstallCloudInitSchemaValidationErrorMessage =>
@@ -399,7 +398,7 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String get passphraseTypePageBodyAuthRequired =>
-      'Hardware-backed encryption requires additional security in this computer.';
+      'ハードウェアによる暗号化を使用するには、コンピューターに追加のセキュリティが必要です。';
 
   @override
   String get passphrasePagePassphraseEntropyBelowMin =>
@@ -571,11 +570,11 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
   }
 
   @override
-  String get installationTypeManual => '手動パーティショニング';
+  String get installationTypeManual => '手動インストール';
 
   @override
   String installationTypeManualInfo(String DISTRO) {
-    return '自分で $DISTRO をインストールするパーティションの作成やサイズ変更を行ったり、インストールに複数のパーティションを選択することもできます。';
+    return 'ディスク構成をカスタマイズしたい上級ユーザー向け。';
   }
 
   @override
@@ -608,7 +607,7 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String installAlongsideHiddenPartitions(int num, String url) {
-    return '$numの小さなパーティションは非表示になっています、<a href=\"$url\">高度なパーティションツール</a>で更に多くの機能を使ってください';
+    return '$numつの小さなパーティションが非表示になっています、<a href=\"$url\">高度なパーティションツール</a>で更に多くの機能を使ってください';
   }
 
   @override
@@ -1286,7 +1285,7 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String landscapeMagicAttachInstructions(String url) {
-    return 'QRコードをスキャンするか、 <a href=\"https://$url\"> にあるコードを入力してください';
+    return 'QRコードをスキャンするか、<a href=\"https://$url\">$url</a> で以下のコードを入力してください';
   }
 
   @override
@@ -1366,17 +1365,16 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
   String get tpmActionPageTitle => 'ハードウェアベースの暗号化を有効にできません';
 
   @override
-  String get tpmActionPageTitleActionable =>
-      'There is an issue with hardware-backed encryption';
+  String get tpmActionPageTitleActionable => 'ハードウェアベースの暗号化に問題があります';
 
   @override
-  String get tpmActionBadgeLabel => 'Action required';
+  String get tpmActionBadgeLabel => '対応が必要です';
 
   @override
-  String get tpmActionDetailsLabel => 'Technical details';
+  String get tpmActionDetailsLabel => '技術的な詳細';
 
   @override
-  String get tpmActionConfirmLabel => 'Confirm';
+  String get tpmActionConfirmLabel => '確認';
 
   @override
   String tpmActionSolutionLabel(int n, String text) {
@@ -1389,8 +1387,7 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
   }
 
   @override
-  String get tpmActionDocumentationLinkLabel =>
-      'Learn more about hardware-backed encryption';
+  String get tpmActionDocumentationLinkLabel => 'ハードウェアベースの暗号化について詳しく知る';
 
   @override
   String get tpmActionErrorSupportLabel =>
@@ -1414,16 +1411,16 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
   String get tpmActionErrorKindRebootRequired => '再起動が必要です。';
 
   @override
-  String get tpmActionErrorKindUnexpectedAction => 'Unexpected action.';
+  String get tpmActionErrorKindUnexpectedAction => '予期せぬ操作です。';
 
   @override
-  String get tpmActionErrorKindMissingArgument => 'Missing argument.';
+  String get tpmActionErrorKindMissingArgument => '引数がありません。';
 
   @override
-  String get tpmActionErrorKindInvalidArgument => 'Invalid argument.';
+  String get tpmActionErrorKindInvalidArgument => '不正な引数です。';
 
   @override
-  String get tpmActionErrorKindActionFailed => 'Action failed.';
+  String get tpmActionErrorKindActionFailed => '操作に失敗しました。';
 
   @override
   String get tpmActionErrorKindRunningInVm => '現在の環境は仮想マシンです。';
@@ -1483,7 +1480,7 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindInvalidSecureBootMode =>
-      'Secure boot is disabled in this computer or is not set in deployed mode.';
+      'このコンピューターでセキュアブートが無効になっているか、デプロイモードに設定されていません。';
 
   @override
   String get tpmActionErrorKindWeakSecureBootAlgorithmDetected =>
@@ -1491,7 +1488,7 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests =>
-      'This computer is using a manual allowlist to verify software at startup.';
+      'このコンピューターは起動時のソフトウェア検証に手動の許可リストを使用しています。';
 
   @override
   String get tpmActionErrorKindAddonDriversPresent =>
@@ -1499,21 +1496,19 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindNoHardwareRootOfTrust =>
-      'This computer is missing a required security feature (hardware root of trust).';
+      'このコンピューターには必要なセキュリティ機能（ハードウェアの信頼の起点（Root of Trust））がありません。';
 
   @override
-  String get tpmActionErrorKindGenericTpm =>
-      'There is an issue with this computer\'s TPM.';
+  String get tpmActionErrorKindGenericTpm => 'このコンピューターのTPMに問題があります。';
 
   @override
-  String get tpmActionErrorKindGenericFirmware =>
-      'There is an issue with this computer\'s firmware.';
+  String get tpmActionErrorKindGenericFirmware => 'このコンピューターのファームウェアに問題があります。';
 
   @override
-  String get tpmActionFixActionReboot => 'Restart';
+  String get tpmActionFixActionReboot => '再起動';
 
   @override
-  String get tpmActionFixActionShutdown => 'Power off';
+  String get tpmActionFixActionShutdown => '電源オフ';
 
   @override
   String get tpmActionFixActionRebootToFwSettings =>
@@ -1576,10 +1571,10 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
   String get tpmActionFixActionClearTpmViaFirmware => 'Clear TPM on restart';
 
   @override
-  String get tpmActionFixActionClearTpm => 'Clear TPM';
+  String get tpmActionFixActionClearTpm => 'TPMをクリア';
 
   @override
-  String get tpmActionFixActionProceed => 'Ignore';
+  String get tpmActionFixActionProceed => '無視';
 
   @override
   String get tpmActionFixActionRebootDescription =>
@@ -1614,7 +1609,7 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
       'Ignoring this issue might result in a less secure installation.';
 
   @override
-  String get tpmActionRestartLabel => 'Restart';
+  String get tpmActionRestartLabel => '再起動';
 
   @override
   String get tpmActionRestartAndEnableTpmLabel => 'Restart and enable TPM';
@@ -1623,19 +1618,19 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
   String get tpmActionRestartAndClearTpmLabel => 'Restart and clear TPM';
 
   @override
-  String get tpmActionIgnoreAndContinueLabel => 'Ignore and continue';
+  String get tpmActionIgnoreAndContinueLabel => '無視して続行';
 
   @override
   String get tpmActionFixActionClearTpmWarningTitle =>
-      'Clearing the TPM erases all encryption keys';
+      'TPMをクリアすると暗号鍵がすべて消去されます';
 
   @override
   String get tpmActionFixActionClearTpmWarningBody =>
-      'You will lose access to all data in encrypted drives for which you do not have recovery keys. It will also break other features that depend on the TPM, such as authentication and certificates.';
+      'リカバリーキーを持っていない暗号化ドライブ内のすべてのデータにアクセスできなくなります。また、TPMに依存するその他の機能（認証や証明書など）も動作しなくなります。';
 
   @override
   String get tpmActionFixActionClearTpmConfirmationLabel =>
-      'I understand the consequences of clearing the TPM';
+      '私はTPMのクリアによる影響を理解しています';
 
   @override
   String get tpmActionFixActionCaveatConfirm =>
@@ -1669,6 +1664,6 @@ class UbuntuBootstrapLocalizationsJa extends UbuntuBootstrapLocalizations {
 
   @override
   String stepIndicatorLabel(int CURRENT_STEP, int TOTAL_STEPS) {
-    return 'Step $CURRENT_STEP of $TOTAL_STEPS';
+    return 'ステップ $CURRENT_STEP / $TOTAL_STEPS';
   }
 }

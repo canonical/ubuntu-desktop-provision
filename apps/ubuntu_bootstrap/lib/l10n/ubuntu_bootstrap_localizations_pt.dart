@@ -1841,6 +1841,26 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
       'Para usuários em organizações que fornecem um arquivo de instalação automática via Landscape.';
 
   @override
+  String get autoinstallErrorMessage =>
+      'Um comando no arquivo de instalação automática não foi executado durante a instalação.';
+
+  @override
+  String get autoinstallGenericErrorMessage =>
+      'A instalação não pode prosseguir com o arquivo de instalação automática fornecido.';
+
+  @override
+  String get autoinstallValidationErrorMessage =>
+      'Há um problema com o arquivo de instalação automática fornecido.';
+
+  @override
+  String get autoinstallCloudInitSchemaValidationErrorMessage =>
+      'Há um problema com os dados do usuário cloud-init fornecidos no arquivo de instalação automática.';
+
+  @override
+  String get autoinstallErrorInstructions =>
+      'Você precisará reiniciar a instalação. Verifique o arquivo de instalação automática, escolha um tipo de instalação diferente ou entre em contato com o suporte de TI.';
+
+  @override
   String get changeButtonText => 'Alterar';
 
   @override
@@ -2067,11 +2087,11 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
 
   @override
   String get passphrasePageBodyPassphrase =>
-      'Você precisará inserir sua senha sempre que ligar o computador. Essa senha é diferente da sua senha de usuário. Você poderá alterá-la posteriormente, mas não desativá-la. Caso se esqueça da sua senha, poderá recuperar o acesso ao disco utilizando a chave de recuperação.';
+      'Você precisará inserir sua senha sempre que ligar o computador. Essa senha é diferente da sua senha de usuário. Você poderá alterá-la posteriormente no Centro de Segurança.';
 
   @override
   String get passphrasePageBodyPin =>
-      'Você precisará inserir seu PIN sempre que ligar o computador. Este PIN é diferente da sua senha de usuário. Você poderá alterá-lo posteriormente, mas não desativá-lo. Caso esqueça seu PIN, você poderá recuperar o acesso ao disco usando a chave de recuperação.';
+      'Você precisará inserir seu PIN sempre que ligar o computador. Este PIN é diferente da sua senha de usuário. Você poderá alterá-lo posteriormente no Centro de Segurança.';
 
   @override
   String get passphrasePageChoosePassphraseHint => 'Senha';
@@ -2098,14 +2118,15 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
   String get passphrasePageMismatchPin => 'Os PINs não combinam';
 
   @override
-  String get passphraseTypePassphraseTileTitle => 'Exigir uma senha';
+  String get passphraseTypePassphraseTileTitle =>
+      'Exigir uma senha na inicialização';
 
   @override
   String get passphraseTypePassphraseTileSubTitle =>
       'Extremamente seguro. Você precisará inserir uma senha mais longa sempre que ligar o computador.';
 
   @override
-  String get passphraseTypePinTileTitle => 'Exigir um PIN';
+  String get passphraseTypePinTileTitle => 'Exigir um PIN na inicialização';
 
   @override
   String get passphraseTypePinTileSubTitle =>
@@ -2119,7 +2140,11 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
 
   @override
   String get passphraseTypePageBody =>
-      'Por padrão, o Trusted Platform Module (TPM) do computador desbloqueará o disco durante a inicialização. Você também tem opções para proteger ainda mais seus dados.';
+      'Por padrão, o disco será desbloqueado automaticamente durante a inicialização. Você também tem opções para proteger ainda mais seus dados.';
+
+  @override
+  String get passphraseTypePageBodyAuthRequired =>
+      'A criptografia com suporte de hardware requer segurança adicional neste computador.';
 
   @override
   String get passphrasePagePassphraseEntropyBelowMin =>
@@ -2179,7 +2204,7 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
       'Todos os dados e partições do disco serão apagados, incluindo os sistemas operacionais.';
 
   @override
-  String get installationTypeAdvancedLabel => 'Mostrar opções avançadas...';
+  String get installationTypeAdvancedLabel => 'Opções avançadas';
 
   @override
   String get installationTypeAdvancedTitle =>
@@ -2206,6 +2231,15 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
 
   @override
   String get installationTypeLVMEncryption => 'Criptografar com um senha';
+
+  @override
+  String installationTypeLVMEncryptionInfoResolute(String advancedHint) {
+    return 'Você precisará digitar uma senha toda vez que ligar o computador. $advancedHint';
+  }
+
+  @override
+  String get installationTypeLVMEncryptionInfo2 =>
+      'Isso utiliza LVM com criptografia LUKS.';
 
   @override
   String get installationTypeLVMEncryptionSelected =>
@@ -2235,6 +2269,14 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
 
   @override
   String get installationTypeTPM => 'Use criptografia com suporte de hardware';
+
+  @override
+  String get installationTypeTPMInfoResolute =>
+      'O disco será desbloqueado automaticamente durante a inicialização.';
+
+  @override
+  String get installationTypeTPMInfoUnavailable =>
+      'Não disponível neste computador.';
 
   @override
   String get installationTypeTPMSelected => 'TPM selecionado';
@@ -2361,6 +2403,14 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
       String mountpoint, String format) {
     return '$format não é um sistema de arquivos compatível com $mountpoint';
   }
+
+  @override
+  String get allocateDiskSpaceBootMustBeExt4 =>
+      '/boot deve ser montado em uma partição ext4';
+
+  @override
+  String get allocateDiskSpaceBootMustBeExt4Info =>
+      'Use uma partição ext4 para / ou crie uma partição ext4 separada para /boot';
 
   @override
   String get diskHeadersDevice => 'Dispositivo';
@@ -2612,6 +2662,9 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
   String get restartComputerTitle => 'Reiniciar o computador?';
 
   @override
+  String get restartInstaller => 'Reiniciar instalador';
+
+  @override
   String get restartIntoWindows => 'Reiniciar no Windows';
 
   @override
@@ -2712,7 +2765,7 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
   }
 
   @override
-  String get installationSlidesAccessibilityOrca => 'Leitor de Tela Orca';
+  String get installationSlidesAccessibilityOrca => 'Leitor de tela Orca';
 
   @override
   String get installationSlidesAccessibilityLanguages => 'Suporte a idioma';
@@ -3087,7 +3140,12 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
   String get minimizeIconSemanticLabel => 'Minimizar';
 
   @override
-  String get tpmActionPageTitle => 'Criptografia com suporte de hardware';
+  String get tpmActionPageTitle =>
+      'A criptografia com suporte de hardware não pôde ser ativada';
+
+  @override
+  String get tpmActionPageTitleActionable =>
+      'Há um problema com a criptografia apoiada por hardware';
 
   @override
   String get tpmActionBadgeLabel => 'Ação necessária';
@@ -3099,89 +3157,142 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
   String get tpmActionConfirmLabel => 'Confirmar';
 
   @override
-  String get tpmActionErrorKindInternal => 'Interno';
+  String tpmActionSolutionLabel(int n, String text) {
+    return 'Solução $n: $text';
+  }
 
   @override
-  String get tpmActionErrorKindShutdownRequired => 'Desligamento necessário';
+  String tpmActionSingleSolutionLabel(String text) {
+    return 'Solução: $text';
+  }
 
   @override
-  String get tpmActionErrorKindRebootRequired => 'Reinicialização necessária';
+  String get tpmActionDocumentationLinkLabel =>
+      'Saiba mais sobre criptografia com suporte de hardware';
 
   @override
-  String get tpmActionErrorKindUnexpectedAction => 'Ação inesperada';
+  String get tpmActionErrorSupportLabel =>
+      'Experimente as soluções abaixo, entre em contato com o suporte de TI ou escolha um método de criptografia diferente.';
 
   @override
-  String get tpmActionErrorKindMissingArgument => 'Argumento Ausente';
+  String get tpmActionErrorSupportSingleLabel =>
+      'Experimente a solução abaixo, entre em contato com o suporte de TI ou escolha um método de criptografia diferente.';
 
   @override
-  String get tpmActionErrorKindInvalidArgument => 'Argumento inválido';
+  String get tpmActionErrorSupportNoActionLabel =>
+      'Entre em contato com o suporte de TI ou escolha um método de criptografia diferente.';
 
   @override
-  String get tpmActionErrorKindActionFailed => 'Ação Falhou';
+  String get tpmActionErrorKindInternal => 'Erro interno.';
 
   @override
-  String get tpmActionErrorKindRunningInVm => 'Executando em VM';
+  String get tpmActionErrorKindShutdownRequired => 'É necessário desligar.';
 
   @override
-  String get tpmActionErrorKindSystemNotEfi => 'Sistema não EFI';
+  String get tpmActionErrorKindRebootRequired => 'É necessário reiniciar.';
 
   @override
-  String get tpmActionErrorKindEfiVariableAccess => 'Acesso variável EFI';
+  String get tpmActionErrorKindUnexpectedAction => 'Ação inesperada.';
+
+  @override
+  String get tpmActionErrorKindMissingArgument => 'Argumento ausente.';
+
+  @override
+  String get tpmActionErrorKindInvalidArgument => 'Argumento inválido.';
+
+  @override
+  String get tpmActionErrorKindActionFailed => 'Ação falhou.';
+
+  @override
+  String get tpmActionErrorKindRunningInVm =>
+      'O ambiente atual é uma máquina virtual.';
+
+  @override
+  String get tpmActionErrorKindSystemNotEfi =>
+      'Este computador está usando firmware mais antigo (BIOS legado) que não é compatível com este método de criptografia.';
+
+  @override
+  String get tpmActionErrorKindEfiVariableAccess =>
+      'Há um problema com o firmware deste computador.';
 
   @override
   String get tpmActionErrorKindNoSuitableTpm2Device =>
-      'Nenhum dispositivo TPM2 adequado';
+      'Este computador não possui o hardware de segurança necessário (TPM 2.0) para este método de criptografia.';
 
   @override
   String get tpmActionErrorKindTpmDeviceDisabled =>
-      'Dispositivo TPM desativado';
+      'O TPM deste computador está desativado.';
 
   @override
   String get tpmActionErrorKindTpmHierarchiesOwned =>
-      'Hierarquias TPM de propriedade';
+      'O TPM deste computador já está em uso por outro sistema ou aplicativo.';
 
   @override
   String get tpmActionErrorKindTpmDeviceLockoutLockedOut =>
-      'Bloqueio do dispositivo TPM Bloqueado';
+      'O TPM deste computador está bloqueado no momento.';
 
   @override
   String get tpmActionErrorKindInsufficientTpmStorage =>
-      'Armazenamento insuficiente de TPM';
+      'O TPM deste computador não tem armazenamento suficiente disponível.';
 
   @override
   String get tpmActionErrorKindUnsupportedPlatform =>
-      'Plataforma não suportada';
+      'Este computador não é compatível com criptografia baseada em hardware.';
 
   @override
-  String get tpmActionErrorKindUefiDebuggingEnabled => 'Depuração UEFI ativada';
+  String get tpmActionErrorKindUefiDebuggingEnabled =>
+      'A depuração UEFI está ativada.';
 
   @override
   String get tpmActionErrorKindInsufficientDmaProtection =>
-      'Proteção DMA insuficiente';
+      'Este computador não possui um recurso de segurança necessário (proteção DMA).';
 
   @override
-  String get tpmActionErrorKindNoKernelIommu => 'Sem IOMMU do kernel';
+  String get tpmActionErrorKindNoKernelIommu =>
+      'Este computador não possui um recurso de segurança necessário (IOMMU).';
 
   @override
-  String get tpmActionErrorKindHostSecurity => 'Segurança do host';
+  String get tpmActionErrorKindHostSecurity =>
+      'Há um problema com a configuração de segurança deste computador.';
 
   @override
   String get tpmActionErrorKindSysPrepApplicationsPresent =>
-      'Apresentam os aplicativos Sys Prep';
+      'Há um software em execução na inicialização que pode impedir uma conexão segura com o TPM do computador.';
 
   @override
-  String get tpmActionErrorKindAbsolutePresent => 'Presente Absoluto';
+  String get tpmActionErrorKindAbsolutePresent =>
+      'O Módulo de Persistência Absoluta está habilitado neste computador.';
 
   @override
   String get tpmActionErrorKindInvalidSecureBootMode =>
-      'Modo SecureBoot inválido';
+      'A inicialização segura está desativada neste computador ou não está definida no modo implantado.';
 
   @override
   String get tpmActionErrorKindWeakSecureBootAlgorithmDetected =>
-      'Algoritmo SecureBoot fraco detectado';
+      'Alguns dos certificados que verificam o software neste computador estão desatualizados ou usam proteção fraca.';
 
   @override
-  String get tpmActionFixActionReboot => 'Reinicializar';
+  String get tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests =>
+      'Este computador está usando uma lista de permissões manual para verificar o software na inicialização.';
+
+  @override
+  String get tpmActionErrorKindAddonDriversPresent =>
+      'Drivers complementares estão presentes.';
+
+  @override
+  String get tpmActionErrorKindNoHardwareRootOfTrust =>
+      'Este computador não possui um recurso de segurança necessário (raiz de confiança do hardware).';
+
+  @override
+  String get tpmActionErrorKindGenericTpm =>
+      'Há um problema com o TPM deste computador.';
+
+  @override
+  String get tpmActionErrorKindGenericFirmware =>
+      'Há um problema com o firmware deste computador.';
+
+  @override
+  String get tpmActionFixActionReboot => 'Reiniciar';
 
   @override
   String get tpmActionFixActionShutdown => 'Desligar';
@@ -3189,6 +3300,46 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
   @override
   String get tpmActionFixActionRebootToFwSettings =>
       'Reiniciar para as configurações do firmware';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsInstructions =>
+      'Se as configurações do firmware não carregarem automaticamente, reinicie e pressione a tecla de configurações repetidamente durante a inicialização (geralmente F2, F10 ou Delete).';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsInsufficientDmaProtection =>
+      'Ativar a proteção DMA manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsInsufficientTpmStorage =>
+      'Limpar TPM manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootMode =>
+      'Ativar a inicialização segura manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsNoKernelIommu =>
+      'Ativar IOMMU manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsNoSuitablePcrBank =>
+      'Ativar bancos de PCR manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsTpmDeviceDisabled =>
+      'Ativar TPM manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsTpmDeviceLockoutLockedOut =>
+      'Limpar TPM manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsTpmHierarchiesOwned =>
+      'Limpar TPM manualmente';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsAbsolutePresent =>
+      'Desativar o Módulo de Persistência Absoluta manualmente';
 
   @override
   String get tpmActionFixActionContactOem =>
@@ -3200,18 +3351,109 @@ class UbuntuBootstrapLocalizationsPtBr extends UbuntuBootstrapLocalizationsPt {
 
   @override
   String get tpmActionFixActionEnableTpmViaFirmware =>
-      'Habilitar TPM via firmware';
+      'Ativar TPM via firmware';
 
   @override
   String get tpmActionFixActionEnableAndClearTpmViaFirmware =>
-      'Ativar e limpar o TPM via firmware';
+      'Ativar e limpar o TPM ao reiniciar';
 
   @override
-  String get tpmActionFixActionClearTpmViaFirmware => 'Limpar TPM via firmware';
+  String get tpmActionFixActionClearTpmViaFirmware => 'Limpar TPM ao reiniciar';
 
   @override
   String get tpmActionFixActionClearTpm => 'Limpar TPM';
 
   @override
-  String get tpmActionFixActionProceed => 'Prosseguir';
+  String get tpmActionFixActionProceed => 'Ignorar';
+
+  @override
+  String get tpmActionFixActionRebootDescription =>
+      'Reinicie o computador para concluir ações anteriores.';
+
+  @override
+  String get tpmActionFixActionRebootTpmDeviceFailureDescription =>
+      'Reiniciar o computador pode corrigir o problema.';
+
+  @override
+  String get tpmActionFixActionShutdownDescription =>
+      'Desligue o computador para concluir ações anteriores.';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsDescription =>
+      'Você pode fazer isso nas configurações de firmware do seu computador.';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsWithDocsDescription =>
+      'Talvez você consiga fazer isso nas configurações de firmware do seu computador. Verifique a documentação do fornecedor da CPU para obter orientação.';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootModeHint =>
+      'Verifique se o modo de inicialização segura está definido como \"implantado\".';
+
+  @override
+  String get tpmActionFixActionRebootToFwSettingsNoKernelIommuHint =>
+      'Esse recurso pode ser chamado de \"Tecnologia de Virtualização\", \"VT-d\" ou \"AMD-Vi\".';
+
+  @override
+  String get tpmActionFixActionProceedDescription =>
+      'Ignorar esse problema pode resultar em uma instalação menos segura.';
+
+  @override
+  String get tpmActionRestartLabel => 'Reiniciar';
+
+  @override
+  String get tpmActionRestartAndEnableTpmLabel => 'Reiniciar e ativar o TPM';
+
+  @override
+  String get tpmActionRestartAndClearTpmLabel => 'Reiniciar e limpar o TPM';
+
+  @override
+  String get tpmActionIgnoreAndContinueLabel => 'Ignorar e continuar';
+
+  @override
+  String get tpmActionFixActionClearTpmWarningTitle =>
+      'Limpar o TPM apaga todas as chaves de criptografia';
+
+  @override
+  String get tpmActionFixActionClearTpmWarningBody =>
+      'Você perderá o acesso a todos os dados em unidades criptografadas para as quais não possui chaves de recuperação. Ele também quebrará outros recursos que dependem do TPM, como autenticação e certificados.';
+
+  @override
+  String get tpmActionFixActionClearTpmConfirmationLabel =>
+      'Eu entendo as consequências de limpar o TPM';
+
+  @override
+  String get tpmActionFixActionCaveatConfirm =>
+      'Você pode ser solicitado a confirmar esta ação ao reiniciar.';
+
+  @override
+  String get tpmActionFixActionCaveatRetry =>
+      'Então você precisará iniciar a instalação novamente.';
+
+  @override
+  String get tpmActionErrorTitle => 'Esta solução falhou';
+
+  @override
+  String get tpmActionErrorDescription =>
+      'Experimente uma solução diferente ou entre em contato com o suporte de TI.';
+
+  @override
+  String get installationLogSemanticLabel => 'Relatório de instalação';
+
+  @override
+  String get manualPartitioningWarningBody =>
+      'Tente outra coisa. Você também pode <a href=\"\">enviar um relatório de erro</a>.';
+
+  @override
+  String get manualPartitioningBootMustBeExt4WarningTitle =>
+      '/boot deve ser montado em uma partição ext4';
+
+  @override
+  String get manualPartitioningBootMustBeExt4WarningBody =>
+      'Use uma partição ext4 para / ou crie uma partição ext4 separada para /boot';
+
+  @override
+  String stepIndicatorLabel(int CURRENT_STEP, int TOTAL_STEPS) {
+    return 'Passo $CURRENT_STEP de $TOTAL_STEPS';
+  }
 }
