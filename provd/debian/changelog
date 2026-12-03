@@ -1,6 +1,6 @@
 provd (0.1.6) noble; urgency=medium
 
-  * Slim provd down to its daemon and depend on ubuntu-desktop-init-session.
+  * Slim provd down to its daemon.
 
  -- Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>  Tue, 01 Dec 2026 00:00:00 +0000
 

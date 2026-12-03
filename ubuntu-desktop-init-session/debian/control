@@ -11,6 +11,7 @@ Conflicts: gnome-initial-setup
 Replaces: gnome-initial-setup
 Depends: gdm3 (>= 49~beta-0ubuntu1), gnome-shell, gnome-session-bin, polkitd,
          dconf-gsettings-backend | gsettings-backend,
+         provd,
          snapd (>= 2.59), ${misc:Depends}
 Description: Ubuntu Desktop first-boot session
  Session and supporting services for the Ubuntu Desktop first-boot setup.
