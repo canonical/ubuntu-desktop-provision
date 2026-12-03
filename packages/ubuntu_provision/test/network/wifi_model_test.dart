@@ -428,6 +428,52 @@ void main() {
     expect(wasNotified, isTrue);
   });
 
+  test('keeps the device instance for the same hwAddress', () {
+    when(service.wirelessDevices).thenReturn([device]);
+    serviceChanged.add(['Devices']);
+    final modelDevice = model.devices.single;
+    model.selectDevice(modelDevice);
+
+    // a new D-Bus object for a device, as NetworkManager creates on restart
+    MockNetworkManagerDevice mockDevice(String hwAddress) {
+      final mock = MockNetworkManagerDevice();
+      when(mock.udi).thenReturn('test udi');
+      when(mock.hwAddress).thenReturn(hwAddress);
+      when(mock.propertiesChanged).thenAnswer((_) => deviceChanged.stream);
+      when(mock.state).thenReturn(NetworkManagerDeviceState.disconnected);
+      when(mock.wireless).thenReturn(wireless);
+      return mock;
+    }
+
+    // the device is updated without leaving the device list
+    final updated = mockDevice('test address');
+    when(service.wirelessDevices).thenReturn([updated]);
+    serviceChanged.add(['Devices']);
+
+    expect(model.devices.single, same(modelDevice));
+    // it is the same instance, but tracks the new D-Bus object
+    expect(modelDevice.device, same(updated));
+    expect(model.selectedDevice, same(modelDevice));
+
+    // the device leaves the device list and comes back
+    when(service.wirelessDevices).thenReturn([]);
+    serviceChanged.add(['Devices']);
+    expect(model.devices, isEmpty);
+
+    final readded = mockDevice('test address');
+    when(service.wirelessDevices).thenReturn([readded]);
+    serviceChanged.add(['Devices']);
+
+    expect(model.devices.single, same(modelDevice));
+
+    // a device with another hwAddress gets an instance of its own
+    final other = mockDevice('other address');
+    when(service.wirelessDevices).thenReturn([other]);
+    serviceChanged.add(['Devices']);
+
+    expect(model.devices.single, isNot(same(modelDevice)));
+  });
+
   test('available connection', () async {
     when(device.activeConnection).thenReturn(null);
     when(wireless.accessPoints).thenReturn([ap]);

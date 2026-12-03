@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -114,13 +113,6 @@ class _WifiViewState extends ConsumerState<WifiView> {
   }
 }
 
-final wifiDeviceProvider = Provider.family<WifiDevice?, String>(
-  (ref, hwAddress) => ref
-      .watch(wifiModelProvider)
-      .devices
-      .firstWhereOrNull((device) => device.hwAddress == hwAddress),
-);
-
 class WifiListView extends ConsumerWidget {
   const WifiListView({
     required this.onSelected,
@@ -155,7 +147,7 @@ class WifiListView extends ConsumerWidget {
                   key: ValueKey(device.hwAddress),
                   selected: model.isSelectedDevice(device),
                   showDevice: devices.length > 1,
-                  deviceId: device.hwAddress,
+                  device: device,
                   onSelected: (device, accessPoint) {
                     model.selectDevice(device);
                     onSelected(device, accessPoint);
@@ -170,25 +162,22 @@ class WifiListView extends ConsumerWidget {
   }
 }
 
-class WifiListTile extends ConsumerWidget {
+class WifiListTile extends StatelessWidget {
   const WifiListTile({
+    required this.device,
     required this.selected,
     required this.onSelected,
-    required this.deviceId,
     this.showDevice = true,
     super.key,
   });
 
+  final WifiDevice device;
   final bool selected;
   final OnWifiSelected onSelected;
   final bool showDevice;
 
-  /// The [WifiDevice.hwAddress] of the device shown by this tile.
-  final String deviceId;
-
   Widget _leadingIcon(
     AccessPoint accessPoint,
-    WifiDevice device,
     double? iconSize,
     UbuntuProvisionLocalizations lang,
   ) {
@@ -214,58 +203,61 @@ class WifiListTile extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final device = ref.watch(wifiDeviceProvider(deviceId));
-    if (device == null) return const SizedBox.shrink();
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: device,
+      builder: (context, _) {
+        final lang = NetworkLocalizations.of(context);
+        final textColor = Theme.of(context).textTheme.titleMedium!.color;
+        final iconSize = IconTheme.of(context).size;
 
-    final lang = NetworkLocalizations.of(context);
-    final textColor = Theme.of(context).textTheme.titleMedium!.color;
-    final iconSize = IconTheme.of(context).size;
-
-    final accessPoints = <Widget>[
-      for (final accessPoint in device.accessPoints)
-        ThemedListTile(
-          // Not the name: distinct SSIDs can share it and keys must be unique.
-          key: ValueKey(accessPoint),
-          title: Text(accessPoint.name),
-          leading: _leadingIcon(accessPoint, device, iconSize, lang),
-          selected: selected && device.isSelectedAccessPoint(accessPoint),
-          trailing: Semantics(
-            label: _wifiSemanticsLabel(accessPoint, lang),
-            child: SizedBox(
-              width: iconSize,
-              height: iconSize,
-              child: Icon(_wifiIcon(accessPoint)),
+        final accessPoints = <Widget>[
+          for (final accessPoint in device.accessPoints)
+            ThemedListTile(
+              // Not the name: distinct SSIDs can share it and keys must be unique.
+              key: ValueKey(accessPoint),
+              title: Text(accessPoint.name),
+              leading: _leadingIcon(accessPoint, iconSize, lang),
+              selected: selected && device.isSelectedAccessPoint(accessPoint),
+              trailing: Semantics(
+                label: _wifiSemanticsLabel(accessPoint, lang),
+                child: SizedBox(
+                  width: iconSize,
+                  height: iconSize,
+                  child: Icon(_wifiIcon(accessPoint)),
+                ),
+              ),
+              onTap: () {
+                device.selectAccessPoint(accessPoint);
+                onSelected(device, accessPoint);
+              },
             ),
-          ),
-          onTap: () {
-            device.selectAccessPoint(accessPoint);
-            onSelected(device, accessPoint);
-          },
-        ),
-    ];
+        ];
 
-    return showDevice
-        ? ExpansionTile(
-            initiallyExpanded: true,
-            controlAffinity: ListTileControlAffinity.leading,
-            title: Text(device.model ?? device.interface),
-            textColor: textColor,
-            iconColor: textColor,
-            trailing: device.isConnecting
-                ? SizedBox(
-                    width: iconSize,
-                    height: iconSize,
-                    child: Semantics(
-                      label: lang.networkWifiConnecting,
-                      child:
-                          const YaruCircularProgressIndicator(strokeWidth: 3),
-                    ),
-                  )
-                : null,
-            children: accessPoints,
-          )
-        : Column(children: accessPoints);
+        return showDevice
+            ? ExpansionTile(
+                initiallyExpanded: true,
+                controlAffinity: ListTileControlAffinity.leading,
+                title: Text(device.model ?? device.interface),
+                textColor: textColor,
+                iconColor: textColor,
+                trailing: device.isConnecting
+                    ? SizedBox(
+                        width: iconSize,
+                        height: iconSize,
+                        child: Semantics(
+                          label: lang.networkWifiConnecting,
+                          child: const YaruCircularProgressIndicator(
+                            strokeWidth: 3,
+                          ),
+                        ),
+                      )
+                    : null,
+                children: accessPoints,
+              )
+            : Column(children: accessPoints);
+      },
+    );
   }
 }
 

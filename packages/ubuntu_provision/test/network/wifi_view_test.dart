@@ -472,54 +472,49 @@ void main() {
     expect(selectedDevice, same(device2));
   });
 
-  group('wifiDeviceProvider', () {
-    MockWifiDevice buildDevice(String hwAddress) {
-      final device = MockWifiDevice();
-      when(device.hwAddress).thenReturn(hwAddress);
-      return device;
-    }
+  testWidgets('tile rebuilds when the device notifies', (tester) async {
+    final device = _FakeWifiDevice();
 
-    test('looks devices up by hwAddress, not by position', () {
-      final device1 = buildDevice('aa:aa');
-      final device2 = buildDevice('bb:bb');
-      final model = buildWifiModel(devices: [device1, device2]);
-
-      final container = ProviderContainer(
-        overrides: [wifiModelProvider.overrideWith((_) => model)],
-      );
-      addTearDown(container.dispose);
-
-      expect(container.read(wifiDeviceProvider('aa:aa')), device1);
-      expect(container.read(wifiDeviceProvider('bb:bb')), device2);
-
-      // the first device is removed, shifting the remaining one's index
-      when(model.devices).thenReturn([device2]);
-      container
-        ..invalidate(wifiDeviceProvider('aa:aa'))
-        ..invalidate(wifiDeviceProvider('bb:bb'));
-
-      expect(container.read(wifiDeviceProvider('aa:aa')), isNull);
-      expect(container.read(wifiDeviceProvider('bb:bb')), device2);
-    });
-
-    testWidgets('tile for a removed device renders nothing', (tester) async {
-      final model = buildWifiModel(devices: [buildDevice('aa:aa')]);
-
-      await tester.pumpApp(
-        (_) => ProviderScope(
-          overrides: [wifiModelProvider.overrideWith((_) => model)],
-          child: Material(
-            child: WifiListTile(
-              deviceId: 'gone',
-              selected: false,
-              onSelected: (_, __) {},
-            ),
-          ),
+    await tester.pumpApp(
+      (_) => Material(
+        child: WifiListTile(
+          device: device,
+          selected: false,
+          onSelected: (_, __) {},
         ),
-      );
+      ),
+    );
 
-      expect(tester.takeException(), isNull);
-      expect(find.byType(ThemedListTile), findsNothing);
-    });
+    expect(find.byType(YaruCircularProgressIndicator), findsNothing);
+
+    // the device changes without the model notifying
+    device.isConnecting = true;
+    device.notify();
+    await tester.pump();
+
+    expect(find.byType(YaruCircularProgressIndicator), findsOneWidget);
   });
+}
+
+/// A [WifiDevice] that notifies its listeners like the real one.
+class _FakeWifiDevice extends Fake implements WifiDevice {
+  @override
+  List<AccessPoint> accessPoints = [];
+
+  @override
+  bool isConnecting = false;
+
+  @override
+  String? model = 'model';
+
+  final _notifier = ChangeNotifier();
+
+  @override
+  void addListener(VoidCallback listener) => _notifier.addListener(listener);
+
+  @override
+  void removeListener(VoidCallback listener) =>
+      _notifier.removeListener(listener);
+
+  void notify() => _notifier.notifyListeners();
 }
