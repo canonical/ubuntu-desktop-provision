@@ -4,8 +4,8 @@
 
 override_dh_auto_build:
 	mkdir -p data/usr/share/ubuntu-desktop-init-session
-	dconf compile data/usr/share/ubuntu-desktop-init-session/gnome-initial-setup debian/dconf-db/db.d
+	dconf compile data/usr/share/ubuntu-desktop-init-session/ubuntu-desktop-init-session debian/dconf-db/db.d
 
 override_dh_clean:
 	dh_clean
-	rm -f data/usr/share/ubuntu-desktop-init-session/gnome-initial-setup
+	rm -f data/usr/share/ubuntu-desktop-init-session/ubuntu-desktop-init-session
