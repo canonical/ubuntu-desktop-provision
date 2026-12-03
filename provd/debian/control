@@ -18,8 +18,7 @@ Rules-Requires-Root: no
 
 Package: provd
 Architecture: any
-Depends: ubuntu-desktop-init-session (>= 0.1),
-         ${misc:Depends},
+Depends: ${misc:Depends},
          ${shlibs:Depends},
 Description: Ubuntu init backend
  Backend service used by Ubuntu init to
