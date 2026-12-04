@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
@@ -8,10 +10,6 @@ const _welcomePlanConnectorWidth = 28.0;
 const _welcomePlanMaxWidth = 860.0;
 const _welcomeWhatsNewContentWidth = 800.0;
 
-const _welcomeGlowPrimaryOpacity = 0.34;
-const _welcomeGlowSecondaryOpacity = 0.2;
-const _welcomeGlowTertiaryOpacity = 0.1;
-const _welcomeOverlayOpacity = 0.05;
 const _welcomeStatCardOpacity = 0.08;
 
 /// The dark, full-window background used by the welcome page.
@@ -28,38 +26,73 @@ class WelcomeBackground extends StatelessWidget {
     }
 
     return ColoredBox(
-      color: colorScheme.surface,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.1),
-            radius: 0.9,
-            colors: [
-              YaruColors.orange.withValues(alpha: _welcomeGlowPrimaryOpacity),
-              YaruColors.red.withValues(alpha: _welcomeGlowSecondaryOpacity),
-              YaruColors.purple.withValues(alpha: _welcomeGlowTertiaryOpacity),
-              Colors.transparent,
-            ],
-            stops: const [0, 0.32, 0.55, 0.75],
-          ),
-        ),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                colorScheme.onSurface.withValues(alpha: 0),
-                colorScheme.onSurface.withValues(alpha: _welcomeOverlayOpacity),
-              ],
-              stops: const [0.06, 1],
+      color: YaruColors.jet,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  YaruColors.porcelain.withValues(alpha: 0),
+                  YaruColors.porcelain.withValues(alpha: 0.05),
+                ],
+                stops: const [0.06, 1],
+              ),
             ),
           ),
-          child: child,
-        ),
+          // The CSS centers a fixed 1720 × 1000 layer behind the window.
+          Positioned(
+            top: -6,
+            left: 0,
+            right: 0,
+            height: 1000,
+            child: OverflowBox(
+              minWidth: 1720,
+              maxWidth: 1720,
+              child: ImageFiltered(
+                imageFilter: ui.ImageFilter.blur(sigmaX: 130, sigmaY: 130),
+                child: const CustomPaint(painter: _WelcomeGlowPainter()),
+              ),
+            ),
+          ),
+          child,
+        ],
       ),
     );
   }
+}
+
+class _WelcomeGlowPainter extends CustomPainter {
+  const _WelcomeGlowPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // CSS ellipse: 45% horizontal and 40% vertical radii, centered at 50% 45%.
+    final paint = Paint()
+      ..shader = ui.Gradient.radial(
+        Offset.zero,
+        1,
+        [
+          YaruColors.orange.withValues(alpha: 0.34),
+          YaruColors.red.withValues(alpha: 0.20),
+          YaruColors.magenta.withValues(alpha: 0.10),
+          YaruColors.magenta.withValues(alpha: 0),
+        ],
+        const [0, 0.32, 0.55, 0.75],
+      );
+    canvas
+      ..save()
+      ..translate(size.width * 0.5, size.height * 0.45)
+      ..scale(size.width * 0.45, size.height * 0.40)
+      ..drawCircle(Offset.zero, 1, paint)
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _WelcomeGlowPainter oldDelegate) => false;
 }
 
 /// The mascot animation shown at the top of the welcome page.
