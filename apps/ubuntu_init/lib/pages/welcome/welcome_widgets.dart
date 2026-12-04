@@ -4,8 +4,6 @@ import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
 
-const _welcomeMascotSize = 300.0;
-const _welcomeMascotCompactSize = 120.0;
 const _welcomePlanConnectorWidth = 28.0;
 const _welcomePlanMaxWidth = 860.0;
 const _welcomeWhatsNewContentWidth = 800.0;
@@ -66,9 +64,11 @@ class WelcomeBackground extends StatelessWidget {
 
 /// The mascot animation shown at the top of the welcome page.
 class WelcomeMascot extends StatefulWidget {
-  const WelcomeMascot({required this.compact, this.played = false, super.key});
+  const WelcomeMascot({this.played = false, super.key});
 
-  final bool compact;
+  static const size = 300.0;
+  static const compactSize = 120.0;
+
   final bool played;
 
   @override
@@ -106,8 +106,7 @@ class WelcomeMascotState extends State<WelcomeMascot>
   @override
   Widget build(BuildContext context) {
     return SizedBox.square(
-      dimension:
-          widget.compact ? _welcomeMascotCompactSize : _welcomeMascotSize,
+      dimension: WelcomeMascot.size,
       child: Lottie.asset(
         'assets/mascot-animation.json',
         controller: _controller,
