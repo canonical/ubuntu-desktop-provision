@@ -19,7 +19,7 @@ class WelcomePage extends ConsumerStatefulWidget with ProvisioningPage {
 
   @override
   Future<bool> load(BuildContext context, WidgetRef ref) =>
-      ref.read(welcomeModelProvider).init();
+      ref.read(welcomeModelProvider.notifier).init();
 
   @override
   ConsumerState<WelcomePage> createState() => _WelcomePageState();
@@ -49,7 +49,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
   }
 
   void _finishIntro() {
-    ref.read(welcomeModelProvider).markIntroPlayed();
+    ref.read(welcomeModelProvider.notifier).markIntroPlayed();
     _mascotKey.currentState?.finish();
   }
 
@@ -70,8 +70,8 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = WelcomeLocalizations.of(context);
-    final model = ref.watch(welcomeModelProvider);
-    final product = model.productInfo.toString();
+    final welcomeState = ref.watch(welcomeModelProvider);
+    final product = welcomeState.productInfo.toString();
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final transitionDuration =
         reduceMotion ? Duration.zero : _welcomeTransitionDuration;
@@ -102,7 +102,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                       child: FittedBox(
                         child: WelcomeMascot(
                           key: _mascotKey,
-                          played: model.introPlayed,
+                          played: welcomeState.introPlayed,
                         ),
                       ),
                     ),

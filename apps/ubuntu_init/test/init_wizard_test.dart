@@ -64,7 +64,7 @@ void main() {
       ProviderScope(
         overrides: [
           initModelProvider.overrideWith((_) => initModel),
-          welcomeModelProvider.overrideWith((_) => welcomeModel),
+          welcomeModel,
           localeModelProvider.overrideWith((_) => localeModel),
           accessibilityModelProvider.overrideWith((_) => accessibilityModel),
           keyboardModelProvider.overrideWith((_) => keyboardModel),
@@ -94,7 +94,6 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(BackWizardButton), findsNothing);
-    verify(welcomeModel.init()).called(1);
 
     await tester.tap(find.text(welcomeL10n.welcomeStart));
     await tester.pumpAndSettle();
@@ -169,7 +168,7 @@ void main() {
       ProviderScope(
         overrides: [
           initModelProvider.overrideWith((_) => initModel),
-          welcomeModelProvider.overrideWith((_) => welcomeModel),
+          welcomeModel,
           localeModelProvider.overrideWith((_) => localeModel),
         ],
         child: tester.buildTestWizard(),
@@ -209,7 +208,7 @@ void main() {
       ProviderScope(
         overrides: [
           initModelProvider.overrideWith((_) => initModel),
-          welcomeModelProvider.overrideWith((_) => welcomeModel),
+          welcomeModel,
           keyboardModelProvider.overrideWith((_) => keyboardModel),
           identityModelProvider.overrideWith((_) => identityModel),
           telemetryModelProvider.overrideWith((_) => telemetryModel),

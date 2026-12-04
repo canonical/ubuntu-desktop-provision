@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lottie/lottie.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
-import 'package:ubuntu_init/pages/welcome/welcome_model.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_page.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_widgets.dart';
 import 'package:ubuntu_provision/ubuntu_provision.dart';
@@ -14,12 +14,12 @@ void main() {
   const product = ProductInfo(name: 'Ubuntu', version: '28.04');
 
   Widget buildPage(
-    WelcomeModel model, {
+    Override welcomeModel, {
     bool disableAnimations = false,
   }) {
     return ProviderScope(
       overrides: [
-        welcomeModelProvider.overrideWith((_) => model),
+        welcomeModel,
       ],
       child: Builder(
         builder: (context) => MediaQuery(
