@@ -1,0 +1,24 @@
+// -*- mode: js; js-indent-level: 4; indent-tabs-mode: nil -*-
+//
+// Allow the first-boot session user (group gnome-initial-setup) to configure
+// the system without password dialogs.
+
+polkit.addRule(function(action, subject) {
+    if (!subject.isInGroup('gnome-initial-setup'))
+        return undefined;
+
+    var actionMatches = (action.id.indexOf('org.freedesktop.hostname1.') === 0 ||
+                         action.id.indexOf('org.freedesktop.locale1.') === 0 ||
+                         action.id.indexOf('org.freedesktop.timedate1.') === 0 ||
+                         action.id.indexOf('org.freedesktop.accounts.') === 0 ||
+                         action.id.indexOf('org.freedesktop.NetworkManager.') === 0);
+
+    if (actionMatches) {
+        if (subject.local)
+            return 'yes';
+        else
+            return 'auth_admin';
+    }
+
+    return undefined;
+});

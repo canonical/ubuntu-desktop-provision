@@ -1,0 +1,48 @@
+#!/bin/sh
+set -eu
+
+pkg=ubuntu-desktop-init-session
+
+for f in \
+    /usr/share/gnome-session/sessions/gnome-initial-setup.session \
+    /usr/lib/systemd/user/gnome-session@gnome-initial-setup.target.d/session.conf \
+    /usr/lib/systemd/user/ubuntu-desktop-init-session.service \
+    /usr/lib/systemd/system/ubuntu-desktop-init-session-homedirs.service \
+    /usr/lib/tmpfiles.d/ubuntu-desktop-init-session.conf \
+    /usr/libexec/ubuntu-desktop-init-session/launch \
+    /usr/libexec/ubuntu-desktop-init-session/set-homedirs \
+    /usr/share/gnome-shell/modes/ubuntu-desktop-init.json \
+    /usr/lib/sysusers.d/$pkg.conf \
+    /usr/share/polkit-1/rules.d/20-$pkg.rules \
+    /usr/share/dconf/profile/gnome-initial-setup \
+    /usr/share/$pkg/$pkg
+do
+    test -f "$f" || { echo "missing: $f"; exit 1; }
+done
+test -x /usr/libexec/ubuntu-desktop-init-session/launch
+test -x /usr/libexec/ubuntu-desktop-init-session/set-homedirs
+
+systemd-sysusers
+getent group gnome-initial-setup
+systemd-analyze verify /lib/systemd/system/ubuntu-desktop-init-session-homedirs.service
+XDG_RUNTIME_DIR=$(mktemp -d) systemd-analyze verify --user /usr/lib/systemd/user/ubuntu-desktop-init-session.service
+
+dpkg --remove "$pkg"
+dpkg-query -W -f='${Status}\n' "$pkg" 2>/dev/null | grep -Eq 'not-installed|config-files'
+for f in \
+    /usr/share/gnome-session/sessions/gnome-initial-setup.session \
+    /usr/lib/systemd/user/gnome-session@gnome-initial-setup.target.d/session.conf \
+    /usr/lib/systemd/user/ubuntu-desktop-init-session.service \
+    /usr/lib/systemd/system/ubuntu-desktop-init-session-homedirs.service \
+    /usr/lib/tmpfiles.d/ubuntu-desktop-init-session.conf \
+    /usr/libexec/ubuntu-desktop-init-session/launch \
+    /usr/libexec/ubuntu-desktop-init-session/set-homedirs \
+    /usr/share/gnome-shell/modes/ubuntu-desktop-init.json \
+    /usr/lib/sysusers.d/$pkg.conf \
+    /usr/share/polkit-1/rules.d/20-$pkg.rules \
+    /usr/share/dconf/profile/gnome-initial-setup \
+    /usr/share/$pkg/$pkg
+do
+    test ! -e "$f" || { echo "shipped file remains: $f"; exit 1; }
+done
+echo OK
