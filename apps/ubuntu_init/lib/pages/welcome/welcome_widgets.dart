@@ -11,6 +11,7 @@ const _welcomePlanMaxWidth = 860.0;
 const _welcomeWhatsNewContentWidth = 800.0;
 
 const _welcomeStatCardOpacity = 0.08;
+const _welcomeMascotAsset = 'assets/mascot-animation.json';
 
 /// The dark, full-window background used by the welcome page.
 class WelcomeBackground extends StatelessWidget {
@@ -43,7 +44,6 @@ class WelcomeBackground extends StatelessWidget {
               ),
             ),
           ),
-          // The CSS centers a fixed 1720 × 1000 layer behind the window.
           Positioned(
             top: -6,
             left: 0,
@@ -70,7 +70,6 @@ class _WelcomeGlowPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // CSS ellipse: 45% horizontal and 40% vertical radii, centered at 50% 45%.
     final paint = Paint()
       ..shader = ui.Gradient.radial(
         Offset.zero,
@@ -141,7 +140,7 @@ class WelcomeMascotState extends State<WelcomeMascot>
     return SizedBox.square(
       dimension: WelcomeMascot.size,
       child: Lottie.asset(
-        'assets/mascot-animation.json',
+        _welcomeMascotAsset,
         controller: _controller,
         animate: false,
         onLoaded: _onLoaded,
@@ -172,7 +171,6 @@ class WelcomeHome extends StatelessWidget {
     final l10n = WelcomeLocalizations.of(context);
     final theme = Theme.of(context);
     final leadStyle = theme.textTheme.bodyLarge!.copyWith(
-      fontWeight: FontWeight.w300,
       color: theme.colorScheme.onSurfaceVariant,
     );
     return Column(
@@ -186,9 +184,7 @@ class WelcomeHome extends StatelessWidget {
             child: Text(
               l10n.welcomePageHeader(product),
               textAlign: TextAlign.center,
-              style: theme.textTheme.headlineMedium!.copyWith(
-                fontWeight: FontWeight.w300,
-              ),
+              style: theme.textTheme.headlineMedium,
             ),
           ),
         ),
@@ -224,8 +220,6 @@ class WelcomePlan extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = WelcomeLocalizations.of(context);
 
-    // TODO: Derive these entries from the active InitStep/PageConfigService
-    // pages once the remaining setup steps are finalized.
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: _welcomePlanMaxWidth),
       child: Wrap(
@@ -344,9 +338,7 @@ class WelcomeWhatsNew extends StatelessWidget {
               child: Text(
                 l10n.welcomeWhatsNewTitle(product),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.headlineMedium!.copyWith(
-                  fontWeight: FontWeight.w300,
-                ),
+                style: theme.textTheme.headlineMedium,
               ),
             ),
           ),
@@ -355,7 +347,6 @@ class WelcomeWhatsNew extends StatelessWidget {
             l10n.welcomeWhatsNewSubtitle,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium!.copyWith(
-              fontWeight: FontWeight.w300,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
@@ -410,16 +401,13 @@ class _WhatsNewStat extends StatelessWidget {
           Text(
             value,
             textAlign: TextAlign.center,
-            style: theme.textTheme.headlineMedium!.copyWith(
-              fontWeight: FontWeight.w300,
-            ),
+            style: theme.textTheme.headlineMedium,
           ),
           const SizedBox(height: kWizardBarSpacing / 2),
           Text(
             description,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall!.copyWith(
-              fontWeight: FontWeight.w300,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
@@ -453,7 +441,6 @@ class WelcomeLink extends StatelessWidget {
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         textStyle: theme.textTheme.bodyMedium!.copyWith(
-          fontWeight: FontWeight.w300,
           decoration: TextDecoration.underline,
         ),
       ),
