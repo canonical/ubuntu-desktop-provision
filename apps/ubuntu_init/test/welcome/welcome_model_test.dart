@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_model.dart';
@@ -21,17 +19,5 @@ void main() {
 
     final model = WelcomeModel(service);
     expect(model.productInfo, product);
-  });
-
-  test('release notes', () async {
-    final service = MockProductService();
-    when(service.getReleaseNotesURL('de'))
-        .thenAnswer((i) => 'https://wiki.ubuntu.com/Release/de');
-
-    final model = WelcomeModel(service);
-    expect(
-      model.releaseNotesURL(const Locale('de')),
-      'https://wiki.ubuntu.com/Release/de',
-    );
   });
 }

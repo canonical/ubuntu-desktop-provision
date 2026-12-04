@@ -10,7 +10,6 @@ export 'test_welcome.mocks.dart';
 @GenerateMocks([WelcomeModel])
 WelcomeModel buildWelcomeModel({
   ProductInfo? productInfo,
-  String? releaseNotesUrl,
   Exception? error,
 }) {
   final model = MockWelcomeModel();
@@ -21,7 +20,5 @@ WelcomeModel buildWelcomeModel({
   }
   when(model.productInfo)
       .thenReturn(productInfo ?? const ProductInfo(name: 'Ubuntu'));
-  when(model.releaseNotesURL(any))
-      .thenReturn(releaseNotesUrl ?? 'https://ubuntu.com/download/desktop');
   return model;
 }

@@ -1,5 +1,4 @@
 {
-    "welcomePageTitle": "ਜੀ ਆਇਆਂ ਨੂੰ",
     "welcomePageHeader": "{distro} ਵਲੋਂ ਜੀ ਆਇਆਂ ਨੂੰ",
     "@welcomePageHeader": {
         "placeholders": {
@@ -8,9 +7,6 @@
             }
         }
     },
-    "welcomeWhatsNew": "ਨਵਾਂ ਕੀ ਹੈ?",
-    "welcomeStoreTitle": "ਐਪ ਸਟੋਰ ਦੀ ਨਵੀਂ ਦਿੱਖ",
-    "welcomeSecurityTitle": "ਵਧਾਈ ਗਈ ਸੁਰੱਖਿਆ",
     "telemetryPageTitle": "ਟੈਲੀਮੈਂਟਰੀ",
     "telemetryHeader": "{distro} ਨੂੰ ਸੁਧਾਰਨ ਲਈ ਮਦਦ ਕਰੋ",
     "@telemetryHeader": {

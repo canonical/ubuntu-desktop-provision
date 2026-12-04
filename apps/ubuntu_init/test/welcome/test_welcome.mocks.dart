@@ -7,7 +7,6 @@ import 'dart:async' as _i4;
 import 'dart:ui' as _i5;
 
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i6;
 import 'package:ubuntu_init/pages/welcome/welcome_model.dart' as _i3;
 import 'package:ubuntu_provision/ubuntu_provision.dart' as _i2;
 
@@ -67,21 +66,6 @@ class MockWelcomeModel extends _i1.Mock implements _i3.WelcomeModel {
         ),
         returnValue: _i4.Future<bool>.value(false),
       ) as _i4.Future<bool>);
-
-  @override
-  String releaseNotesURL(_i5.Locale? locale) => (super.noSuchMethod(
-        Invocation.method(
-          #releaseNotesURL,
-          [locale],
-        ),
-        returnValue: _i6.dummyValue<String>(
-          this,
-          Invocation.method(
-            #releaseNotesURL,
-            [locale],
-          ),
-        ),
-      ) as String);
 
   @override
   void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(

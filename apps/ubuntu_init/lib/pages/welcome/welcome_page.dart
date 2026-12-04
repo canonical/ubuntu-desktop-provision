@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_model.dart';
+import 'package:ubuntu_init/pages/welcome/welcome_widgets.dart';
 import 'package:ubuntu_provision/interfaces.dart';
-import 'package:ubuntu_utils/ubuntu_utils.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
 
-class WelcomePage extends ConsumerWidget with ProvisioningPage {
+class WelcomePage extends ConsumerStatefulWidget with ProvisioningPage {
   const WelcomePage({super.key});
 
   @override
@@ -17,86 +15,59 @@ class WelcomePage extends ConsumerWidget with ProvisioningPage {
       ref.read(welcomeModelProvider).init();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WelcomePage> createState() => _WelcomePageState();
+}
+
+class _WelcomePageState extends ConsumerState<WelcomePage> {
+  bool _showWhatsNew = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = WelcomeLocalizations.of(context);
-    final model = ref.watch(welcomeModelProvider);
-    final theme = Theme.of(context);
-    return WizardPage(
-      title: YaruWindowTitleBar(
-        title: Text(l10n.welcomePageTitle),
-        closeSemanticLabel: l10n.closeIconSemanticLabel,
-        maximizeSemanticLabel: l10n.maximizeIconSemanticLabel,
-        minimizeSemanticLabel: l10n.minimizeIconSemanticLabel,
-      ),
-      content: ListView(
-        children: [
-          const SizedBox(height: kWizardSpacing * 2),
-          SvgPicture.asset(
-            'assets/ubuntu.svg',
-            package: 'ubuntu_init',
-            height: 100,
-          ),
-          const SizedBox(height: kWizardSpacing),
-          Text(
-            l10n.welcomePageHeader(model.productInfo.toString()),
-            style: theme.textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: kWizardSpacing * 2),
-          Center(
-            child: IntrinsicWidth(
-              child: Column(
-                children: [
-                  const Divider(height: 1),
-                  const SizedBox(height: kWizardSpacing),
-                  Text(
-                    l10n.welcomeWhatsNew,
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: kWizardSpacing / 2),
-                  YaruListTile(
-                    leading: Icon(YaruIcons.log_in, color: theme.primaryColor),
-                    title: Text(l10n.welcomeStartTitle),
-                    subtitle: Text(l10n.welcomeStartSubtitle),
-                  ),
-                  YaruListTile(
-                    leading: Icon(
-                      YaruIcons.application_bag,
-                      color: theme.primaryColor,
-                    ),
-                    title: Text(l10n.welcomeStoreTitle),
-                    subtitle: Text(l10n.welcomeStoreSubtitle),
-                  ),
-                  YaruListTile(
-                    leading: Icon(YaruIcons.lock, color: theme.primaryColor),
-                    title: Text(l10n.welcomeSecurityTitle),
-                    subtitle: Text(l10n.welcomeSecuritySubtitle),
-                  ),
-                  const SizedBox(height: kWizardSpacing),
-                ],
+    final product = ref.watch(welcomeModelProvider).productInfo.toString();
+    final theme =
+        MediaQuery.highContrastOf(context) ? yaruHighContrastDark : yaruDark;
+
+    return Theme(
+      data: theme,
+      child: WelcomeBackground(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(
+                top: kWizardSpacing * 2,
+                bottom: kWizardSpacing,
+              ),
+              child: SizedBox(
+                width: double.infinity,
+                child: Column(
+                  children: [
+                    WelcomeMascot(compact: _showWhatsNew),
+                    const SizedBox(height: kWizardSpacing / 2),
+                    if (_showWhatsNew)
+                      WelcomeWhatsNew(
+                        product: product,
+                        onBack: () => setState(() => _showWhatsNew = false),
+                      )
+                    else
+                      WelcomeHome(
+                        product: product,
+                        onSeeWhatsNew: () =>
+                            setState(() => _showWhatsNew = true),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
-          Center(
-            child: Html(
-              data: l10n.welcomeChangelogLabel(
-                model.releaseNotesURL(Localizations.localeOf(context)),
-              ),
-              style: {
-                'body': Style(margin: Margins.zero),
-                'a': Style(color: Theme.of(context).colorScheme.link),
-              },
-              shrinkWrap: true,
-              onLinkTap: (url, _, __) => launchUrl(url!),
-            ),
+          bottomNavigationBar: WizardBar(
+            showPageIndicator: false,
+            trailing: [
+              NextWizardButton(label: l10n.welcomeStart),
+            ],
           ),
-        ],
-      ),
-      bottomBar: const WizardBar(
-        trailing: [
-          NextWizardButton(),
-        ],
+        ),
       ),
     );
   }

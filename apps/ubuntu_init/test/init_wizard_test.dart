@@ -96,7 +96,7 @@ void main() {
     expect(find.byType(BackWizardButton), findsNothing);
     verify(welcomeModel.init()).called(1);
 
-    await tester.tapNext();
+    await tester.tap(find.text(welcomeL10n.welcomeStart));
     await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
 
@@ -222,8 +222,11 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(find.byType(WelcomePage), findsOneWidget);
+    final welcomeL10n = WelcomeLocalizations.of(
+      tester.element(find.byType(WelcomePage)),
+    );
 
-    await tester.tapNext();
+    await tester.tap(find.text(welcomeL10n.welcomeStart));
     await tester.pumpAndSettle();
     expect(find.byType(KeyboardPage), findsOneWidget);
     verify(keyboardModel.init()).called(1);

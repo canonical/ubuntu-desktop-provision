@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,8 +17,4 @@ class WelcomeModel extends ChangeNotifier {
   Future<bool> init() async => true;
 
   ProductInfo get productInfo => _product.getProductInfo();
-
-  String releaseNotesURL(Locale locale) {
-    return _product.getReleaseNotesURL(locale.languageCode);
-  }
 }

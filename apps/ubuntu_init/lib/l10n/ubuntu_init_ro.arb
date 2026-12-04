@@ -1,6 +1,4 @@
 {
-    "welcomePageTitle": "Bun venit",
-    "@welcomePageTitle": {},
     "welcomePageHeader": "Bun venit la {distro}",
     "@welcomePageHeader": {
         "placeholders": {
@@ -8,7 +6,5 @@
                 "type": "String"
             }
         }
-    },
-    "welcomeWhatsNew": "CE ESTE NOU?",
-    "@welcomeWhatsNew": {}
+    }
 }

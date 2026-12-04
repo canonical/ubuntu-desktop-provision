@@ -14,14 +14,14 @@ extension UbuntuInitPageTester on WidgetTester {
     final context = element(find.byType(WelcomePage));
     final l10n = UbuntuInitLocalizations.of(context);
 
-    expect(find.titleBar(l10n.welcomePageTitle), findsOneWidget);
+    expect(find.text(l10n.welcomeStart), findsOneWidget);
 
     if (screenshot != null) {
       await takeScreenshot(screenshot);
     }
 
     if (shouldNavigate) {
-      await tapNext();
+      await tap(find.text(l10n.welcomeStart));
       await pumpAndSettle();
     }
   }

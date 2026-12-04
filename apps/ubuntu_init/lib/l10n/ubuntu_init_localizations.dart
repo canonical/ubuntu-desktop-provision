@@ -244,65 +244,131 @@ abstract class UbuntuInitLocalizations {
     Locale('zh', 'TW')
   ];
 
-  /// No description provided for @welcomePageTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome'**
-  String get welcomePageTitle;
-
   /// No description provided for @welcomePageHeader.
   ///
   /// In en, this message translates to:
   /// **'Welcome to {distro}'**
   String welcomePageHeader(String distro);
 
-  /// No description provided for @welcomeWhatsNew.
+  /// No description provided for @welcomeLeadIntro.
   ///
   /// In en, this message translates to:
-  /// **'WHAT\'S NEW?'**
-  String get welcomeWhatsNew;
+  /// **'We guide you one step at a time, and you can skip anything.'**
+  String get welcomeLeadIntro;
 
-  /// No description provided for @welcomeStartTitle.
+  /// No description provided for @welcomeLeadPromise.
   ///
   /// In en, this message translates to:
-  /// **'A streamlined start'**
-  String get welcomeStartTitle;
+  /// **'Nothing is shared and nothing is installed until you say so.'**
+  String get welcomeLeadPromise;
 
-  /// No description provided for @welcomeStartSubtitle.
+  /// No description provided for @welcomePartAccount.
   ///
   /// In en, this message translates to:
-  /// **'Supporting a cleaner setup experience.'**
-  String get welcomeStartSubtitle;
+  /// **'Account'**
+  String get welcomePartAccount;
 
-  /// No description provided for @welcomeStoreTitle.
+  /// No description provided for @welcomePartPreferences.
   ///
   /// In en, this message translates to:
-  /// **'New look App Store'**
-  String get welcomeStoreTitle;
+  /// **'Preferences'**
+  String get welcomePartPreferences;
 
-  /// No description provided for @welcomeStoreSubtitle.
+  /// No description provided for @welcomePartSoftware.
   ///
   /// In en, this message translates to:
-  /// **'It\'s never been easier to find your favourite software.'**
-  String get welcomeStoreSubtitle;
+  /// **'Software'**
+  String get welcomePartSoftware;
 
-  /// No description provided for @welcomeSecurityTitle.
+  /// No description provided for @welcomePartFiles.
   ///
   /// In en, this message translates to:
-  /// **'Enhanced security'**
-  String get welcomeSecurityTitle;
+  /// **'Files'**
+  String get welcomePartFiles;
 
-  /// No description provided for @welcomeSecuritySubtitle.
+  /// No description provided for @welcomePartReady.
   ///
   /// In en, this message translates to:
-  /// **'New options for hardware-backed or ZFS encryption.'**
-  String get welcomeSecuritySubtitle;
+  /// **'Then you are ready'**
+  String get welcomePartReady;
 
-  /// No description provided for @welcomeChangelogLabel.
+  /// No description provided for @welcomeSeeWhatsNew.
   ///
   /// In en, this message translates to:
-  /// **'<a href=\"{url}\">View changelog</a>'**
-  String welcomeChangelogLabel(String url);
+  /// **'See what’s new'**
+  String get welcomeSeeWhatsNew;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get welcomeStart;
+
+  /// No description provided for @welcomeWhatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new in {distro}'**
+  String welcomeWhatsNewTitle(String distro);
+
+  /// No description provided for @welcomeWhatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Since 26.04 LTS, two years of work. The full release notes open once setup is done.'**
+  String get welcomeWhatsNewSubtitle;
+
+  /// No description provided for @welcomeWhatsNewBootTime.
+  ///
+  /// In en, this message translates to:
+  /// **'[N] s'**
+  String get welcomeWhatsNewBootTime;
+
+  /// No description provided for @welcomeWhatsNewBootTimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'from power button to desktop'**
+  String get welcomeWhatsNewBootTimeDescription;
+
+  /// No description provided for @welcomeWhatsNewMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'[N]%'**
+  String get welcomeWhatsNewMemory;
+
+  /// No description provided for @welcomeWhatsNewMemoryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'less memory when idle'**
+  String get welcomeWhatsNewMemoryDescription;
+
+  /// No description provided for @welcomeWhatsNewSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'5 years'**
+  String get welcomeWhatsNewSecurity;
+
+  /// No description provided for @welcomeWhatsNewSecurityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'of free security updates'**
+  String get welcomeWhatsNewSecurityDescription;
+
+  /// No description provided for @welcomeWhatsNewApps.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get welcomeWhatsNewApps;
+
+  /// No description provided for @welcomeWhatsNewAppsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'App Center, faster to find software'**
+  String get welcomeWhatsNewAppsDescription;
+
+  /// No description provided for @welcomeBackToWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to welcome'**
+  String get welcomeBackToWelcome;
 
   /// No description provided for @telemetryPageTitle.
   ///

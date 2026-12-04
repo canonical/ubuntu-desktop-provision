@@ -9,38 +9,76 @@ class UbuntuInitLocalizationsZh extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get welcomePageTitle => '欢迎';
-
-  @override
   String welcomePageHeader(String distro) {
     return '欢迎使用 $distro';
   }
 
   @override
-  String get welcomeWhatsNew => '有什么新功能？';
+  String get welcomeLeadIntro =>
+      'We guide you one step at a time, and you can skip anything.';
 
   @override
-  String get welcomeStartTitle => '顺畅起步';
+  String get welcomeLeadPromise =>
+      'Nothing is shared and nothing is installed until you say so.';
 
   @override
-  String get welcomeStartSubtitle => '支持更简洁的安装体验。';
+  String get welcomePartAccount => 'Account';
 
   @override
-  String get welcomeStoreTitle => '应用商店新外观';
+  String get welcomePartPreferences => 'Preferences';
 
   @override
-  String get welcomeStoreSubtitle => '找到您喜欢的软件从未如此简单。';
+  String get welcomePartSoftware => 'Software';
 
   @override
-  String get welcomeSecurityTitle => '增强安全';
+  String get welcomePartFiles => 'Files';
 
   @override
-  String get welcomeSecuritySubtitle => '新的硬件支持加密或 ZFS 加密选项。';
+  String get welcomePartReady => 'Then you are ready';
 
   @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">查看更新日志</a>';
+  String get welcomeSeeWhatsNew => 'See what’s new';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String welcomeWhatsNewTitle(String distro) {
+    return 'What’s new in $distro';
   }
+
+  @override
+  String get welcomeWhatsNewSubtitle =>
+      'Since 26.04 LTS, two years of work. The full release notes open once setup is done.';
+
+  @override
+  String get welcomeWhatsNewBootTime => '[N] s';
+
+  @override
+  String get welcomeWhatsNewBootTimeDescription =>
+      'from power button to desktop';
+
+  @override
+  String get welcomeWhatsNewMemory => '[N]%';
+
+  @override
+  String get welcomeWhatsNewMemoryDescription => 'less memory when idle';
+
+  @override
+  String get welcomeWhatsNewSecurity => '5 years';
+
+  @override
+  String get welcomeWhatsNewSecurityDescription => 'of free security updates';
+
+  @override
+  String get welcomeWhatsNewApps => 'New';
+
+  @override
+  String get welcomeWhatsNewAppsDescription =>
+      'App Center, faster to find software';
+
+  @override
+  String get welcomeBackToWelcome => 'Back to welcome';
 
   @override
   String get telemetryPageTitle => '数据收集';
@@ -166,37 +204,8 @@ class UbuntuInitLocalizationsZhTw extends UbuntuInitLocalizationsZh {
   UbuntuInitLocalizationsZhTw() : super('zh_TW');
 
   @override
-  String get welcomePageTitle => '歡迎';
-
-  @override
   String welcomePageHeader(String distro) {
     return '歡迎使用 $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => '有什麼新玩意兒？';
-
-  @override
-  String get welcomeStartTitle => '流暢的開局';
-
-  @override
-  String get welcomeStartSubtitle => '提供更加簡潔的安裝體驗。';
-
-  @override
-  String get welcomeStoreTitle => '全新外觀的 App Store';
-
-  @override
-  String get welcomeStoreSubtitle => '尋找您喜愛的軟體從未如此簡單。';
-
-  @override
-  String get welcomeSecurityTitle => '增強安全性';
-
-  @override
-  String get welcomeSecuritySubtitle => '提供硬體支援磁碟加密或 ZFS 加密的選項。';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">檢視變更日誌</a>';
   }
 
   @override

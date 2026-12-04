@@ -415,6 +415,35 @@ void main() {
     );
   });
 
+  testWidgets('show page indicator', (tester) async {
+    Widget buildWizard({required bool showPageIndicator}) {
+      return MaterialApp(
+        localizationsDelegates: UbuntuLocalizations.localizationsDelegates,
+        home: Wizard(
+          key: ValueKey(showPageIndicator),
+          initialRoute: '/foo',
+          routes: {
+            '/foo': WizardRoute(
+              builder: (_) => WizardPage(
+                bottomBar: WizardBar(
+                  showPageIndicator: showPageIndicator,
+                ),
+              ),
+              userData: const WizardRouteData(step: 0),
+            ),
+          },
+          userData: const WizardData(totalSteps: 1),
+        ),
+      );
+    }
+
+    await tester.pumpWidget(buildWizard(showPageIndicator: true));
+    expect(find.byType(YaruPageIndicator), findsOneWidget);
+
+    await tester.pumpWidget(buildWizard(showPageIndicator: false));
+    expect(find.byType(YaruPageIndicator), findsNothing);
+  });
+
   testWidgets('step semantics label - per-widget builder (1-based)',
       (tester) async {
     final handle = tester.ensureSemantics();

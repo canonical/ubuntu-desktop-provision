@@ -1,23 +1,8 @@
 {
-    "welcomePageTitle": "Benvido",
     "welcomePageHeader": "Benvido a {distro}",
     "@welcomePageHeader": {
         "placeholders": {
             "distro": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeWhatsNew": "QUE HAI DE NOVO?",
-    "welcomeStartTitle": "Un comezo simplificado",
-    "welcomeStartSubtitle": "Apoiando unha experiencia de configuración máis limpa.",
-    "welcomeStoreSubtitle": "Nunca foi tan doado atopar o teu programa favorito.",
-    "welcomeSecurityTitle": "Seguranza mellorada",
-    "welcomeSecuritySubtitle": "Novas opcións para o cifrado con respaldo de hardware ou ZFS.",
-    "welcomeChangelogLabel": "<a href=\"{url}\">Ver rexistro de cambios</a>",
-    "@welcomeChangelogLabel": {
-        "placeholders": {
-            "url": {
                 "type": "String"
             }
         }
@@ -91,6 +76,5 @@
     "closeIconSemanticLabel": "Pechar",
     "maximizeIconSemanticLabel": "Maximizar",
     "minimizeIconSemanticLabel": "Minimizar",
-    "welcomeStoreTitle": "Ollada á nova App Store",
     "ubuntuProPageTitle": "Ubuntu Pro"
 }

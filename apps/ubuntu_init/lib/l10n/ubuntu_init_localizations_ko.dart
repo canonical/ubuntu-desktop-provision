@@ -9,38 +9,76 @@ class UbuntuInitLocalizationsKo extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get welcomePageTitle => '환영합니다';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro에 오신 것을 환영합니다';
   }
 
   @override
-  String get welcomeWhatsNew => '변경 사항';
+  String get welcomeLeadIntro =>
+      'We guide you one step at a time, and you can skip anything.';
 
   @override
-  String get welcomeStartTitle => '간소화된 설치';
+  String get welcomeLeadPromise =>
+      'Nothing is shared and nothing is installed until you say so.';
 
   @override
-  String get welcomeStartSubtitle => '더욱 깔끔한 설치 경험을 제공합니다.';
+  String get welcomePartAccount => 'Account';
 
   @override
-  String get welcomeStoreTitle => '새단장한 앱 스토어';
+  String get welcomePartPreferences => 'Preferences';
 
   @override
-  String get welcomeStoreSubtitle => '좋아하는 소프트웨어를 찾기가 더욱 쉬워졌습니다.';
+  String get welcomePartSoftware => 'Software';
 
   @override
-  String get welcomeSecurityTitle => '향상된 보안';
+  String get welcomePartFiles => 'Files';
 
   @override
-  String get welcomeSecuritySubtitle => '하드웨어 / ZFS 암호화에 대한 새로운 옵션을 제공합니다.';
+  String get welcomePartReady => 'Then you are ready';
 
   @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">변경 기록 확인</a>';
+  String get welcomeSeeWhatsNew => 'See what’s new';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String welcomeWhatsNewTitle(String distro) {
+    return 'What’s new in $distro';
   }
+
+  @override
+  String get welcomeWhatsNewSubtitle =>
+      'Since 26.04 LTS, two years of work. The full release notes open once setup is done.';
+
+  @override
+  String get welcomeWhatsNewBootTime => '[N] s';
+
+  @override
+  String get welcomeWhatsNewBootTimeDescription =>
+      'from power button to desktop';
+
+  @override
+  String get welcomeWhatsNewMemory => '[N]%';
+
+  @override
+  String get welcomeWhatsNewMemoryDescription => 'less memory when idle';
+
+  @override
+  String get welcomeWhatsNewSecurity => '5 years';
+
+  @override
+  String get welcomeWhatsNewSecurityDescription => 'of free security updates';
+
+  @override
+  String get welcomeWhatsNewApps => 'New';
+
+  @override
+  String get welcomeWhatsNewAppsDescription =>
+      'App Center, faster to find software';
+
+  @override
+  String get welcomeBackToWelcome => 'Back to welcome';
 
   @override
   String get telemetryPageTitle => '원격 모니터링';
