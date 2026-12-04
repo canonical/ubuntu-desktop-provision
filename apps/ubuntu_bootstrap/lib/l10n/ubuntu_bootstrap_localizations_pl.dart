@@ -421,7 +421,7 @@ class UbuntuBootstrapLocalizationsPl extends UbuntuBootstrapLocalizations {
 
   @override
   String get passphraseTypePageBodyAuthRequired =>
-      'Sprzętowe szyfrowanie wymaga dodatkowych zabezpieczeń na tym komputerze.';
+      'Szyfrowanie sprzętowe wymaga dodatkowych zabezpieczeń na tym komputerze.';
 
   @override
   String get passphrasePagePassphraseEntropyBelowMin =>
@@ -1465,7 +1465,7 @@ class UbuntuBootstrapLocalizationsPl extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindRebootRequired =>
-      'Wymagane jest ponowne uruchomienie.';
+      'Wymagane jest ponowne uruchomienie komputera.';
 
   @override
   String get tpmActionErrorKindUnexpectedAction => 'Nieoczekiwana czynność.';
@@ -1533,7 +1533,7 @@ class UbuntuBootstrapLocalizationsPl extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindSysPrepApplicationsPresent =>
-      'W trakcie rozruchu systemu uruchamiane jest oprogramowanie, które może uniemożliwić bezpieczne połączenie z modułem TPM tego komputera.';
+      'W trakcie rozruchu systemu uruchamiane jest oprogramowanie, które może uniemożliwić bezpieczne połączenie z modułem TPM tego komputera.';
 
   @override
   String get tpmActionErrorKindAbsolutePresent =>
@@ -1541,7 +1541,7 @@ class UbuntuBootstrapLocalizationsPl extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindInvalidSecureBootMode =>
-      'Bezpieczny rozruchu (Secure Boot) jest wyłączony na tym komputerze lub nie jest ustawiony w trybie wdrożonym.';
+      'Bezpieczny rozruchu (Secure Boot) jest wyłączony na tym komputerze lub nie jest ustawiony w trybie wdrożonym.';
 
   @override
   String get tpmActionErrorKindWeakSecureBootAlgorithmDetected =>
@@ -1656,7 +1656,7 @@ class UbuntuBootstrapLocalizationsPl extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsDescription =>
-      'Można tego dokonać w ustawieniach oprogramowania sprzętowego komputera.';
+      'Możesz tego dokonać w ustawieniach oprogramowania sprzętowego komputera.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsWithDocsDescription =>

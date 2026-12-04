@@ -399,15 +399,14 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get passphraseTypePassphraseTileTitle =>
-      'Beim Start eine Passphrase erforderlich machen';
+      'Beim Start eine Passphrase verlangen';
 
   @override
   String get passphraseTypePassphraseTileSubTitle =>
       'Am sichersten. Sie müssen jedes Mal eine längere Passphrase eingeben, wenn Sie Ihren Computer einschalten.';
 
   @override
-  String get passphraseTypePinTileTitle =>
-      'Beim Start eine PIN erforderlich machen';
+  String get passphraseTypePinTileTitle => 'Beim Start eine PIN verlangen';
 
   @override
   String get passphraseTypePinTileSubTitle =>
@@ -425,7 +424,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get passphraseTypePageBodyAuthRequired =>
-      'Für die hardwaregestützte Verschlüsselung sind zusätzliche Sicherheitsmaßnahmen auf diesem Computer erforderlich.';
+      'Für die hardwarebasierte Verschlüsselung sind zusätzliche Sicherheitsmaßnahmen auf diesem Computer erforderlich.';
 
   @override
   String get passphrasePagePassphraseEntropyBelowMin =>
@@ -1435,7 +1434,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionPageTitleActionable =>
-      'Es gibt ein Problem mit der Hardware-gestützten Verschlüsselung';
+      'Es gibt ein Problem mit der hardwarebasierten Verschlüsselung';
 
   @override
   String get tpmActionBadgeLabel => 'Handlungsbedarf';
@@ -1504,7 +1503,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindEfiVariableAccess =>
-      'Es gibt ein Problem mit der Firmware dieses Computers.';
+      'Es liegt ein Problem mit der Firmware dieses Computers vor.';
 
   @override
   String get tpmActionErrorKindNoSuitableTpm2Device =>
@@ -1516,7 +1515,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindTpmHierarchiesOwned =>
-      'Das TPM dieses Computers wird bereits von einem anderen System oder einer anderen Anwendung verwendet.';
+      'Das TPM dieses Computers wird bereits von einem anderen System oder einer anderen Anwendung genutzt.';
 
   @override
   String get tpmActionErrorKindTpmDeviceLockoutLockedOut =>
@@ -1524,7 +1523,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindInsufficientTpmStorage =>
-      'Das TPM dieses Computers verfügt nicht über genügend Speicherplatz.';
+      'Das TPM dieses Computers verfügt nicht über genügend freien Speicherplatz.';
 
   @override
   String get tpmActionErrorKindUnsupportedPlatform =>
@@ -1536,11 +1535,11 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindInsufficientDmaProtection =>
-      'Auf diesem Computer fehlt eine erforderliche Sicherheitsfunktion (DMA-Schutz).';
+      'Diesem Computer fehlt eine erforderliche Sicherheitsfunktion (DMA-Schutz).';
 
   @override
   String get tpmActionErrorKindNoKernelIommu =>
-      'Auf diesem Computer fehlt eine erforderliche Sicherheitsfunktion (IOMMU).';
+      'Diesem Computer fehlt eine erforderliche Sicherheitsfunktion (IOMMU).';
 
   @override
   String get tpmActionErrorKindHostSecurity =>
@@ -1548,11 +1547,11 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindSysPrepApplicationsPresent =>
-      'Es gibt Software, die beim Start ausgeführt wird und möglicherweise eine sichere Verbindung mit dem TPM des Computers verhindert.';
+      'Beim Systemstart wird Software ausgeführt, die möglicherweise eine sichere Verbindung mit dem TPM des Computers verhindert.';
 
   @override
   String get tpmActionErrorKindAbsolutePresent =>
-      'Auf diesem Computer ist das Modul für absolute Persistenz aktiviert.';
+      'Das Absolute Persistence-Modul ist auf diesem Computer aktiviert.';
 
   @override
   String get tpmActionErrorKindInvalidSecureBootMode =>
@@ -1560,15 +1559,15 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindWeakSecureBootAlgorithmDetected =>
-      'Einige der Zertifikate, die die Software auf diesem Computer verifizieren, sind veraltet oder verwenden einen schwachen Schutz.';
+      'Einige der Zertifikate, die die Software auf diesem Computer verifizieren, sind veraltet oder weisen einen schwachen Schutz auf.';
 
   @override
   String get tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests =>
-      'Dieser Computer verwendet eine manuelle Zulassungsliste, um Software beim Start zu überprüfen.';
+      'Dieser Computer verwendet eine manuelle Zulassungsliste, um Software beim Systemstart zu verifizieren.';
 
   @override
   String get tpmActionErrorKindAddonDriversPresent =>
-      'Zusatztreiber sind vorhanden.';
+      'Es sind Zusatztreiber vorhanden.';
 
   @override
   String get tpmActionErrorKindNoHardwareRootOfTrust =>
@@ -1590,7 +1589,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettings =>
-      'Zu Firmware-Einstellungen neustarten';
+      'Neustart zu Firmware-Einstellungen';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInstructions =>
@@ -1602,7 +1601,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInsufficientTpmStorage =>
-      'TPM manuell leeren';
+      'TPM manuell löschen';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootMode =>
@@ -1614,7 +1613,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsNoSuitablePcrBank =>
-      'PCR-Bänke manuell aktivieren';
+      'PCR-Banken manuell aktivieren';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsTpmDeviceDisabled =>
@@ -1622,15 +1621,15 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsTpmDeviceLockoutLockedOut =>
-      'TPM manuell leeren';
+      'TPM manuell löschen';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsTpmHierarchiesOwned =>
-      'TPM manuell leeren';
+      'TPM manuell löschen';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsAbsolutePresent =>
-      'Modul für absolute Persistenz manuell deaktivieren';
+      'Absolute Persistence-Modul manuell deaktivieren';
 
   @override
   String get tpmActionFixActionContactOem => 'OEM kontaktieren';
@@ -1703,7 +1702,7 @@ class UbuntuBootstrapLocalizationsDe extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionClearTpmWarningTitle =>
-      'Durch das Leeren des TPM werden alle Verschlüsselungsschlüssel gelöscht';
+      'Durch das Löschen des TPM werden alle Verschlüsselungsschlüssel gelöscht';
 
   @override
   String get tpmActionFixActionClearTpmWarningBody =>

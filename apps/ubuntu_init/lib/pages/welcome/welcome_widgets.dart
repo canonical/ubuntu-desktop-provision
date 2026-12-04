@@ -273,7 +273,7 @@ class _PlanEntry extends StatelessWidget {
         const SizedBox(width: kWizardSpacing / 2),
         Text(
           label,
-          style: theme.textTheme.titleSmall!,
+          style: theme.textTheme.titleSmall,
         ),
       ],
     );

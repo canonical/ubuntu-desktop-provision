@@ -685,7 +685,7 @@ class UbuntuBootstrapLocalizationsEs extends UbuntuBootstrapLocalizations {
 
   @override
   String get allocateDiskSpaceBootMustBeExt4 =>
-      '/boot must be mounted on an ext4 partition';
+      '/boot debe montarse en una partición ext4';
 
   @override
   String get allocateDiskSpaceBootMustBeExt4Info =>
@@ -1553,7 +1553,7 @@ class UbuntuBootstrapLocalizationsEs extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindWeakSecureBootAlgorithmDetected =>
-      'Alguno de los certificados verifican componentes en este equipo están obsoletos o utilizan protección débil.';
+      'Algunos de los certificados que verifican los programas de este equipo están caducados o usan una protección débil.';
 
   @override
   String get tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests =>
@@ -1728,7 +1728,7 @@ class UbuntuBootstrapLocalizationsEs extends UbuntuBootstrapLocalizations {
 
   @override
   String get manualPartitioningBootMustBeExt4WarningTitle =>
-      '/boot must be mounted on an ext4 partition';
+      '/boot debe montarse en una partición ext4';
 
   @override
   String get manualPartitioningBootMustBeExt4WarningBody =>

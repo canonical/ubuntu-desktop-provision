@@ -36,7 +36,7 @@ class FactoryResetToolsLocalizationsEo extends FactoryResetToolsLocalizations {
 
   @override
   String get createUsbWarning =>
-      'La USB-disko estas restrukturota, kaj ĉiaj datenoj sur la disko estas perdotaj.';
+      'La USB-disko estas restrukturota, kaj ĉiaj datumoj sur la disko estas perdotaj.';
 
   @override
   String get resetMediaTitle => 'Restaŭra USB-disko';

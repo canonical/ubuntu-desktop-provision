@@ -395,14 +395,15 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get passphraseTypePassphraseTileTitle =>
-      'Вимагати парольну фразу під час запуску';
+      'Вимагати введення парольної фрази під час запуску';
 
   @override
   String get passphraseTypePassphraseTileSubTitle =>
       'Найбезпечніше. Вам потрібно буде вводити довшу парольну фразу за кожного ввімкнення комп\'ютера.';
 
   @override
-  String get passphraseTypePinTileTitle => 'Вимагати PIN-код під час запуску';
+  String get passphraseTypePinTileTitle =>
+      'Вимагати введення PIN-коду під час запуску';
 
   @override
   String get passphraseTypePinTileSubTitle =>
@@ -1461,38 +1462,38 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindShutdownRequired =>
-      'Потрібне вимкнення живлення.';
+      'Необхідно вимкнути живлення.';
 
   @override
-  String get tpmActionErrorKindRebootRequired => 'Потрібне перезавантаження.';
+  String get tpmActionErrorKindRebootRequired => 'Потрібен перезапуск.';
 
   @override
-  String get tpmActionErrorKindUnexpectedAction => 'Неочікувана дія.';
+  String get tpmActionErrorKindUnexpectedAction => 'Несподівана дія.';
 
   @override
   String get tpmActionErrorKindMissingArgument => 'Відсутній аргумент.';
 
   @override
-  String get tpmActionErrorKindInvalidArgument => 'Недійсний аргумент.';
+  String get tpmActionErrorKindInvalidArgument => 'Неправильний аргумент.';
 
   @override
   String get tpmActionErrorKindActionFailed => 'Дія не вдалася.';
 
   @override
   String get tpmActionErrorKindRunningInVm =>
-      'Поточне середовище є віртуальною машиною.';
+      'Поточне середовище — це віртуальна машина.';
 
   @override
   String get tpmActionErrorKindSystemNotEfi =>
-      'Цей комп\'ютер використовує старішу прошивку (застарілий BIOS), яка несумісна з цим методом шифрування.';
+      'Цей комп’ютер використовує застарілу прошивку (застарілий BIOS), яка не сумісна з цим методом шифрування.';
 
   @override
   String get tpmActionErrorKindEfiVariableAccess =>
-      'Виникла проблема з прошивкою цього комп\'ютера.';
+      'У прошивці цього комп\'ютера виникла проблема.';
 
   @override
   String get tpmActionErrorKindNoSuitableTpm2Device =>
-      'Цей комп\'ютер не має необхідного апаратного модуля безпеки (TPM 2.0) для цього методу шифрування.';
+      'Цей комп\'ютер не має необхідного апаратного забезпечення безпеки (TPM 2.0) для цього методу шифрування.';
 
   @override
   String get tpmActionErrorKindTpmDeviceDisabled =>
@@ -1508,11 +1509,11 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindInsufficientTpmStorage =>
-      'Модуль TPM цього комп\'ютера не має достатньо вільного місця для зберігання.';
+      'У модулі TPM цього комп\'ютера недостатньо вільного місця.';
 
   @override
   String get tpmActionErrorKindUnsupportedPlatform =>
-      'Цей комп\'ютер не сумісний з апаратним шифруванням.';
+      'Цей комп\'ютер не підтримує шифрування на рівні апаратного забезпечення.';
 
   @override
   String get tpmActionErrorKindUefiDebuggingEnabled =>
@@ -1520,39 +1521,39 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindInsufficientDmaProtection =>
-      'На цьому комп\'ютері відсутня обов\'язкова функція безпеки (захист DMA).';
+      'У цьому комп\'ютері відсутня необхідна функція безпеки (захист від DMA).';
 
   @override
   String get tpmActionErrorKindNoKernelIommu =>
-      'На цьому комп\'ютері відсутня обов\'язкова функція безпеки (IOMMU).';
+      'У цьому комп\'ютері відсутня необхідна функція безпеки (IOMMU).';
 
   @override
   String get tpmActionErrorKindHostSecurity =>
-      'Виникла проблема з конфігурацією безпеки цього комп\'ютера.';
+      'У налаштуваннях безпеки цього комп\'ютера виявлено проблему.';
 
   @override
   String get tpmActionErrorKindSysPrepApplicationsPresent =>
-      'Під час запуску комп\'ютера працює програмне забезпечення, яке може перешкоджати безпечному з\'єднанню з TPM комп\'ютера.';
+      'Під час запуску системи працює програмне забезпечення, яке може перешкоджати встановленню безпечного з’єднання з модулем TPM комп’ютера.';
 
   @override
   String get tpmActionErrorKindAbsolutePresent =>
-      'Модуль Absolute Persistence ввімкнено на цьому комп\'ютері.';
+      'На цьому комп’ютері увімкнено модуль Absolute Persistence.';
 
   @override
   String get tpmActionErrorKindInvalidSecureBootMode =>
-      'Безпечне завантаження вимкнено на цьому комп\'ютері або не налаштовано в розгорнутому режимі.';
+      'На цьому комп’ютері функція безпечного завантаження вимкнена або не налаштована в режимі розгортання.';
 
   @override
   String get tpmActionErrorKindWeakSecureBootAlgorithmDetected =>
-      'Деякі сертифікати, що перевіряють програмне забезпечення в цьому комп\'ютері, застарілі або використовують слабкий захист.';
+      'Деякі сертифікати, що підтверджують автентичність програмного забезпечення на цьому комп’ютері, застаріли або мають слабкий рівень захисту.';
 
   @override
   String get tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests =>
-      'Цей комп\'ютер використовує ручний список дозволених програм для перевірки програмного забезпечення під час запуску.';
+      'Цей комп’ютер використовує ручний список дозволених програм для перевірки програмного забезпечення під час запуску.';
 
   @override
   String get tpmActionErrorKindAddonDriversPresent =>
-      'Присутні додаткові драйвери.';
+      'Наявні додаткові драйвери.';
 
   @override
   String get tpmActionErrorKindNoHardwareRootOfTrust =>
@@ -1560,21 +1561,21 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionErrorKindGenericTpm =>
-      'Виникла проблема з модулем TPM цього комп\'ютера.';
+      'У модулі TPM цього комп\'ютера виникла проблема.';
 
   @override
   String get tpmActionErrorKindGenericFirmware =>
-      'Виникла проблема з прошивкою цього комп\'ютера.';
+      'У прошивці цього комп\'ютера виникла проблема.';
 
   @override
-  String get tpmActionFixActionReboot => 'Перезапустити';
+  String get tpmActionFixActionReboot => 'Перезапуск';
 
   @override
-  String get tpmActionFixActionShutdown => 'Завершити роботу';
+  String get tpmActionFixActionShutdown => 'Вимкнення';
 
   @override
   String get tpmActionFixActionRebootToFwSettings =>
-      'Перезапуск у налаштування прошивки';
+      'Перезавантажити в налаштування мікропрограми';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInstructions =>
@@ -1590,7 +1591,7 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootMode =>
-      'Увімкнути безпечне завантаження вручну';
+      'Увімкнути безпечний запуск вручну';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsNoKernelIommu =>
@@ -1621,15 +1622,15 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionContactOsVendor =>
-      'Зв\'язатися з постачальником ОС';
+      'Звернутися до постачальника ОС';
 
   @override
   String get tpmActionFixActionEnableTpmViaFirmware =>
-      'Увімкнути TPM під час перезапуску';
+      'Увімкнути TPM після перезапуску';
 
   @override
   String get tpmActionFixActionEnableAndClearTpmViaFirmware =>
-      'Увімкнути та очистити TPM під час перезапуску';
+      'Увімкнути та скинути TPM після перезапуску';
 
   @override
   String get tpmActionFixActionClearTpmViaFirmware =>
@@ -1643,31 +1644,31 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionRebootDescription =>
-      'Перезавантажте комп\'ютер, щоб завершити попередні дії.';
+      'Перезапустіть комп’ютер, щоб завершити попередні дії.';
 
   @override
   String get tpmActionFixActionRebootTpmDeviceFailureDescription =>
-      'Перезавантаження комп\'ютера може вирішити проблему.';
+      'Перезавантаження комп\'ютера може вирішити цю проблему.';
 
   @override
   String get tpmActionFixActionShutdownDescription =>
-      'Вимкніть комп\'ютер, щоб завершити попередні дії.';
+      'Вимкніть комп’ютер, щоб завершити попередні дії.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsDescription =>
-      'Ви можете зробити це в налаштуваннях прошивки вашого комп\'ютера.';
+      'Ви можете це зробити в налаштуваннях прошивки вашого комп’ютера.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsWithDocsDescription =>
-      'Можливо, ви зможете зробити це в налаштуваннях прошивки вашого комп\'ютера. Перегляньте документацію постачальника процесора для отримання інструкцій.';
+      'Можливо, це можна зробити в налаштуваннях прошивки вашого комп’ютера. Для отримання докладних вказівок зверніться до документації виробника процесора.';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsInvalidSecureBootModeHint =>
-      'Перевірте, чи для режиму безпечного завантаження (Secure Boot) встановлено значення \"розгорнуто\" (\"deployed\").';
+      'Перевірте, чи для режиму безпечного завантаження встановлено значення «deployed».';
 
   @override
   String get tpmActionFixActionRebootToFwSettingsNoKernelIommuHint =>
-      'Ця функція може мати назву «Virtualization Technology», «VT-d» або «AMD-Vi».';
+      'Цю функцію можуть називати «технологією віртуалізації», «VT-d» або «AMD-Vi».';
 
   @override
   String get tpmActionFixActionProceedDescription =>
@@ -1685,15 +1686,15 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
       'Перезапустити та очистити TPM';
 
   @override
-  String get tpmActionIgnoreAndContinueLabel => 'Проігнорувати та продовжити';
+  String get tpmActionIgnoreAndContinueLabel => 'Ігнорувати та продовжити';
 
   @override
   String get tpmActionFixActionClearTpmWarningTitle =>
-      'Очищення TPM видаляє всі ключі шифрування';
+      'Скидання TPM призводить до видалення всіх ключів шифрування';
 
   @override
   String get tpmActionFixActionClearTpmWarningBody =>
-      'Ви втратите доступ до всіх даних на зашифрованих дисках, для яких у вас немає ключів відновлення. Це також призведе до поломки інших функцій, що залежать від TPM, таких як автентифікація та сертифікати.';
+      'Ви втратите доступ до всіх даних на зашифрованих дисках, для яких у вас немає ключів відновлення. Крім того, це призведе до порушення роботи інших функцій, що залежать від модуля TPM, таких як аутентифікація та сертифікати.';
 
   @override
   String get tpmActionFixActionClearTpmConfirmationLabel =>
@@ -1701,7 +1702,7 @@ class UbuntuBootstrapLocalizationsUk extends UbuntuBootstrapLocalizations {
 
   @override
   String get tpmActionFixActionCaveatConfirm =>
-      'Можливо, вас попросять підтвердити цю дію під час перезавантаження.';
+      'Під час перезапуску вас можуть попросити підтвердити цю дію.';
 
   @override
   String get tpmActionFixActionCaveatRetry =>

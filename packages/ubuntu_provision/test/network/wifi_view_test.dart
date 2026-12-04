@@ -16,6 +16,7 @@ void main() {
   testWidgets('device and access point tiles', (tester) async {
     final device1 = MockWifiDevice();
     when(device1.model).thenReturn('model1');
+    when(device1.hwAddress).thenReturn('aa:aa');
     when(device1.scanning).thenReturn(false);
     when(device1.isConnecting).thenReturn(false);
     when(device1.isAvailable).thenReturn(true);
@@ -31,6 +32,7 @@ void main() {
 
     final device2 = MockWifiDevice();
     when(device2.model).thenReturn('model2');
+    when(device2.hwAddress).thenReturn('bb:bb');
     when(device2.scanning).thenReturn(true);
     when(device2.isConnecting).thenReturn(true);
     when(device2.isAvailable).thenReturn(true);
@@ -114,6 +116,7 @@ void main() {
   testWidgets('access points with the same decoded name', (tester) async {
     final device = MockWifiDevice();
     when(device.model).thenReturn('model');
+    when(device.hwAddress).thenReturn('aa:aa');
     when(device.scanning).thenReturn(false);
     when(device.isConnecting).thenReturn(false);
     when(device.isAvailable).thenReturn(true);
@@ -249,6 +252,7 @@ void main() {
 
     final device = MockWifiDevice();
     when(device.model).thenReturn('device');
+    when(device.hwAddress).thenReturn('aa:aa');
     when(device.scanning).thenReturn(false);
     when(device.isConnecting).thenReturn(false);
     when(device.isAvailable).thenReturn(true);
@@ -318,6 +322,7 @@ void main() {
     // Device 1: connecting with active AP
     final device1 = MockWifiDevice();
     when(device1.model).thenReturn('device1');
+    when(device1.hwAddress).thenReturn('aa:aa');
     when(device1.scanning).thenReturn(false);
     when(device1.isConnecting).thenReturn(true);
     when(device1.isAvailable).thenReturn(true);
@@ -334,6 +339,7 @@ void main() {
     // Device 2: connected (active AP, not connecting)
     final device2 = MockWifiDevice();
     when(device2.model).thenReturn('device2');
+    when(device2.hwAddress).thenReturn('bb:bb');
     when(device2.scanning).thenReturn(false);
     when(device2.isConnecting).thenReturn(false);
     when(device2.isAvailable).thenReturn(true);
@@ -407,4 +413,108 @@ void main() {
 
     verify(model.startPeriodicScanning()).called(1);
   });
+
+  testWidgets('device removed while the list is shown', (tester) async {
+    MockWifiDevice buildDevice(String hwAddress, String name) {
+      final device = MockWifiDevice();
+      when(device.hwAddress).thenReturn(hwAddress);
+      when(device.model).thenReturn('model_$name');
+      when(device.scanning).thenReturn(false);
+      when(device.isConnecting).thenReturn(false);
+      when(device.isAvailable).thenReturn(true);
+      when(device.isActive).thenReturn(false);
+
+      final ap = MockAccessPoint();
+      when(ap.name).thenReturn('ap_$name');
+      when(ap.strength).thenReturn(1);
+      when(ap.isOpen).thenReturn(true);
+      when(device.accessPoints).thenReturn([ap]);
+      when(device.isActiveAccessPoint(ap)).thenReturn(false);
+      when(device.isSelectedAccessPoint(ap)).thenReturn(false);
+      return device;
+    }
+
+    final device1 = buildDevice('aa:aa', '1');
+    final device2 = buildDevice('bb:bb', '2');
+    var model = buildWifiModel(devices: [device1, device2]);
+
+    WifiDevice? selectedDevice;
+
+    await tester.pumpApp(
+      (_) => ProviderScope(
+        overrides: [wifiModelProvider.overrideWith((_) => model)],
+        child: Material(
+          child: WifiView(
+            expanded: true,
+            onEnabled: () {},
+            onSelected: (device, _) => selectedDevice = device,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.listTile('model_1'), findsOneWidget);
+    expect(find.listTile('model_2'), findsOneWidget);
+    expect(find.listTile('ap_1'), findsOneWidget);
+    expect(find.listTile('ap_2'), findsOneWidget);
+
+    // the first device is removed, shifting the remaining one's index
+    model = buildWifiModel(devices: [device2]);
+    ProviderScope.containerOf(tester.element(find.byType(WifiView)))
+        .invalidate(wifiModelProvider);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.listTile('ap_1'), findsNothing);
+    expect(find.listTile('ap_2'), findsOneWidget);
+
+    await tester.tap(find.listTile('ap_2'));
+    expect(selectedDevice, same(device2));
+  });
+
+  testWidgets('tile rebuilds when the device notifies', (tester) async {
+    final device = _FakeWifiDevice();
+
+    await tester.pumpApp(
+      (_) => Material(
+        child: WifiListTile(
+          device: device,
+          selected: false,
+          onSelected: (_, __) {},
+        ),
+      ),
+    );
+
+    expect(find.byType(YaruCircularProgressIndicator), findsNothing);
+
+    // the device changes without the model notifying
+    device.isConnecting = true;
+    device.notify();
+    await tester.pump();
+
+    expect(find.byType(YaruCircularProgressIndicator), findsOneWidget);
+  });
+}
+
+/// A [WifiDevice] that notifies its listeners like the real one.
+class _FakeWifiDevice extends Fake implements WifiDevice {
+  @override
+  List<AccessPoint> accessPoints = [];
+
+  @override
+  bool isConnecting = false;
+
+  @override
+  String? model = 'model';
+
+  final _notifier = ChangeNotifier();
+
+  @override
+  void addListener(VoidCallback listener) => _notifier.addListener(listener);
+
+  @override
+  void removeListener(VoidCallback listener) =>
+      _notifier.removeListener(listener);
+
+  void notify() => _notifier.notifyListeners();
 }

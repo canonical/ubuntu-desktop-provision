@@ -1,1 +1,164 @@
-{}
+{
+    "close": "Затвори",
+    "accessibilityPageTitle": "Пристапност",
+    "accessibilityPageHeader": "Пристапност во {DISTRO}",
+    "@accessibilityPageHeader": {
+        "placeholders": {
+            "DISTRO": {
+                "type": "String"
+            }
+        }
+    },
+    "accessibilityPageBody": "Прилагодете го {DISTRO} на вашите потреби пред поставувањето. Подоцна можете да ги промените во апликацијата Поставки.",
+    "@accessibilityPageBody": {
+        "placeholders": {
+            "DISTRO": {
+                "type": "String"
+            }
+        }
+    },
+    "accessibilitySeeingLabel": "Вид",
+    "accessibilityHearingLabel": "Слух",
+    "accessibilityTypingLabel": "Пишување",
+    "accessibilityPointingLabel": "Покажување и кликање",
+    "accessibilityZoomLabel": "Зумирање",
+    "accessibilityHighContrastLabel": "Висок контраст",
+    "accessibilityLargeTextLabel": "Голем текст",
+    "accessibilityReduceAnimationLabel": "Намали ги анимациите",
+    "accessibilityScreenReaderLabel": "Читач на екран",
+    "accessibilityVisualAlertsLabel": "Визуелни предупредувања",
+    "accessibilityStickKeysLabel": "Лепливи копчиња",
+    "accessibilitySlowKeysLabel": "Бавни копчиња",
+    "accessibilityMouseKeysLabel": "Копчиња за глушецот",
+    "accessibilityDesktopZoomLabel": "Зумирање на работната површина",
+    "errorPageTitle": "Нешто тргна наопаку",
+    "errorPageUnexpected": "Ни е жал, но не знаеме која е грешката. Може да се обидете да го рестартирате компјутерот и повторно да ја започнете инсталацијата. Може и да го <a>пријавите проблемот</a>.",
+    "errorPageShowLog": "Прикажи дневник",
+    "errorPageHideLog": "Скриј дневник",
+    "restart": "Рестартирај",
+    "timezonePageTitle": "Изберете временска зона",
+    "timezoneLocationLabel": "Локација",
+    "timezoneTimezoneLabel": "Временска зона",
+    "keyboardTitle": "Распоред на тастатура",
+    "keyboardHeader": "Изберете распоред на тастатура",
+    "keyboardTestHint": "Пишувајте тука за да ја испробате тастатурата",
+    "keyboardDetectTitle": "Откриј распоред на тастатура",
+    "keyboardDetectButton": "Откриј",
+    "keyboardVariantLabel": "Изберете варијанта на тастатура:",
+    "keyboardPressKeyLabel": "Притиснете едно од следниве копчиња:",
+    "keyboardKeyPresentLabel": "Дали следново копче постои на вашата тастатура?",
+    "themePageTitle": "Изберете тема",
+    "themePageHeader": "Ова секогаш можете да го промените подоцна во поставките за изглед.",
+    "themeDark": "Темна",
+    "themeLight": "Светла",
+    "localePageTitle": "Добредојдовте во {DISTRO}",
+    "@localePageTitle": {
+        "placeholders": {
+            "DISTRO": {
+                "type": "String"
+            }
+        }
+    },
+    "localeHeader": "Изберете јазик:",
+    "identityPageTitle": "Создајте сметка",
+    "identityAutoLogin": "Најави се автоматски",
+    "identityRequirePassword": "Барај лозинка за најавување",
+    "identityRealNameLabel": "Вашето име",
+    "identityRealNameRequired": "Името е задолжително",
+    "identityRealNameTooLong": "Тоа име е предолго.",
+    "identityHostnameLabel": "Име на компјутерот",
+    "identityHostnameInfo": "Името што го користи кога комуницира со други компјутери.",
+    "identityHostnameRequired": "Името на компјутерот е задолжително",
+    "identityHostnameTooLong": "Тоа име на компјутер е предолго.",
+    "identityInvalidHostname": "Името на компјутерот е неважечко",
+    "identityUsernameLabel": "Корисничко име",
+    "identityUsernameRequired": "Корисничкото име е задолжително",
+    "identityInvalidUsername": "Корисничкото име е неважечко: мора да почнува со мала буква и може да содржи само мали букви, цифри, цртички и долни црти.",
+    "identityUsernameInUse": "Тоа корисничко име веќе постои.",
+    "identityUsernameSystemReserved": "Тоа име е резервирано за системот.",
+    "identityUsernameTooLong": "Тоа име е предолго.",
+    "identityUsernameInvalidChars": "Тоа име содржи неважечки знаци.",
+    "identityPasswordLabel": "Лозинка",
+    "identityPasswordRequired": "Лозинката е задолжителна",
+    "identityConfirmPasswordLabel": "Потврда на лозинка",
+    "identityPasswordMismatch": "Лозинките не се совпаѓаат",
+    "identityPasswordShow": "Прикажи",
+    "identityPasswordHide": "Скриј",
+    "identityActiveDirectoryOption": "Користи Active Directory",
+    "identityActiveDirectoryInfo": "Доменот и другите детали ќе ги внесете во следниот чекор.",
+    "activeDirectoryTitle": "Најава во Active Directory",
+    "activeDirectoryHeader": "Да се најавите во Active Directory?",
+    "activeDirectoryInfo": "{DISTRO} е создаден за беспрекорна интеграција со Active Directory за полесна администрација.",
+    "@activeDirectoryInfo": {
+        "placeholders": {
+            "DISTRO": {
+                "type": "String"
+            }
+        }
+    },
+    "activeDirectoryTestConnection": "Тестирај ја врската со доменот",
+    "activeDirectoryDomainLabel": "Домен",
+    "activeDirectoryDomainEmpty": "Задолжително",
+    "activeDirectoryDomainTooLong": "Предолго",
+    "activeDirectoryDomainInvalidChars": "Неважечки знаци",
+    "activeDirectoryDomainStartDot": "Почнува со точка (.)",
+    "activeDirectoryDomainEndDot": "Завршува со точка (.)",
+    "activeDirectoryDomainStartHyphen": "Почнува со цртичка (-)",
+    "activeDirectoryDomainEndHyphen": "Завршува со цртичка (-)",
+    "activeDirectoryDomainMultipleDots": "Содржи повеќе последователни точки (..)",
+    "activeDirectoryDomainNotFound": "Доменот не е пронајден",
+    "activeDirectoryAdminLabel": "Корисник за приклучување кон доменот",
+    "activeDirectoryAdminEmpty": "Задолжително",
+    "activeDirectoryAdminInvalidChars": "Неважечки знаци",
+    "activeDirectoryPasswordLabel": "Лозинка",
+    "activeDirectoryPasswordEmpty": "Задолжително",
+    "activeDirectoryErrorTitle": "Грешка при конфигурирањето на врската со Active Directory",
+    "activeDirectoryErrorMessage": "За жал, Active Directory не може да се постави во моментов. Кога системот ќе проработи, посетете ја <a href=\"https://help.ubuntu.com/activedirectory\">help.ubuntu.com/activedirectory</a> за помош.",
+    "networkPageTitle": "Интернет врска",
+    "networkPageHeader": "Поврзете се на интернет",
+    "networkPageBody": "Интернет врската ќе ја подобри инсталацијата со проверка на компатибилноста и дополнителни софтверски пакети.",
+    "networkWiredOption": "Користи жична врска",
+    "networkWiredNone": "Не е откриена жична врска",
+    "networkWiredOff": "Жичната врска е исклучена",
+    "networkWiredDisabled": "За да користите Ethernet на овој компјутер, мора да биде вклучена жична врска",
+    "networkWiredEnable": "Вклучи жична врска",
+    "networkWifiOption": "Поврзи се на Wi-Fi мрежа",
+    "networkWifiOff": "Безжичната мрежа е исклучена",
+    "networkWifiNone": "Не се откриени Wi-Fi уреди",
+    "networkWifiDisabled": "За да користите Wi-Fi на овој компјутер, мора да биде вклучена безжичната мрежа",
+    "networkWifiEnable": "Вклучи Wi-Fi",
+    "networkHiddenWifiOption": "Поврзи се на скриена Wi-Fi мрежа",
+    "networkHiddenWifiNameLabel": "Име на мрежата",
+    "networkHiddenWifiNameRequired": "Името на мрежата е задолжително",
+    "networkNoneOption": "Не поврзувај се на интернет",
+    "eulaPageTitle": "Договор за лиценца",
+    "eulaReviewTerms": "Прегледај ги условите на лиценцата",
+    "eulaReadAndAcceptTerms": "За да продолжите со поставувањето на овој компјутер, мора да ги прочитате и прифатите условите на договорот за лиценца.",
+    "eulaAcceptTerms": "Ги прочитав и ги прифаќам овие услови",
+    "errorPageUbuntuBug": "За да испратите автоматска пријава за грешка со соодветните информации за дебагирање, извршете <pre>sudo ubuntu-bug {SNAP}</pre> во терминал или од командната конзола (Alt+F2).",
+    "@errorPageUbuntuBug": {
+        "placeholders": {
+            "SNAP": {
+                "type": "String"
+            }
+        }
+    },
+    "successIconSemanticLabel": "Успешно",
+    "closeIconSemanticLabel": "Затвори",
+    "maximizeIconSemanticLabel": "Максимизирај",
+    "minimizeIconSemanticLabel": "Минимизирај",
+    "expandIconSemanticLabel": "Прошири",
+    "collapseIconSemanticLabel": "Собери",
+    "errorPageTechnicalDetails": "Технички детали",
+    "identityInvalidRealName": "Името е неважечко",
+    "networkWifiSignalNone": "Нема сигнал",
+    "networkWifiSignalWeak": "Слаб сигнал",
+    "networkWifiSignalOk": "Задоволителен сигнал",
+    "networkWifiSignalGood": "Добар сигнал",
+    "networkWifiSignalExcellent": "Одличен сигнал",
+    "networkWifiOpenNetwork": "Отворена мрежа",
+    "networkWifiSecureNetwork": "Заштитена мрежа",
+    "networkWifiConnecting": "Се поврзувам…",
+    "networkWifiConnected": "Поврзано",
+    "logViewSemanticLabel": "Дневник"
+}

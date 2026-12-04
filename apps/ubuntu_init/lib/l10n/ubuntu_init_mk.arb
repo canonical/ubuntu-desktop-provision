@@ -1,1 +1,80 @@
-{}
+{
+    "successIconSemanticLabel": "Успешно",
+    "closeIconSemanticLabel": "Затвори",
+    "maximizeIconSemanticLabel": "Максимизирај",
+    "minimizeIconSemanticLabel": "Минимизирај",
+    "welcomePageHeader": "Добредојдовте во {distro}",
+    "@welcomePageHeader": {
+        "placeholders": {
+            "distro": {
+                "type": "String"
+            }
+        }
+    },
+    "telemetryPageTitle": "Телеметрија",
+    "telemetryHeader": "Помогнете да се подобри {distro}",
+    "@telemetryHeader": {
+        "placeholders": {
+            "distro": {
+                "type": "String"
+            }
+        }
+    },
+    "telemetryDescription": "Помогнете ни да го подобриме {distro} така што ќе ги споделите податоците за вашиот систем. Тоа вклучува, на пример, моделот на компјутерот, инсталираниот софтвер и локацијата што ја избравте за временската зона.",
+    "@telemetryDescription": {
+        "placeholders": {
+            "distro": {
+                "type": "String"
+            }
+        }
+    },
+    "telemetryLabelOn": "Да, споделувај ги податоците за системот со тимот на {distro}",
+    "@telemetryLabelOn": {
+        "placeholders": {
+            "distro": {
+                "type": "String"
+            }
+        }
+    },
+    "telemetryLabelOff": "Не, не споделувај ги податоците за системот",
+    "telemetryReportLabel": "Прикажи го првиот извештај",
+    "telemetryReportTitle": "Детали за извештајот",
+    "telemetryLegalLabel": "Правна напомена",
+    "telemetryCollectError": "Собирањето телеметриски податоци не успеа",
+    "privacyPageTitle": "Услуги за локација",
+    "privacyLocationTitle": "Да се овозможат услугите за локација?",
+    "privacyLocationSubtitle": "Дозволете им на апликациите да ја знаат вашата географска локација.\nОва можете да го промените во секое време во Поставки на системот.",
+    "privacyLocationEnable": "Услуги за локација",
+    "privacyPolicyLink": "Приватност на податоците",
+    "ubuntuProMagicAttachInstructions": "Поврзете се автоматски со овој код на <a href=\"https://{url}\">{url}</a>",
+    "@ubuntuProMagicAttachInstructions": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "ubuntuProPageTitle": "Ubuntu Pro",
+    "ubuntuProHeader": "Поврзете го овој компјутер",
+    "ubuntuProOrAddTokenManually": "или додајте токен рачно",
+    "ubuntuProTokenTextfieldHint": "Токен",
+    "ubuntuProSubscriptionDescription": "Добијте ја најсеопфатната претплата за безбедност на софтвер со отворен код",
+    "ubuntuProSubscriptionFreeForPersonalUse": "Секогаш бесплатно за лична употреба. 30 дена пробен период за компании. <a href=\"https://{url}\">Дознај повеќе</a>",
+    "@ubuntuProSubscriptionFreeForPersonalUse": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "ubuntuProTokenAttachButton": "Поврзи",
+    "ubuntuProTokenAttachError": "Неважечки токен",
+    "ubuntuProTokenAttachSucess": "Важечки токен",
+    "ubuntuProTokenAttachErrorVariant": "Неважечки токен, обидете се повторно",
+    "ubuntuProOnBoardingSkipForNow": "Прескокни засега",
+    "ubuntuProOnBoardingSkipForNowDescription": "Ubuntu Pro секогаш можете да го овозможите подоцна преку апликацијата Software & Updates.",
+    "ubuntuProOnBoardingEnableUbuntuPro": "Овозможи Ubuntu Pro",
+    "ubuntuProOnBoardingEnableUbuntuProDescription": "Поврзете го овој компјутер со претплата на Ubuntu Pro за безбедносни ажурирања на поширок опсег пакети, до 2032 година.",
+    "ubuntuProSucessAttachHeader": "Ubuntu Pro сега е овозможен на овој компјутер",
+    "ubuntuProSucessAttachDescription": "Со услугите на Pro можете да управувате во апликацијата Software & Updates."
+}
