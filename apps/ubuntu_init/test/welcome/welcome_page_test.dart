@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lottie/lottie.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_model.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_page.dart';
@@ -12,12 +13,22 @@ import 'test_welcome.dart';
 void main() {
   const product = ProductInfo(name: 'Ubuntu', version: '28.04');
 
-  Widget buildPage(WelcomeModel model) {
+  Widget buildPage(
+    WelcomeModel model, {
+    bool disableAnimations = false,
+  }) {
     return ProviderScope(
       overrides: [
         welcomeModelProvider.overrideWith((_) => model),
       ],
-      child: const WelcomePage(),
+      child: Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            disableAnimations: disableAnimations,
+          ),
+          child: const WelcomePage(),
+        ),
+      ),
     );
   }
 
@@ -43,7 +54,52 @@ void main() {
     expect(find.text(l10n.welcomePartReady), findsOneWidget);
     expect(find.text(l10n.welcomeSeeWhatsNew), findsOneWidget);
     expect(find.text(l10n.welcomeStart), findsOneWidget);
-    expect(find.byType(WelcomeWhatsNew), findsNothing);
+    expect(_opacityOf(tester, WelcomeHome), 1);
+    expect(_opacityOf(tester, WelcomeWhatsNew), 0);
+  });
+
+  testWidgets('reveals content after 200ms', (tester) async {
+    final model = buildWelcomeModel(productInfo: product);
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pump();
+
+    expect(_contentOpacity(tester), lessThan(0.01));
+
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(_contentOpacity(tester), lessThan(0.01));
+
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(_contentOpacity(tester), 1);
+  });
+
+  testWidgets('respects reduced motion', (tester) async {
+    final model = buildWelcomeModel(productInfo: product);
+
+    await tester.pumpApp(
+      (_) => buildPage(model, disableAnimations: true),
+    );
+    await tester.pumpAndSettle();
+
+    final lottie = tester.widget<LottieBuilder>(find.byType(LottieBuilder));
+    final controller = lottie.controller! as AnimationController;
+    expect(controller.isAnimating, isFalse);
+    expect(controller.value, 1);
+    expect(
+      find.ancestor(
+        of: find.byType(WelcomeHome),
+        matching: find.byType(Opacity),
+      ),
+      findsNothing,
+    );
+
+    final context = tester.element(find.byType(WelcomePage));
+    final l10n = WelcomeLocalizations.of(context);
+
+    await tester.tap(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.pump();
+
+    expect(_opacityOf(tester, WelcomeWhatsNew), 1);
   });
 
   testWidgets('shows what is new', (tester) async {
@@ -68,12 +124,40 @@ void main() {
     expect(find.text(l10n.welcomeWhatsNewSecurity), findsOneWidget);
     expect(find.text(l10n.welcomeWhatsNewApps), findsOneWidget);
     expect(find.text(l10n.welcomeBackToWelcome), findsOneWidget);
-    expect(find.text(l10n.welcomeSeeWhatsNew), findsNothing);
+    expect(_opacityOf(tester, WelcomeHome), 0);
+    expect(_opacityOf(tester, WelcomeWhatsNew), 1);
 
     await tester.tap(find.text(l10n.welcomeBackToWelcome));
     await tester.pumpAndSettle();
 
     expect(find.text(l10n.welcomeSeeWhatsNew), findsOneWidget);
-    expect(find.byType(WelcomeWhatsNew), findsNothing);
+    expect(_opacityOf(tester, WelcomeHome), 1);
+    expect(_opacityOf(tester, WelcomeWhatsNew), 0);
   });
+}
+
+double _contentOpacity(WidgetTester tester) {
+  return tester
+      .widget<Opacity>(
+        find
+            .ancestor(
+              of: find.byType(WelcomeHome),
+              matching: find.byType(Opacity),
+            )
+            .first,
+      )
+      .opacity;
+}
+
+double _opacityOf(WidgetTester tester, Type type) {
+  return tester
+      .widget<AnimatedOpacity>(
+        find
+            .ancestor(
+              of: find.byType(type),
+              matching: find.byType(AnimatedOpacity),
+            )
+            .first,
+      )
+      .opacity;
 }
