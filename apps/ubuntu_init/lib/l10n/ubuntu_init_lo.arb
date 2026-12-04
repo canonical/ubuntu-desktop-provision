@@ -1,24 +1,8 @@
 {
-    "welcomePageTitle": "ຍິນດີຕ້ອນຮັບ",
     "welcomePageHeader": "ຍິນດີຕ້ອນຮັບສູ່ {distro}",
     "@welcomePageHeader": {
         "placeholders": {
             "distro": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeWhatsNew": "ມີຫຍັງໃໝ່?",
-    "welcomeStartTitle": "ການເລີ່ມຕົ້ນທີ່ລຽບງ່າຍ",
-    "welcomeStartSubtitle": "ສະໜັບສະໜູນປະສົບການການຕິດຕັ້ງທີ່ສະອາດຕາກວ່າເກົ່າ.",
-    "welcomeStoreTitle": "ຮູບໂສມໃໝ່ຂອງຮ້ານຄ້າແອັບ",
-    "welcomeStoreSubtitle": "ຄົ້ນຫາຊອບແວທີ່ທ່ານມັກໄດ້ງ່າຍກວ່າທີ່ເຄີຍ.",
-    "welcomeSecurityTitle": "ຍົກລະດັບຄວາມປອດໄພ",
-    "welcomeSecuritySubtitle": "ຕົວເລືອກໃໝ່ສຳລັບການເຂົ້າລະຫັດທີ່ຮອງຮັບດ້ວຍຮາດແວ ຫຼື ZFS.",
-    "welcomeChangelogLabel": "<a href=\"{url}\">ເບິ່ງບັນທຶກການປ່ຽນແປງ</a>",
-    "@welcomeChangelogLabel": {
-        "placeholders": {
-            "url": {
                 "type": "String"
             }
         }

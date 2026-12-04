@@ -1,32 +1,8 @@
 {
-    "welcomePageTitle": "ಸ್ವಾಗತ",
-    "@welcomePageTitle": {},
     "welcomePageHeader": "{distro} ಗೆ ಸುಸ್ವಾಗತ",
     "@welcomePageHeader": {
         "placeholders": {
             "distro": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeWhatsNew": "ಹೊಸದೇನಿದೆ?",
-    "@welcomeWhatsNew": {},
-    "welcomeStartTitle": "ಸುವ್ಯವಸ್ಥಿತ ಆರಂಭ",
-    "@welcomeStartTitle": {},
-    "welcomeStartSubtitle": "ಕ್ಲೀನರ್ ಸೆಟಪ್ ಅನುಭವವನ್ನು ಬೆಂಬಲಿಸುವುದು.",
-    "@welcomeStartSubtitle": {},
-    "welcomeStoreTitle": "ಹೊಸ ನೋಟ ಆಪ್ ಸ್ಟೋರ್",
-    "@welcomeStoreTitle": {},
-    "welcomeStoreSubtitle": "ನಿಮ್ಮ ಮೆಚ್ಚಿನ ಸಾಫ್ಟ್‌ವೇರ್ ಅನ್ನು ಕಂಡುಹಿಡಿಯುವುದು ಎಂದಿಗೂ ಸುಲಭವಲ್ಲ.",
-    "@welcomeStoreSubtitle": {},
-    "welcomeSecurityTitle": "ಸುಧಾರಿತ ಭದ್ರತೆ",
-    "@welcomeSecurityTitle": {},
-    "welcomeSecuritySubtitle": "ಹಾರ್ಡ್‌ವೇರ್-ಬೆಂಬಲಿತ ಅಥವಾ ZFS ಎನ್‌ಕ್ರಿಪ್ಶನ್‌ಗಾಗಿ ಹೊಸ ಆಯ್ಕೆಗಳು.",
-    "@welcomeSecuritySubtitle": {},
-    "welcomeChangelogLabel": "<a href=\"{url}\">ಚೇಂಜ್ಲಾಗ್ ವೀಕ್ಷಿಸಿ</a>",
-    "@welcomeChangelogLabel": {
-        "placeholders": {
-            "url": {
                 "type": "String"
             }
         }

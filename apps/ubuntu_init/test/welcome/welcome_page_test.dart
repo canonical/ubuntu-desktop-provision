@@ -1,42 +1,198 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
+import 'package:lottie/lottie.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
-import 'package:ubuntu_init/pages/welcome/welcome_model.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_page.dart';
-import 'package:ubuntu_service/ubuntu_service.dart';
-import 'package:ubuntu_test/ubuntu_test.dart';
-import 'package:ubuntu_utils/ubuntu_utils.dart';
+import 'package:ubuntu_init/pages/welcome/welcome_widgets.dart';
+import 'package:ubuntu_provision/ubuntu_provision.dart';
 
 import 'test_welcome.dart';
 
 void main() {
-  Widget buildPage(WelcomeModel model) {
+  const product = ProductInfo(name: 'Ubuntu', version: '28.04');
+
+  Widget buildPage(
+    Override welcomeModel, {
+    bool disableAnimations = false,
+  }) {
     return ProviderScope(
       overrides: [
-        welcomeModelProvider.overrideWith((_) => model),
+        welcomeModel,
       ],
-      child: const WelcomePage(),
+      child: Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            disableAnimations: disableAnimations,
+          ),
+          child: const WelcomePage(),
+        ),
+      ),
     );
   }
 
-  testWidgets('view changelog', (tester) async {
-    const testUrl = 'https://wiki.ubuntu.com/ManticMinotaur/ReleaseNotes';
-
-    final urlLauncher = MockUrlLauncher();
-    when(urlLauncher.launchUrl(testUrl)).thenAnswer((_) async => true);
-    registerMockService<UrlLauncher>(urlLauncher);
-
-    final model = buildWelcomeModel(releaseNotesUrl: testUrl);
+  testWidgets('shows welcome content', (tester) async {
+    final model = buildWelcomeModel(productInfo: product);
 
     await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
 
     final context = tester.element(find.byType(WelcomePage));
     final l10n = WelcomeLocalizations.of(context);
 
-    await tester.tap(find.html(l10n.welcomeChangelogLabel(testUrl)));
-
-    verify(urlLauncher.launchUrl(testUrl)).called(1);
+    expect(
+      find.text(l10n.welcomePageHeader(product.toString())),
+      findsOneWidget,
+    );
+    expect(find.text(l10n.welcomeLeadIntro), findsOneWidget);
+    expect(find.text(l10n.welcomeLeadPromise), findsOneWidget);
+    expect(find.text(l10n.welcomePartAccount), findsOneWidget);
+    expect(find.text(l10n.welcomePartPreferences), findsOneWidget);
+    expect(find.text(l10n.welcomePartSoftware), findsOneWidget);
+    expect(find.text(l10n.welcomePartFiles), findsOneWidget);
+    expect(find.text(l10n.welcomePartReady), findsOneWidget);
+    expect(find.text(l10n.welcomeSeeWhatsNew), findsOneWidget);
+    expect(find.text(l10n.welcomeStart), findsOneWidget);
+    expect(_opacityOf(tester, WelcomeHome), 1);
+    expect(_opacityOf(tester, WelcomeWhatsNew), 0);
+    expect(
+      _hasFocus(
+        tester,
+        l10n.welcomePageHeader(product.toString()),
+      ),
+      isTrue,
+    );
   });
+
+  testWidgets('reveals content after 200ms', (tester) async {
+    final model = buildWelcomeModel(productInfo: product);
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pump();
+
+    expect(_contentOpacity(tester), lessThan(0.01));
+
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(_contentOpacity(tester), lessThan(0.01));
+
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(_contentOpacity(tester), 1);
+  });
+
+  testWidgets('respects reduced motion', (tester) async {
+    final model = buildWelcomeModel(productInfo: product);
+
+    await tester.pumpApp(
+      (_) => buildPage(model, disableAnimations: true),
+    );
+    await tester.pumpAndSettle();
+
+    final lottie = tester.widget<LottieBuilder>(find.byType(LottieBuilder));
+    final controller = lottie.controller! as AnimationController;
+    expect(controller.isAnimating, isFalse);
+    expect(controller.value, 1);
+    expect(
+      find.ancestor(
+        of: find.byType(WelcomeHome),
+        matching: find.byType(Opacity),
+      ),
+      findsNothing,
+    );
+
+    final context = tester.element(find.byType(WelcomePage));
+    final l10n = WelcomeLocalizations.of(context);
+
+    await tester.tap(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.pump();
+
+    expect(_opacityOf(tester, WelcomeWhatsNew), 1);
+  });
+
+  testWidgets('shows what is new', (tester) async {
+    final model = buildWelcomeModel(productInfo: product);
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(WelcomePage));
+    final l10n = WelcomeLocalizations.of(context);
+
+    await tester.tap(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(l10n.welcomeWhatsNewTitle(product.toString())),
+      findsOneWidget,
+    );
+    expect(find.text(l10n.welcomeWhatsNewSubtitle), findsOneWidget);
+    expect(find.text(l10n.welcomeWhatsNewBootTime), findsOneWidget);
+    expect(find.text(l10n.welcomeWhatsNewMemory), findsOneWidget);
+    expect(find.text(l10n.welcomeWhatsNewSecurity), findsOneWidget);
+    expect(find.text(l10n.welcomeWhatsNewApps), findsOneWidget);
+    expect(find.text(l10n.welcomeBackToWelcome), findsOneWidget);
+    expect(_opacityOf(tester, WelcomeHome), 0);
+    expect(_opacityOf(tester, WelcomeWhatsNew), 1);
+    expect(
+      _hasFocus(
+        tester,
+        l10n.welcomeWhatsNewTitle(product.toString()),
+      ),
+      isTrue,
+    );
+
+    await tester.tap(find.text(l10n.welcomeBackToWelcome));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.welcomeSeeWhatsNew), findsOneWidget);
+    expect(_opacityOf(tester, WelcomeHome), 1);
+    expect(_opacityOf(tester, WelcomeWhatsNew), 0);
+    expect(
+      tester
+          .widget<TextButton>(
+            find.widgetWithText(TextButton, l10n.welcomeSeeWhatsNew),
+          )
+          .focusNode
+          ?.hasFocus,
+      isTrue,
+    );
+  });
+}
+
+bool _hasFocus(WidgetTester tester, String text) {
+  final focus = tester.widget<Focus>(
+    find
+        .ancestor(
+          of: find.text(text),
+          matching: find.byType(Focus),
+        )
+        .first,
+  );
+  return focus.focusNode?.hasFocus ?? false;
+}
+
+double _contentOpacity(WidgetTester tester) {
+  return tester
+      .widget<Opacity>(
+        find
+            .ancestor(
+              of: find.byType(WelcomeHome),
+              matching: find.byType(Opacity),
+            )
+            .first,
+      )
+      .opacity;
+}
+
+double _opacityOf(WidgetTester tester, Type type) {
+  return tester
+      .widget<AnimatedOpacity>(
+        find
+            .ancestor(
+              of: find.byType(type),
+              matching: find.byType(AnimatedOpacity),
+            )
+            .first,
+      )
+      .opacity;
 }

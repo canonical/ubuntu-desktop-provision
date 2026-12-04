@@ -3,26 +3,10 @@
     "closeIconSemanticLabel": "Затвори",
     "maximizeIconSemanticLabel": "Максимизирај",
     "minimizeIconSemanticLabel": "Минимизирај",
-    "welcomePageTitle": "Добредојдовте",
     "welcomePageHeader": "Добредојдовте во {distro}",
     "@welcomePageHeader": {
         "placeholders": {
             "distro": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeWhatsNew": "ШТО Е НОВО?",
-    "welcomeStartTitle": "Поедноставен почеток",
-    "welcomeStartSubtitle": "Попрегледно поставување.",
-    "welcomeStoreTitle": "Продавница за апликации со нов изглед",
-    "welcomeStoreSubtitle": "Никогаш не било полесно да го најдете омилениот софтвер.",
-    "welcomeSecurityTitle": "Подобрена безбедност",
-    "welcomeSecuritySubtitle": "Нови опции за хардверско или ZFS шифрирање.",
-    "welcomeChangelogLabel": "<a href=\"{url}\">Види список на промени</a>",
-    "@welcomeChangelogLabel": {
-        "placeholders": {
-            "url": {
                 "type": "String"
             }
         }

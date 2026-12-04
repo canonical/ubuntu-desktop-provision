@@ -7,6 +7,7 @@ import 'package:ubuntu_utils/ubuntu_utils.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 
 enum InitStep with RouteName {
+  welcome(WelcomePage.new, hasPrevious: false),
   locale(LocalePage.new),
   accessibility(AccessibilityPage.new, allowedToHide: true),
   keyboard(KeyboardPage.new),
@@ -65,29 +66,6 @@ enum InitStep with RouteName {
 
   static Iterable<String> get allowedToHideKeys =>
       values.where((e) => e.allowedToHide).map((e) => e.name);
-}
-
-enum WelcomeStep with RouteName {
-  welcome(WelcomePage.new);
-
-  const WelcomeStep(this.pageFactory);
-
-  final ProvisioningPage Function() pageFactory;
-
-  WizardRoute toRoute(BuildContext context, WidgetRef ref) {
-    final page = pageFactory();
-    return WizardRoute(
-      builder: (_) => page,
-      userData: WizardRouteData(
-        step: values.indexOf(this),
-      ),
-      onLoad: (_) => page.load(context, ref),
-    );
-  }
-
-  static WelcomeStep? fromName(String name) {
-    return values.firstWhereOrNull((e) => e.name == name);
-  }
 }
 
 ProvisioningPage _errorPageFactory() {

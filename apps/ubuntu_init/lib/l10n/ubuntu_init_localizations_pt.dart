@@ -9,41 +9,76 @@ class UbuntuInitLocalizationsPt extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Bem-vindo';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Bem-vindo ao $distro';
   }
 
   @override
-  String get welcomeWhatsNew => 'O QUE É NOVO?';
+  String get welcomeLeadIntro =>
+      'We guide you one step at a time, and you can skip anything.';
 
   @override
-  String get welcomeStartTitle => 'Um início simplificado';
+  String get welcomeLeadPromise =>
+      'Nothing is shared and nothing is installed until you say so.';
 
   @override
-  String get welcomeStartSubtitle =>
-      'Apoiando uma experiência de configuração mais limpa.';
+  String get welcomePartAccount => 'Account';
 
   @override
-  String get welcomeStoreTitle => 'Novo visual da App Store';
+  String get welcomePartPreferences => 'Preferences';
 
   @override
-  String get welcomeStoreSubtitle =>
-      'Nunca foi tão fácil encontrar o seu software favorito.';
+  String get welcomePartSoftware => 'Software';
 
   @override
-  String get welcomeSecurityTitle => 'Segurança melhorada';
+  String get welcomePartFiles => 'Files';
 
   @override
-  String get welcomeSecuritySubtitle =>
-      'Novas opções para a criptografia baseada em hardware ou ZFS.';
+  String get welcomePartReady => 'Then you are ready';
 
   @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Visualizar registo de alteração</a>';
+  String get welcomeSeeWhatsNew => 'See what’s new';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String welcomeWhatsNewTitle(String distro) {
+    return 'What’s new in $distro';
   }
+
+  @override
+  String get welcomeWhatsNewSubtitle =>
+      'Since 26.04 LTS, two years of work. The full release notes open once setup is done.';
+
+  @override
+  String get welcomeWhatsNewBootTime => '[N] s';
+
+  @override
+  String get welcomeWhatsNewBootTimeDescription =>
+      'from power button to desktop';
+
+  @override
+  String get welcomeWhatsNewMemory => '[N]%';
+
+  @override
+  String get welcomeWhatsNewMemoryDescription => 'less memory when idle';
+
+  @override
+  String get welcomeWhatsNewSecurity => '5 years';
+
+  @override
+  String get welcomeWhatsNewSecurityDescription => 'of free security updates';
+
+  @override
+  String get welcomeWhatsNewApps => 'New';
+
+  @override
+  String get welcomeWhatsNewAppsDescription =>
+      'App Center, faster to find software';
+
+  @override
+  String get welcomeBackToWelcome => 'Back to welcome';
 
   @override
   String get telemetryPageTitle => 'Telemetria';
@@ -173,40 +208,8 @@ class UbuntuInitLocalizationsPtBr extends UbuntuInitLocalizationsPt {
   UbuntuInitLocalizationsPtBr() : super('pt_BR');
 
   @override
-  String get welcomePageTitle => 'Bem-vindo';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Boas-vindas ao $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'O QUE É NOVIDADE?';
-
-  @override
-  String get welcomeStartTitle => 'Um começo simplificado';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Suportando uma experiência de instalação mais limpa.';
-
-  @override
-  String get welcomeStoreTitle => 'Novo visual da Loja de Aplicativos';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Nunca foi tão fácil encontrar o seu software favorito.';
-
-  @override
-  String get welcomeSecurityTitle => 'Segurança aprimorada';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Novas opções para criptografia ZFS ou com suporte de hardware.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Exibir log de alterações</a>';
   }
 
   @override

@@ -33,6 +33,9 @@ class LocalePage extends ConsumerWidget with ProvisioningPage {
       contentFlex: 4,
       nextFocusNode: nextFocusNode,
       bottomBar: WizardBar(
+        leading: BackWizardButton(
+          visible: Wizard.maybeOf(context)?.hasPrevious ?? false,
+        ),
         trailing: [
           NextWizardButton(
             focusNode: nextFocusNode,
