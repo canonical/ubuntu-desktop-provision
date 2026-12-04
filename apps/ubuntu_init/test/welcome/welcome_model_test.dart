@@ -20,4 +20,13 @@ void main() {
     final model = WelcomeModel(service);
     expect(model.productInfo, product);
   });
+
+  test('mark intro played', () {
+    final service = MockProductService();
+    final model = WelcomeModel(service);
+
+    expect(model.introPlayed, isFalse);
+    model.markIntroPlayed();
+    expect(model.introPlayed, isTrue);
+  });
 }

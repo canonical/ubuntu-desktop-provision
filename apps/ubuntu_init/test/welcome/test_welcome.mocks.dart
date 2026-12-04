@@ -44,6 +44,12 @@ class MockWelcomeModel extends _i1.Mock implements _i3.WelcomeModel {
   }
 
   @override
+  bool get introPlayed => (super.noSuchMethod(
+        Invocation.getter(#introPlayed),
+        returnValue: false,
+      ) as bool);
+
+  @override
   _i2.ProductInfo get productInfo => (super.noSuchMethod(
         Invocation.getter(#productInfo),
         returnValue: _FakeProductInfo_0(
@@ -66,6 +72,15 @@ class MockWelcomeModel extends _i1.Mock implements _i3.WelcomeModel {
         ),
         returnValue: _i4.Future<bool>.value(false),
       ) as _i4.Future<bool>);
+
+  @override
+  void markIntroPlayed() => super.noSuchMethod(
+        Invocation.method(
+          #markIntroPlayed,
+          [],
+        ),
+        returnValueForMissingStub: null,
+      );
 
   @override
   void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(

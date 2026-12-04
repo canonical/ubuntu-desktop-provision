@@ -20,5 +20,6 @@ WelcomeModel buildWelcomeModel({
   }
   when(model.productInfo)
       .thenReturn(productInfo ?? const ProductInfo(name: 'Ubuntu'));
+  when(model.introPlayed).thenReturn(false);
   return model;
 }

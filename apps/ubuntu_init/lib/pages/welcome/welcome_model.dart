@@ -14,7 +14,16 @@ class WelcomeModel extends ChangeNotifier {
 
   final ProductService _product;
 
+  bool _introPlayed = false;
+
   Future<bool> init() async => true;
+
+  bool get introPlayed => _introPlayed;
+
+  void markIntroPlayed() {
+    _introPlayed = true;
+    notifyListeners();
+  }
 
   ProductInfo get productInfo => _product.getProductInfo();
 }
