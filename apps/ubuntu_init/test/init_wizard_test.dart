@@ -43,6 +43,8 @@ void main() {
 
   testWidgets('init', (tester) async {
     final initModel = buildInitModel();
+    const product = ProductInfo(name: 'Test OS', version: '1.2');
+    final welcomeModel = buildWelcomeModel(productInfo: product);
     final localeModel = buildLocaleModel();
     final accessibilityModel = buildAccessibilityModel();
     final keyboardModel = buildKeyboardModel();
@@ -62,6 +64,7 @@ void main() {
       ProviderScope(
         overrides: [
           initModelProvider.overrideWith((_) => initModel),
+          welcomeModelProvider.overrideWith((_) => welcomeModel),
           localeModelProvider.overrideWith((_) => localeModel),
           accessibilityModelProvider.overrideWith((_) => accessibilityModel),
           keyboardModelProvider.overrideWith((_) => keyboardModel),
@@ -82,6 +85,18 @@ void main() {
 
     await tester.pump(const Duration(seconds: 1));
 
+    await tester.pumpAndSettle();
+    final welcomePage = find.byType(WelcomePage);
+    expect(welcomePage, findsOneWidget);
+    final welcomeL10n = WelcomeLocalizations.of(tester.element(welcomePage));
+    expect(
+      find.text(welcomeL10n.welcomePageHeader(product.toString())),
+      findsOneWidget,
+    );
+    expect(find.byType(BackWizardButton), findsNothing);
+    verify(welcomeModel.init()).called(1);
+
+    await tester.tapNext();
     await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
 
@@ -145,43 +160,47 @@ void main() {
     await expectLater(windowClosed, completes);
   });
 
-  testWidgets('welcome', (tester) async {
+  testWidgets('back from locale', (tester) async {
     final initModel = buildInitModel();
     final welcomeModel = buildWelcomeModel();
+    final localeModel = buildLocaleModel();
 
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           initModelProvider.overrideWith((_) => initModel),
           welcomeModelProvider.overrideWith((_) => welcomeModel),
+          localeModelProvider.overrideWith((_) => localeModel),
         ],
-        child: tester.buildTestWizard(welcome: true),
+        child: tester.buildTestWizard(),
       ),
     );
 
-    final windowClosed = YaruTestWindow.waitForClosed();
-
     await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
 
+    final welcomeL10n = WelcomeLocalizations.of(
+      tester.element(find.byType(WelcomePage)),
+    );
+    await tester.tap(find.text(welcomeL10n.welcomeStart));
+    await tester.pumpAndSettle();
+    expect(find.byType(LocalePage), findsOneWidget);
+
+    await tester.tapBack();
     await tester.pumpAndSettle();
     expect(find.byType(WelcomePage), findsOneWidget);
-
-    await tester.tapDone();
-    await tester.pumpAndSettle();
-
-    await expectLater(windowClosed, completes);
   });
 
   testWidgets('pages', (tester) async {
     final initModel = buildInitModel(
       pages: [
-        InitStep.locale.route,
+        InitStep.welcome.route,
         InitStep.keyboard.route,
         InitStep.identity.route,
         InitStep.telemetry.route,
       ],
     );
-    final localeModel = buildLocaleModel();
+    final welcomeModel = buildWelcomeModel();
     final keyboardModel = buildKeyboardModel();
     final identityModel = buildIdentityModel(isValid: true);
     final telemetryModel = buildTelemetryModel();
@@ -190,7 +209,7 @@ void main() {
       ProviderScope(
         overrides: [
           initModelProvider.overrideWith((_) => initModel),
-          localeModelProvider.overrideWith((_) => localeModel),
+          welcomeModelProvider.overrideWith((_) => welcomeModel),
           keyboardModelProvider.overrideWith((_) => keyboardModel),
           identityModelProvider.overrideWith((_) => identityModel),
           telemetryModelProvider.overrideWith((_) => telemetryModel),
@@ -202,7 +221,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     await tester.pumpAndSettle();
-    expect(find.byType(LocalePage), findsOneWidget);
+    expect(find.byType(WelcomePage), findsOneWidget);
 
     await tester.tapNext();
     await tester.pumpAndSettle();
@@ -247,37 +266,17 @@ void main() {
       expect(find.byType(LocalePage), findsNothing);
       expect(find.byType(ErrorPage), findsOneWidget);
     });
-
-    testWidgets('welcome wizard', (tester) async {
-      final initModel = buildInitModel(pages: [WelcomeStep.welcome.route]);
-      final welcomeModel = buildWelcomeModel(error: Exception());
-
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            initModelProvider.overrideWith((_) => initModel),
-            welcomeModelProvider.overrideWith((_) => welcomeModel),
-          ],
-          child: tester.buildTestWizard(welcome: true),
-        ),
-      );
-      await tester.pump(const Duration(seconds: 1));
-
-      await tester.pumpAndSettle();
-      expect(find.byType(WelcomePage), findsNothing);
-      expect(find.byType(ErrorPage), findsOneWidget);
-    });
   });
 }
 
 extension on WidgetTester {
-  Widget buildTestWizard({bool welcome = false}) {
+  Widget buildTestWizard() {
     return WizardApp(
       localizationsDelegates: GlobalUbuntuInitLocalizations.delegates,
       supportedLocales: supportedLocales,
       home: DefaultAssetBundle(
         bundle: ProxyAssetBundle(rootBundle, package: 'ubuntu_init'),
-        child: welcome ? const WelcomeWizard() : const InitWizard(),
+        child: const InitWizard(),
       ),
     );
   }
