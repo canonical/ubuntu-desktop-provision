@@ -3,24 +3,10 @@
     "closeIconSemanticLabel": "Itxi",
     "maximizeIconSemanticLabel": "Maximizatu",
     "minimizeIconSemanticLabel": "Txikitu",
-    "welcomePageTitle": "Ongi etorri",
     "welcomePageHeader": "Ongi etorri {distro}ra",
     "@welcomePageHeader": {
         "placeholders": {
             "distro": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeWhatsNew": "ZER BERRI?",
-    "welcomeStoreTitle": "Aplikazioen denda itxuraberritua",
-    "welcomeStoreSubtitle": "Software gogokoena aurkitzea inoiz baino errazagoa da orain.",
-    "welcomeSecurityTitle": "Segurtasun areagotua",
-    "welcomeSecuritySubtitle": "Aukera berriak hardware edo ZFS bidezko zifratzean.",
-    "welcomeChangelogLabel": "<a href=\"{url}\">Ikusi aldaketen erregistroa</a>",
-    "@welcomeChangelogLabel": {
-        "placeholders": {
-            "url": {
                 "type": "String"
             }
         }
@@ -90,7 +76,5 @@
     "ubuntuProOnBoardingEnableUbuntuProDescription": "Erantsi makina hau Ubuntu Pro harpidetza bati, eta lortu segurtasun-eguneratzeak pakete sorta zabalagoarentzat 2032ra arte.",
     "ubuntuProSucessAttachHeader": "Orain Ubuntu Pro gaituta dago makina honentzat",
     "ubuntuProSucessAttachDescription": "Zure Pro zerbitzuak kudeatzeko Softwarea eta eguneraketak aplikazioa erabil dezakezu.",
-    "welcomeStartTitle": "Hasiera sinplifikatua",
-    "welcomeStartSubtitle": "Martxan jartzeko esperientzia garbiago baten alde.",
     "privacyLocationSubtitle": "Eman aplikazioei zure kokapen geografikoa jakiteko baimena.\nHau edonoiz alda dezakezu Sistemaren ezarpenetatik."
 }

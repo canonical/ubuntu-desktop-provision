@@ -9,40 +9,76 @@ class UbuntuInitLocalizationsFr extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Bienvenue';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Bienvenue sur $distro';
   }
 
   @override
-  String get welcomeWhatsNew => 'QUOI DE NEUF ?';
+  String get welcomeLeadIntro =>
+      'We guide you one step at a time, and you can skip anything.';
 
   @override
-  String get welcomeStartTitle => 'Un démarrage simplifié';
+  String get welcomeLeadPromise =>
+      'Nothing is shared and nothing is installed until you say so.';
 
   @override
-  String get welcomeStartSubtitle => 'Favoriser une installation plus simple.';
+  String get welcomePartAccount => 'Account';
 
   @override
-  String get welcomeStoreTitle => 'App Store revisité';
+  String get welcomePartPreferences => 'Preferences';
 
   @override
-  String get welcomeStoreSubtitle =>
-      'Ça n\'a jamais été aussi facile de trouver votre logiciel préféré.';
+  String get welcomePartSoftware => 'Software';
 
   @override
-  String get welcomeSecurityTitle => 'Sécurité renforcée';
+  String get welcomePartFiles => 'Files';
 
   @override
-  String get welcomeSecuritySubtitle =>
-      'Nouvelles options de chiffrement matériel, ou via ZFS.';
+  String get welcomePartReady => 'Then you are ready';
 
   @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Voir la liste des changements</a>';
+  String get welcomeSeeWhatsNew => 'See what’s new';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String welcomeWhatsNewTitle(String distro) {
+    return 'What’s new in $distro';
   }
+
+  @override
+  String get welcomeWhatsNewSubtitle =>
+      'Since 26.04 LTS, two years of work. The full release notes open once setup is done.';
+
+  @override
+  String get welcomeWhatsNewBootTime => '[N] s';
+
+  @override
+  String get welcomeWhatsNewBootTimeDescription =>
+      'from power button to desktop';
+
+  @override
+  String get welcomeWhatsNewMemory => '[N]%';
+
+  @override
+  String get welcomeWhatsNewMemoryDescription => 'less memory when idle';
+
+  @override
+  String get welcomeWhatsNewSecurity => '5 years';
+
+  @override
+  String get welcomeWhatsNewSecurityDescription => 'of free security updates';
+
+  @override
+  String get welcomeWhatsNewApps => 'New';
+
+  @override
+  String get welcomeWhatsNewAppsDescription =>
+      'App Center, faster to find software';
+
+  @override
+  String get welcomeBackToWelcome => 'Back to welcome';
 
   @override
   String get telemetryPageTitle => 'Télémétrie';

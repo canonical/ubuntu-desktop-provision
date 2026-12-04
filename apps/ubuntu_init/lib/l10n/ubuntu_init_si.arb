@@ -1,6 +1,4 @@
 {
-  "welcomePageTitle": "ආයුබෝවන්",
-  "welcomeWhatsNew": "අළුත් දෑ",
   "telemetryHeader": "{distro} වැඩිදියුණුවට සහාය වන්න",
   "privacyPageTitle": "ස්ථාන සේවා",
   "telemetryLegalLabel": "නෛතික දැන්වීම",
@@ -9,7 +7,6 @@
   "ubuntuProOnBoardingSkipForNow": "දැනට මඟහරින්න",
   "ubuntuProOnBoardingEnableUbuntuPro": "උබුන්ටු ප්‍රෝ සබල කරන්න",
   "welcomePageHeader": "{distro} වෙත පිළිගනිමු",
-  "welcomeChangelogLabel": "<a href=\"{url}\"> වෙනස්කම් සටහන බලන්න </a>",
   "privacyLocationEnable": "ස්ථාන සේවා",
   "telemetryLabelOff": "පද්ධතියේ දත්ත යවන්න එපා",
   "telemetryLabelOn": "පද්ධතියේ දත්ත {distro} වෙත යවන්න",

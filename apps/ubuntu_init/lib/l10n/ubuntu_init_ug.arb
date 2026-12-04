@@ -7,8 +7,6 @@
     "@minimizeIconSemanticLabel": {},
     "successIconSemanticLabel": "مۇۋەپپەقىيەتلىك",
     "@successIconSemanticLabel": {},
-    "welcomePageTitle": "خۇش كەلدىڭىز",
-    "@welcomePageTitle": {},
     "welcomePageHeader": "{distro} غا خۇش كەلدىڭىز",
     "@welcomePageHeader": {
         "placeholders": {
@@ -17,20 +15,6 @@
             }
         }
     },
-    "welcomeWhatsNew": "قانداق يېڭىلىق بار؟",
-    "@welcomeWhatsNew": {},
-    "welcomeStartTitle": "راۋان باشلىنىش",
-    "@welcomeStartTitle": {},
-    "welcomeStartSubtitle": "تېخىمۇ ئاددىي ئورنىتىش تەسىراتى.",
-    "@welcomeStartSubtitle": {},
-    "welcomeStoreTitle": "يېڭى ئۇسلۇبتىكى ئەپ دۇكىنى",
-    "@welcomeStoreTitle": {},
-    "welcomeStoreSubtitle": "سىز ياقتۇرىدىغان يۇمشاق دېتالنى ئىزدەش ئەزەلدىن بۇنداق ئاسان بولۇپ باقمىغان.",
-    "@welcomeStoreSubtitle": {},
-    "welcomeSecurityTitle": "كۈچەيتىلگەن بىخەتەرلىك",
-    "@welcomeSecurityTitle": {},
-    "welcomeSecuritySubtitle": "قاتتىق ئاساسىدىكى شىفىرلاش يېڭى تاللانمىسى ياكى ZFS شىفىرلاش.",
-    "@welcomeSecuritySubtitle": {},
     "telemetryPageTitle": "ئۇچۇر توپلاش",
     "@telemetryPageTitle": {},
     "telemetryHeader": "{distro} نى ياخشىلاشقا ياردەم",
@@ -107,14 +91,6 @@
     "@ubuntuProSucessAttachHeader": {},
     "ubuntuProSucessAttachDescription": "يۇمشاق دېتال ۋە ئەپ يېڭىلانمىدىن Ubuntu Pro قوللاش مۇلازىمىتىنى باشقۇرالايسىز.",
     "@ubuntuProSucessAttachDescription": {},
-    "welcomeChangelogLabel": "<a href=\"{url}\">ئۆزگىرىش خاتىرىسىنى كۆرسەت</a>",
-    "@welcomeChangelogLabel": {
-        "placeholders": {
-            "url": {
-                "type": "String"
-            }
-        }
-    },
     "ubuntuProMagicAttachInstructions": "<a href=\"https://{url}\">{url}</a> دا بۇ كودنى ئىشلىتىپ سىستېمىنى Ubuntu Pro بىلەن باغلىيالايدۇ",
     "@ubuntuProMagicAttachInstructions": {
         "placeholders": {

@@ -9,40 +9,76 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsEo([String locale = 'eo']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Bonvenon';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Bonvenon al $distro';
   }
 
   @override
-  String get welcomeWhatsNew => 'KIO NOVAS?';
+  String get welcomeLeadIntro =>
+      'We guide you one step at a time, and you can skip anything.';
 
   @override
-  String get welcomeStartTitle => 'Glatigita komenco';
+  String get welcomeLeadPromise =>
+      'Nothing is shared and nothing is installed until you say so.';
 
   @override
-  String get welcomeStartSubtitle => 'Pli simpla komenca agordado.';
+  String get welcomePartAccount => 'Account';
 
   @override
-  String get welcomeStoreTitle => 'Novaspekta Apovendejo';
+  String get welcomePartPreferences => 'Preferences';
 
   @override
-  String get welcomeStoreSubtitle =>
-      'La plej facila kielo trovi viajn preferatajn programojn.';
+  String get welcomePartSoftware => 'Software';
 
   @override
-  String get welcomeSecurityTitle => 'Plifortikigita sekureco';
+  String get welcomePartFiles => 'Files';
 
   @override
-  String get welcomeSecuritySubtitle =>
-      'Novaj opcioj pri aparato-baza aŭ ZFS-baza ĉifrado.';
+  String get welcomePartReady => 'Then you are ready';
 
   @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Vidi protokolon de ŝanĝoj</a>';
+  String get welcomeSeeWhatsNew => 'See what’s new';
+
+  @override
+  String get welcomeStart => 'Start';
+
+  @override
+  String welcomeWhatsNewTitle(String distro) {
+    return 'What’s new in $distro';
   }
+
+  @override
+  String get welcomeWhatsNewSubtitle =>
+      'Since 26.04 LTS, two years of work. The full release notes open once setup is done.';
+
+  @override
+  String get welcomeWhatsNewBootTime => '[N] s';
+
+  @override
+  String get welcomeWhatsNewBootTimeDescription =>
+      'from power button to desktop';
+
+  @override
+  String get welcomeWhatsNewMemory => '[N]%';
+
+  @override
+  String get welcomeWhatsNewMemoryDescription => 'less memory when idle';
+
+  @override
+  String get welcomeWhatsNewSecurity => '5 years';
+
+  @override
+  String get welcomeWhatsNewSecurityDescription => 'of free security updates';
+
+  @override
+  String get welcomeWhatsNewApps => 'New';
+
+  @override
+  String get welcomeWhatsNewAppsDescription =>
+      'App Center, faster to find software';
+
+  @override
+  String get welcomeBackToWelcome => 'Back to welcome';
 
   @override
   String get telemetryPageTitle => 'Telemetrio';
@@ -54,16 +90,16 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String telemetryDescription(String distro) {
-    return 'Helpu nin plibonigi $distro sendante viajn sistemajn datumojn al ni. Tio inkluzivas interalie la modelon de via maŝino, instalitajn programojn kaj tiun lokon, kiun vi elektis por via horzono.';
+    return 'Helpu nin plibonigi $distro sendante viajn sistemajn datenojn al ni. Tio inkluzivas interalie la modelon de via maŝino, instalitajn programojn kaj tiun lokon, kiun vi elektis por via horzono.';
   }
 
   @override
   String telemetryLabelOn(String distro) {
-    return 'Jes, sendu sistemajn datumojn al la evoluigantoj de $distro';
+    return 'Jes, sendu sistemajn datenojn al la evoluigantoj de $distro';
   }
 
   @override
-  String get telemetryLabelOff => 'Ne, sendu neniom da sistemaj datumoj';
+  String get telemetryLabelOff => 'Ne, sendu neniom da sistemaj datenoj';
 
   @override
   String get telemetryReportLabel => 'Montri la unuan raporton';
@@ -76,7 +112,7 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get telemetryCollectError =>
-      'Malsukcesis kolekti telemetriajn datumojn';
+      'Malsukcesis kolekti telemetriajn datenojn';
 
   @override
   String get privacyPageTitle => 'Lokado-servo';
@@ -86,13 +122,13 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get privacyLocationSubtitle =>
-      'Sciigi vian geografian lokon al apoj.\nVi povas ŝanĝi ĉi tiun agordon iam ajn en Agordoj.';
+      'Sciigi vian geografian lokon al programoj.\nVi povas ŝanĝi ĉi tiun agordon iam ajn en Agordoj.';
 
   @override
   String get privacyLocationEnable => 'Lokado-servo';
 
   @override
-  String get privacyPolicyLink => 'Datuma privateco';
+  String get privacyPolicyLink => 'Datena privateco';
 
   @override
   String ubuntuProMagicAttachInstructions(String url) {
@@ -137,7 +173,7 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get ubuntuProOnBoardingSkipForNowDescription =>
-      'Vi povas ŝalti Ubuntu Pro per la apo «Programaroj kaj Ĝisdatigoj».';
+      'Vi povas ŝalti Ubuntu Pro per la programo «Programaroj kaj Ĝisdatigoj».';
 
   @override
   String get ubuntuProOnBoardingEnableUbuntuPro => 'Ŝalti Ubuntu Pro';
@@ -152,7 +188,7 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
 
   @override
   String get ubuntuProSucessAttachDescription =>
-      'Vi povas administri viajn servojn de Ubuntu Pro per la apo «Programaroj kaj Ĝisdatigoj».';
+      'Vi povas administri viajn servojn de Ubuntu Pro per la programo «Programaroj kaj Ĝisdatigoj».';
 
   @override
   String get successIconSemanticLabel => 'Sukceso';
