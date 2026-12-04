@@ -1164,6 +1164,7 @@ const _$GuidedCapabilityEnumMap = {
   GuidedCapability.ZFS: 'ZFS',
   GuidedCapability.ZFS_LUKS_KEYSTORE: 'ZFS_LUKS_KEYSTORE',
   GuidedCapability.BTRFS: 'BTRFS',
+  GuidedCapability.BTRFS_LUKS: 'BTRFS_LUKS',
   GuidedCapability.CORE_BOOT_ENCRYPTED: 'CORE_BOOT_ENCRYPTED',
   GuidedCapability.CORE_BOOT_UNENCRYPTED: 'CORE_BOOT_UNENCRYPTED',
   GuidedCapability.CORE_BOOT_PREFER_ENCRYPTED: 'CORE_BOOT_PREFER_ENCRYPTED',
