@@ -5,7 +5,7 @@ import 'package:ubuntu_test/ubuntu_test.dart';
 import 'package:yaru_test/yaru_test.dart';
 
 extension UbuntuInitPageTester on WidgetTester {
-  Future<void> testWelcomeInitPage({
+  Future<void> testWelcomePage({
     String? screenshot,
     bool shouldNavigate = true,
   }) async {
@@ -21,7 +21,7 @@ extension UbuntuInitPageTester on WidgetTester {
     }
 
     if (shouldNavigate) {
-      await tapDone();
+      await tapNext();
       await pumpAndSettle();
     }
   }

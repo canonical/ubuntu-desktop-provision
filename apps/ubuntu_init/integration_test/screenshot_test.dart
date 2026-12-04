@@ -23,10 +23,10 @@ Future<void> main() async {
   testWidgets(
     'welcome',
     (tester) async {
-      await tester.runApp(() => runInitApp(['--welcome'], theme: currentTheme));
+      await tester.runApp(() => runInitApp([], theme: currentTheme));
       await tester.pumpAndSettle();
 
-      await tester.testWelcomeInitPage(
+      await tester.testWelcomePage(
         screenshot: '$currentThemeName/welcome',
         shouldNavigate: false,
       );
@@ -40,6 +40,7 @@ Future<void> main() async {
       await tester.runApp(() => runInitApp([], theme: currentTheme));
       await tester.pumpAndSettle();
 
+      await tester.testWelcomePage();
       await tester.testLocalePage(
         screenshot: '$currentThemeName/locale',
         shouldNavigate: false,
