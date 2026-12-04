@@ -19,12 +19,19 @@ class WelcomePage extends ConsumerStatefulWidget with ProvisioningPage {
 }
 
 class _WelcomePageState extends ConsumerState<WelcomePage> {
+  final _mascotKey = GlobalKey<WelcomeMascotState>();
   bool _showWhatsNew = false;
+
+  void _finishIntro() {
+    ref.read(welcomeModelProvider).markIntroPlayed();
+    _mascotKey.currentState?.finish();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = WelcomeLocalizations.of(context);
-    final product = ref.watch(welcomeModelProvider).productInfo.toString();
+    final model = ref.watch(welcomeModelProvider);
+    final product = model.productInfo.toString();
     final theme =
         MediaQuery.highContrastOf(context) ? yaruHighContrastDark : yaruDark;
 
@@ -43,7 +50,11 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                 width: double.infinity,
                 child: Column(
                   children: [
-                    WelcomeMascot(compact: _showWhatsNew),
+                    WelcomeMascot(
+                      key: _mascotKey,
+                      compact: _showWhatsNew,
+                      played: model.introPlayed,
+                    ),
                     const SizedBox(height: kWizardSpacing / 2),
                     if (_showWhatsNew)
                       WelcomeWhatsNew(
@@ -64,7 +75,10 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
           bottomNavigationBar: WizardBar(
             showPageIndicator: false,
             trailing: [
-              NextWizardButton(label: l10n.welcomeStart),
+              NextWizardButton(
+                label: l10n.welcomeStart,
+                onNext: _finishIntro,
+              ),
             ],
           ),
         ),
