@@ -27,11 +27,44 @@ class WelcomePage extends ConsumerStatefulWidget with ProvisioningPage {
 
 class _WelcomePageState extends ConsumerState<WelcomePage> {
   final _mascotKey = GlobalKey<WelcomeMascotState>();
+  final _homeTitleFocusNode = FocusNode();
+  final _whatsNewTitleFocusNode = FocusNode();
+  final _seeWhatsNewFocusNode = FocusNode();
   bool _showWhatsNew = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _homeTitleFocusNode.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _homeTitleFocusNode.dispose();
+    _whatsNewTitleFocusNode.dispose();
+    _seeWhatsNewFocusNode.dispose();
+    super.dispose();
+  }
 
   void _finishIntro() {
     ref.read(welcomeModelProvider).markIntroPlayed();
     _mascotKey.currentState?.finish();
+  }
+
+  void _showWhatsNewPane() {
+    setState(() => _showWhatsNew = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _whatsNewTitleFocusNode.requestFocus();
+    });
+  }
+
+  void _showWelcome() {
+    setState(() => _showWhatsNew = false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _seeWhatsNewFocusNode.requestFocus();
+    });
   }
 
   @override
@@ -39,8 +72,9 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     final l10n = WelcomeLocalizations.of(context);
     final model = ref.watch(welcomeModelProvider);
     final product = model.productInfo.toString();
-    final theme =
-        MediaQuery.highContrastOf(context) ? yaruHighContrastDark : yaruDark;
+    final highContrast = MediaQuery.highContrastOf(context) ||
+        Theme.of(context).colorScheme.isHighContrast;
+    final theme = highContrast ? yaruHighContrastDark : yaruDark;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final transitionDuration =
         reduceMotion ? Duration.zero : _welcomeTransitionDuration;
@@ -88,8 +122,9 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                             duration: transitionDuration,
                             child: WelcomeHome(
                               product: product,
-                              onSeeWhatsNew: () =>
-                                  setState(() => _showWhatsNew = true),
+                              onSeeWhatsNew: _showWhatsNewPane,
+                              titleFocusNode: _homeTitleFocusNode,
+                              seeWhatsNewFocusNode: _seeWhatsNewFocusNode,
                             ),
                           ),
                           _WelcomePane(
@@ -101,8 +136,8 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                             duration: transitionDuration,
                             child: WelcomeWhatsNew(
                               product: product,
-                              onBack: () =>
-                                  setState(() => _showWhatsNew = false),
+                              onBack: _showWelcome,
+                              titleFocusNode: _whatsNewTitleFocusNode,
                             ),
                           ),
                         ],
