@@ -218,9 +218,7 @@ Future<void> main() async {
     (tester) async {
       await tester.runApp(
         () => runInstallerApp(
-          [
-            '--dry-run-config=examples/dry-run-configs/tpm.yaml',
-          ],
+          [],
           theme: currentTheme,
         ),
       );
@@ -384,7 +382,6 @@ Future<void> main() async {
         () => runInstallerApp(
           [
             '--source-catalog=examples/sources/tpm.yaml',
-            '--dry-run-config=examples/dry-run-configs/tpm.yaml',
             '--',
             '--bootloader=uefi',
           ],
@@ -423,7 +420,6 @@ Future<void> main() async {
         () => runInstallerApp(
           [
             '--source-catalog=examples/sources/tpm.yaml',
-            '--dry-run-config=examples/dry-run-configs/tpm.yaml',
             '--',
             '--bootloader=uefi',
           ],
