@@ -1,29 +1,25 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ubuntu_provision/ubuntu_provision.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
 
-final welcomeModelProvider = Provider(
-  (ref) => WelcomeModel(getService<ProductService>()),
+typedef WelcomeState = ({bool introPlayed, ProductInfo productInfo});
+
+final welcomeModelProvider = NotifierProvider<WelcomeModel, WelcomeState>(
+  WelcomeModel.new,
 );
 
-class WelcomeModel extends ChangeNotifier {
-  WelcomeModel(this._product);
-
-  final ProductService _product;
-
-  bool _introPlayed = false;
+class WelcomeModel extends Notifier<WelcomeState> {
+  @override
+  WelcomeState build() => (
+        introPlayed: false,
+        productInfo: getService<ProductService>().getProductInfo(),
+      );
 
   Future<bool> init() async => true;
 
-  bool get introPlayed => _introPlayed;
-
   void markIntroPlayed() {
-    _introPlayed = true;
-    notifyListeners();
+    state = (introPlayed: true, productInfo: state.productInfo);
   }
-
-  ProductInfo get productInfo => _product.getProductInfo();
 }
