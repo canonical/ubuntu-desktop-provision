@@ -72,15 +72,13 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     final l10n = WelcomeLocalizations.of(context);
     final model = ref.watch(welcomeModelProvider);
     final product = model.productInfo.toString();
-    final highContrast = MediaQuery.highContrastOf(context) ||
-        Theme.of(context).colorScheme.isHighContrast;
-    final theme = highContrast ? yaruHighContrastDark : yaruDark;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final transitionDuration =
         reduceMotion ? Duration.zero : _welcomeTransitionDuration;
+    final yaruTheme = YaruTheme.maybeOf(context) ?? const YaruThemeData();
 
-    return Theme(
-      data: theme,
+    return YaruTheme(
+      data: yaruTheme.copyWith(themeMode: ThemeMode.dark),
       child: WelcomeBackground(
         child: Scaffold(
           backgroundColor: Colors.transparent,
