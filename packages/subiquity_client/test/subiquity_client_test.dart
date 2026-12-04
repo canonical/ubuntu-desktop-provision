@@ -681,7 +681,6 @@ void main() {
         args: [
           '--machine-config=examples/machines/simple.json',
           '--source-catalog=examples/sources/desktop.yaml',
-          '--dry-run-config=examples/dry-run-configs/tpm.yaml',
           '--storage-version=2',
           '--bootloader=uefi',
         ],
@@ -781,7 +780,6 @@ void main() {
         args: [
           '--machine-config=examples/machines/simple.json',
           '--source-catalog=examples/sources/tpm.yaml',
-          '--dry-run-config=examples/dry-run-configs/tpm.yaml',
           '--storage-version=2',
           '--bootloader=uefi',
         ],

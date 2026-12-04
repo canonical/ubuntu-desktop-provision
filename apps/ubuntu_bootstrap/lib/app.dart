@@ -56,7 +56,6 @@ Future<void> runInstallerApp(
         'dry-run-config',
         valueHelp: 'path',
         help: 'Path of the dry-run config file',
-        defaultsTo: 'examples/dry-run-configs/tpm.yaml',
       );
       parser.addOption(
         'machine-config',
