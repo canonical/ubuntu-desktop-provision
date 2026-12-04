@@ -56,6 +56,13 @@ void main() {
     expect(find.text(l10n.welcomeStart), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 1);
     expect(_opacityOf(tester, WelcomeWhatsNew), 0);
+    expect(
+      _hasFocus(
+        tester,
+        l10n.welcomePageHeader(product.toString()),
+      ),
+      isTrue,
+    );
   });
 
   testWidgets('reveals content after 200ms', (tester) async {
@@ -126,6 +133,13 @@ void main() {
     expect(find.text(l10n.welcomeBackToWelcome), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 0);
     expect(_opacityOf(tester, WelcomeWhatsNew), 1);
+    expect(
+      _hasFocus(
+        tester,
+        l10n.welcomeWhatsNewTitle(product.toString()),
+      ),
+      isTrue,
+    );
 
     await tester.tap(find.text(l10n.welcomeBackToWelcome));
     await tester.pumpAndSettle();
@@ -133,7 +147,28 @@ void main() {
     expect(find.text(l10n.welcomeSeeWhatsNew), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 1);
     expect(_opacityOf(tester, WelcomeWhatsNew), 0);
+    expect(
+      tester
+          .widget<TextButton>(
+            find.widgetWithText(TextButton, l10n.welcomeSeeWhatsNew),
+          )
+          .focusNode
+          ?.hasFocus,
+      isTrue,
+    );
   });
+}
+
+bool _hasFocus(WidgetTester tester, String text) {
+  final focus = tester.widget<Focus>(
+    find
+        .ancestor(
+          of: find.text(text),
+          matching: find.byType(Focus),
+        )
+        .first,
+  );
+  return focus.focusNode?.hasFocus ?? false;
 }
 
 double _contentOpacity(WidgetTester tester) {

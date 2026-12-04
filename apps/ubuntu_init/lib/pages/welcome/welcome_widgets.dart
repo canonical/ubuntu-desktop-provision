@@ -124,11 +124,15 @@ class WelcomeHome extends StatelessWidget {
   const WelcomeHome({
     required this.product,
     required this.onSeeWhatsNew,
+    required this.titleFocusNode,
+    required this.seeWhatsNewFocusNode,
     super.key,
   });
 
   final String product;
   final VoidCallback onSeeWhatsNew;
+  final FocusNode titleFocusNode;
+  final FocusNode seeWhatsNewFocusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -141,13 +145,17 @@ class WelcomeHome extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.welcomePageHeader(product),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineMedium!.copyWith(
-              fontWeight: FontWeight.w300,
+        Focus(
+          focusNode: titleFocusNode,
+          skipTraversal: true,
+          child: Semantics(
+            header: true,
+            child: Text(
+              l10n.welcomePageHeader(product),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineMedium!.copyWith(
+                fontWeight: FontWeight.w300,
+              ),
             ),
           ),
         ),
@@ -168,6 +176,7 @@ class WelcomeHome extends StatelessWidget {
         WelcomeLink(
           label: l10n.welcomeSeeWhatsNew,
           onPressed: onSeeWhatsNew,
+          focusNode: seeWhatsNewFocusNode,
         ),
       ],
     );
@@ -257,11 +266,13 @@ class WelcomeWhatsNew extends StatelessWidget {
   const WelcomeWhatsNew({
     required this.product,
     required this.onBack,
+    required this.titleFocusNode,
     super.key,
   });
 
   final String product;
   final VoidCallback onBack;
+  final FocusNode titleFocusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -292,13 +303,17 @@ class WelcomeWhatsNew extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.welcomeWhatsNewTitle(product),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineMedium!.copyWith(
-                fontWeight: FontWeight.w300,
+          Focus(
+            focusNode: titleFocusNode,
+            skipTraversal: true,
+            child: Semantics(
+              header: true,
+              child: Text(
+                l10n.welcomeWhatsNewTitle(product),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineMedium!.copyWith(
+                  fontWeight: FontWeight.w300,
+                ),
               ),
             ),
           ),
@@ -385,17 +400,20 @@ class WelcomeLink extends StatelessWidget {
   const WelcomeLink({
     required this.label,
     required this.onPressed,
+    this.focusNode,
     super.key,
   });
 
   final String label;
   final VoidCallback onPressed;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return TextButton(
       onPressed: onPressed,
+      focusNode: focusNode,
       style: TextButton.styleFrom(
         foregroundColor: theme.colorScheme.onSurface,
         padding: EdgeInsets.zero,
