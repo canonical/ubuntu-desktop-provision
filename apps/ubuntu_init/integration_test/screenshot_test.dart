@@ -23,14 +23,7 @@ Future<void> main() async {
   testWidgets(
     'welcome',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.testWelcomePage(
         screenshot: '$currentThemeName/welcome',
@@ -43,14 +36,7 @@ Future<void> main() async {
   testWidgets(
     'locale',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.testWelcomePage();
       await tester.testLocalePage(
@@ -62,14 +48,7 @@ Future<void> main() async {
   );
 
   testWidgets('accessibility', (tester) async {
-    await tester.runApp(
-      () => runInitApp(
-        [],
-        theme: currentTheme,
-        darkTheme: currentTheme,
-      ),
-    );
-    await tester.pumpAndSettle();
+    await tester.pumpInitApp();
 
     await tester.jumpToPage(InitStep.accessibility.route);
     await tester.pumpAndSettle();
@@ -83,14 +62,7 @@ Future<void> main() async {
   testWidgets(
     'keyboard',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.keyboard.route);
       await tester.pumpAndSettle();
@@ -106,14 +78,7 @@ Future<void> main() async {
   testWidgets(
     'network',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.network.route);
       await tester.pumpAndSettle();
@@ -130,14 +95,7 @@ Future<void> main() async {
   testWidgets(
     'eula',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.eula.route);
       await tester.pumpAndSettle();
@@ -153,14 +111,7 @@ Future<void> main() async {
   testWidgets(
     'identity',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.identity.route);
       await tester.pumpAndSettle();
@@ -182,14 +133,7 @@ Future<void> main() async {
   testWidgets(
     'ubuntu-pro-onboarding',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.ubuntuProOnboarding.route);
       await tester.pumpAndSettle();
@@ -205,14 +149,7 @@ Future<void> main() async {
   testWidgets(
     'ubuntu-pro',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.ubuntuProOnboarding.route);
       await tester.pumpAndSettle();
@@ -237,14 +174,7 @@ Future<void> main() async {
   testWidgets(
     'ubuntu-pro-success',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.ubuntuProOnboarding.route);
       await tester.pumpAndSettle();
@@ -269,14 +199,7 @@ Future<void> main() async {
   testWidgets(
     'timezone',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.timezone.route);
       await tester.pumpAndSettle();
@@ -292,14 +215,7 @@ Future<void> main() async {
   testWidgets(
     'telemetry',
     (tester) async {
-      await tester.runApp(
-        () => runInitApp(
-          [],
-          theme: currentTheme,
-          darkTheme: currentTheme,
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpInitApp();
 
       await tester.jumpToPage(InitStep.telemetry.route);
       await tester.pumpAndSettle();
@@ -311,6 +227,19 @@ Future<void> main() async {
     },
     variant: themeVariant,
   );
+}
+
+extension on WidgetTester {
+  Future<void> pumpInitApp() async {
+    await this.runApp(
+      () => runInitApp(
+        [],
+        theme: currentTheme,
+        darkTheme: currentTheme,
+      ),
+    );
+    await pumpAndSettle();
+  }
 }
 
 ThemeData get currentTheme => themeVariant.currentValue!;
