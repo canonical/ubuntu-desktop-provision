@@ -28,6 +28,14 @@ class WelcomeMascotState extends State<WelcomeMascot>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1;
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -50,6 +58,7 @@ class WelcomeMascotState extends State<WelcomeMascot>
       dimension: WelcomeMascot.size,
       child: Lottie.asset(
         _welcomeMascotAsset,
+        backgroundLoading: true,
         controller: _controller,
         animate: false,
         onLoaded: _onLoaded,

@@ -79,81 +79,86 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
 
     return YaruTheme(
       data: yaruTheme.copyWith(themeMode: ThemeMode.dark),
-      child: WelcomeBackground(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(
-                top: kWizardSpacing * 2,
-                bottom: kWizardSpacing,
-              ),
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  children: [
-                    AnimatedContainer(
-                      duration: transitionDuration,
-                      curve: _welcomeTransitionCurve,
-                      width: double.infinity,
-                      height: _showWhatsNew
-                          ? WelcomeMascot.compactSize
-                          : WelcomeMascot.size,
-                      child: FittedBox(
-                        child: WelcomeMascot(
-                          key: _mascotKey,
-                          played: welcomeState.introPlayed,
+      child: Builder(
+        builder: (context) => Theme(
+          data: Theme.of(context).customize(),
+          child: WelcomeBackground(
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              body: SafeArea(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.only(
+                    top: kWizardSpacing * 2,
+                    bottom: kWizardSpacing,
+                  ),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Column(
+                      children: [
+                        AnimatedContainer(
+                          duration: transitionDuration,
+                          curve: _welcomeTransitionCurve,
+                          width: double.infinity,
+                          height: _showWhatsNew
+                              ? WelcomeMascot.compactSize
+                              : WelcomeMascot.size,
+                          child: FittedBox(
+                            child: WelcomeMascot(
+                              key: _mascotKey,
+                              played: welcomeState.introPlayed,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: kWizardSpacing / 2),
-                    _WelcomeContentReveal(
-                      child: Stack(
-                        alignment: Alignment.topCenter,
-                        children: [
-                          _WelcomePane(
-                            visible: !_showWhatsNew,
-                            hiddenOffset: const Offset(
-                              0,
-                              -_welcomePaneHiddenOffset,
-                            ),
-                            duration: transitionDuration,
-                            child: WelcomeHome(
-                              product: product,
-                              onSeeWhatsNew: _showWhatsNewPane,
-                              titleFocusNode: _homeTitleFocusNode,
-                              seeWhatsNewFocusNode: _seeWhatsNewFocusNode,
-                            ),
+                        const SizedBox(height: kWizardSpacing / 2),
+                        _WelcomeContentReveal(
+                          child: Stack(
+                            alignment: Alignment.topCenter,
+                            children: [
+                              _WelcomePane(
+                                visible: !_showWhatsNew,
+                                hiddenOffset: const Offset(
+                                  0,
+                                  -_welcomePaneHiddenOffset,
+                                ),
+                                duration: transitionDuration,
+                                child: WelcomeHome(
+                                  product: product,
+                                  onSeeWhatsNew: _showWhatsNewPane,
+                                  titleFocusNode: _homeTitleFocusNode,
+                                  seeWhatsNewFocusNode: _seeWhatsNewFocusNode,
+                                ),
+                              ),
+                              _WelcomePane(
+                                visible: _showWhatsNew,
+                                hiddenOffset: const Offset(
+                                  0,
+                                  _welcomePaneHiddenOffset,
+                                ),
+                                duration: transitionDuration,
+                                child: WelcomeWhatsNew(
+                                  product: product,
+                                  onBack: _showWelcome,
+                                  titleFocusNode: _whatsNewTitleFocusNode,
+                                ),
+                              ),
+                            ],
                           ),
-                          _WelcomePane(
-                            visible: _showWhatsNew,
-                            hiddenOffset: const Offset(
-                              0,
-                              _welcomePaneHiddenOffset,
-                            ),
-                            duration: transitionDuration,
-                            child: WelcomeWhatsNew(
-                              product: product,
-                              onBack: _showWelcome,
-                              titleFocusNode: _whatsNewTitleFocusNode,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ),
-          bottomNavigationBar: WizardBar(
-            showPageIndicator: false,
-            trailing: [
-              NextWizardButton(
-                label: l10n.welcomeStart,
-                onNext: _finishIntro,
+              bottomNavigationBar: WizardBar(
+                showPageIndicator: false,
+                trailing: [
+                  NextWizardButton(
+                    label: l10n.welcomeStart,
+                    onNext: _finishIntro,
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
