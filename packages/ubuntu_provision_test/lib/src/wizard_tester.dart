@@ -42,11 +42,12 @@ extension UbuntuWizardTester on WidgetTester {
   }
 
   Future<void> jumpToPage(String route) async {
-    final scope = state<WizardScopeState>(find.byType(WizardScope));
+    final scope = state<WizardScopeState>(find.byType(WizardScope).first);
     unawaited(scope.jump(route));
     await pumpUntil(
       find.byElementPredicate((element) {
-        return Wizard.maybeOf(element)?.controller.currentRoute == route;
+        return Wizard.maybeOf(element, root: true)?.controller.currentRoute ==
+            route;
       }),
     );
     await pumpAndSettle();
