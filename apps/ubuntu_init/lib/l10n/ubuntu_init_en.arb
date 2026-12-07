@@ -11,6 +11,8 @@
   "@welcomeLeadIntro": {},
   "welcomeLeadPromise": "Nothing is shared and nothing is installed until you say so.",
   "@welcomeLeadPromise": {},
+  "welcomePlanSemanticLabel": "What we will set up",
+  "@welcomePlanSemanticLabel": {},
   "welcomePartAccount": "Account",
   "@welcomePartAccount": {},
   "welcomePartPreferences": "Preferences",

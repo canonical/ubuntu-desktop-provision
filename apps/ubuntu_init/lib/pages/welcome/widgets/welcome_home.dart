@@ -76,28 +76,33 @@ class WelcomePlan extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = WelcomeLocalizations.of(context);
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: _welcomePlanMaxWidth),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          _PlanEntry(icon: YaruIcons.log_in, label: l10n.welcomePartAccount),
-          const _PlanConnector(),
-          _PlanEntry(
-            icon: YaruIcons.colors,
-            label: l10n.welcomePartPreferences,
-          ),
-          const _PlanConnector(),
-          _PlanEntry(
-            icon: YaruIcons.application_bag,
-            label: l10n.welcomePartSoftware,
-          ),
-          const _PlanConnector(),
-          _PlanEntry(icon: YaruIcons.folder, label: l10n.welcomePartFiles),
-          const _PlanConnector(),
-          _PlanEntry(icon: YaruIcons.ok, label: l10n.welcomePartReady),
-        ],
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: l10n.welcomePlanSemanticLabel,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _welcomePlanMaxWidth),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _PlanEntry(icon: YaruIcons.log_in, label: l10n.welcomePartAccount),
+            const _PlanConnector(),
+            _PlanEntry(
+              icon: YaruIcons.colors,
+              label: l10n.welcomePartPreferences,
+            ),
+            const _PlanConnector(),
+            _PlanEntry(
+              icon: YaruIcons.application_bag,
+              label: l10n.welcomePartSoftware,
+            ),
+            const _PlanConnector(),
+            _PlanEntry(icon: YaruIcons.folder, label: l10n.welcomePartFiles),
+            const _PlanConnector(),
+            _PlanEntry(icon: YaruIcons.ok, label: l10n.welcomePartReady),
+          ],
+        ),
       ),
     );
   }

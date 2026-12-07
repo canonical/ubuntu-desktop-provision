@@ -262,6 +262,12 @@ abstract class UbuntuInitLocalizations {
   /// **'Nothing is shared and nothing is installed until you say so.'**
   String get welcomeLeadPromise;
 
+  /// No description provided for @welcomePlanSemanticLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What we will set up'**
+  String get welcomePlanSemanticLabel;
+
   /// No description provided for @welcomePartAccount.
   ///
   /// In en, this message translates to:

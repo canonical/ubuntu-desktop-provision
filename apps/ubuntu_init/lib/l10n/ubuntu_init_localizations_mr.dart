@@ -22,6 +22,9 @@ class UbuntuInitLocalizationsMr extends UbuntuInitLocalizations {
       'Nothing is shared and nothing is installed until you say so.';
 
   @override
+  String get welcomePlanSemanticLabel => 'What we will set up';
+
+  @override
   String get welcomePartAccount => 'Account';
 
   @override
