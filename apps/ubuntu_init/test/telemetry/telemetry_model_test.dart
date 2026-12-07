@@ -18,9 +18,9 @@ void main() {
 
     model.addListener(expectAsync0(() {}));
 
-    expect(model.enabled, isTrue);
-    model.enabled = false;
     expect(model.enabled, isFalse);
+    model.enabled = true;
+    expect(model.enabled, isTrue);
   });
 
   test('collect', () async {

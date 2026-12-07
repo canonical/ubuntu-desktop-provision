@@ -21,7 +21,7 @@ class TelemetryModel extends ChangeNotifier {
   final ProvdTelemetryService _telemetry;
 
   bool get enabled => _enabled;
-  bool _enabled = true;
+  bool _enabled = false;
   set enabled(bool value) {
     if (_enabled == value) return;
     _enabled = value;
