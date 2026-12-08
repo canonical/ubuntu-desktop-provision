@@ -26,6 +26,30 @@ extension UbuntuInitPageTester on WidgetTester {
     }
   }
 
+  Future<void> testWelcomeExistingUserPage({
+    String? screenshot,
+    bool shouldNavigate = true,
+  }) async {
+    await pumpUntilPage(WelcomePage);
+
+    final context = element(find.byType(WelcomePage));
+    final l10n = UbuntuInitLocalizations.of(context);
+
+    expect(find.text(l10n.welcomeExistingUserSubtitle), findsOneWidget);
+    expect(find.text(l10n.welcomePartAccount), findsNothing);
+    expect(find.text(l10n.welcomeStart), findsNothing);
+    expect(find.doneLabel, findsOneWidget);
+
+    if (screenshot != null) {
+      await takeScreenshot(screenshot);
+    }
+
+    if (shouldNavigate) {
+      await tapDone();
+      await pumpAndSettle();
+    }
+  }
+
   Future<void> testTelemetryPage({
     bool? enabled,
     String? screenshot,

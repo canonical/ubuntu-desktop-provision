@@ -16,7 +16,10 @@ import 'test_utils.mocks.dart';
 export 'test_utils.mocks.dart';
 
 extension UbuntuInitTester on WidgetTester {
-  Future<void> pumpApp(WidgetBuilder builder) async {
+  Future<void> pumpApp(
+    WidgetBuilder builder, {
+    WizardRouteData? routeData,
+  }) async {
     view.devicePixelRatio = 1;
     view.physicalSize = const Size(960, 680);
     return pumpWidget(
@@ -25,7 +28,7 @@ extension UbuntuInitTester on WidgetTester {
         theme: yaruLight,
         home: Wizard(
           routes: {
-            '/': WizardRoute(builder: builder),
+            '/': WizardRoute(builder: builder, userData: routeData),
           },
         ),
       ),

@@ -159,6 +159,40 @@ void main() {
     await expectLater(windowClosed, completes);
   });
 
+  testWidgets('welcome wizard', (tester) async {
+    final welcomeModel = buildWelcomeModel();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [welcomeModel],
+        child: tester.buildTestWizard(welcome: true),
+      ),
+    );
+
+    final windowClosed = YaruTestWindow.waitForClosed();
+
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+
+    final welcomePage = find.byType(WelcomePage);
+    expect(welcomePage, findsOneWidget);
+    expect(
+      tester.widget<WelcomePage>(welcomePage).mode,
+      WelcomeMode.existingUser,
+    );
+
+    final l10n = WelcomeLocalizations.of(tester.element(welcomePage));
+    expect(find.text(l10n.welcomeExistingUserSubtitle), findsOneWidget);
+    expect(find.text(l10n.welcomePartAccount), findsNothing);
+    expect(find.text(l10n.welcomeStart), findsNothing);
+    expect(find.doneLabel, findsOneWidget);
+
+    await tester.tapDone();
+    await tester.pumpAndSettle();
+
+    await expectLater(windowClosed, completes);
+  });
+
   testWidgets('back from locale', (tester) async {
     final initModel = buildInitModel();
     final welcomeModel = buildWelcomeModel();
@@ -268,17 +302,33 @@ void main() {
       expect(find.byType(LocalePage), findsNothing);
       expect(find.byType(ErrorPage), findsOneWidget);
     });
+
+    testWidgets('welcome wizard', (tester) async {
+      final welcomeModel = buildWelcomeModel(error: Exception());
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [welcomeModel],
+          child: tester.buildTestWizard(welcome: true),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+
+      await tester.pumpAndSettle();
+      expect(find.byType(WelcomePage), findsNothing);
+      expect(find.byType(ErrorPage), findsOneWidget);
+    });
   });
 }
 
 extension on WidgetTester {
-  Widget buildTestWizard() {
+  Widget buildTestWizard({bool welcome = false}) {
     return WizardApp(
       localizationsDelegates: GlobalUbuntuInitLocalizations.delegates,
       supportedLocales: supportedLocales,
       home: DefaultAssetBundle(
         bundle: ProxyAssetBundle(rootBundle, package: 'ubuntu_init'),
-        child: const InitWizard(),
+        child: welcome ? const WelcomeWizard() : const InitWizard(),
       ),
     );
   }

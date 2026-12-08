@@ -46,6 +46,10 @@ class UbuntuInitLocalizationsNn extends UbuntuInitLocalizations {
   String get welcomeStart => 'Start';
 
   @override
+  String get welcomeExistingUserSubtitle =>
+      'Since 26.04 LTS, two years of work.';
+
+  @override
   String welcomeWhatsNewTitle(String distro) {
     return 'What’s new in $distro';
   }

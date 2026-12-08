@@ -56,4 +56,13 @@ void main() {
     await tester.testTelemetryPage(enabled: false);
     await expectLater(windowClosed, completes);
   });
+
+  testWidgets('welcome', (tester) async {
+    final windowClosed = YaruTestWindow.waitForClosed();
+
+    await tester.runApp(() => runInitApp(['--welcome']));
+
+    await tester.testWelcomeExistingUserPage();
+    await expectLater(windowClosed, completes);
+  });
 }

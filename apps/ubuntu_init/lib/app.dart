@@ -47,6 +47,8 @@ Future<void> runInitApp(
       log.debug('Loading page config');
       await getService<PageConfigService>().load();
 
+      final welcome = tryGetService<ArgResults>()?['welcome'] as bool? ?? false;
+
       // This needs to be done out of order since it depends on the asset bundle
       // to be populated.
       final flavorService = await FlavorService.load();
@@ -60,6 +62,7 @@ Future<void> runInitApp(
             darkTheme: darkTheme,
             themeVariant: themeVariant,
             windowTitle: windowTitle,
+            welcome: welcome,
             flavor: flavorService.flavor,
           ),
         ),
@@ -75,6 +78,7 @@ class _InitApp extends ConsumerWidget {
     required this.darkTheme,
     required this.themeVariant,
     required this.windowTitle,
+    required this.welcome,
     required this.flavor,
   });
 
@@ -82,6 +86,7 @@ class _InitApp extends ConsumerWidget {
   final ThemeData? darkTheme;
   final ThemeVariant? themeVariant;
   final String? windowTitle;
+  final bool welcome;
   final UbuntuFlavor flavor;
 
   @override
@@ -97,7 +102,7 @@ class _InitApp extends ConsumerWidget {
       home: DefaultAssetBundle(
         // TODO(Lukas): Remove this once all the assets are in the ubuntu_provision package.
         bundle: ProxyAssetBundle(rootBundle, package: 'ubuntu_init'),
-        child: const InitWizard(),
+        child: welcome ? const WelcomeWizard() : const InitWizard(),
       ),
     );
   }

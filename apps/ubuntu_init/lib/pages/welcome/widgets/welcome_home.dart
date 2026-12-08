@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_link.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_title.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
 
@@ -32,17 +33,9 @@ class WelcomeHome extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Focus(
+        WelcomeTitle(
+          text: l10n.welcomePageHeader(product),
           focusNode: titleFocusNode,
-          skipTraversal: true,
-          child: Semantics(
-            header: true,
-            child: Text(
-              l10n.welcomePageHeader(product),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineMedium,
-            ),
-          ),
         ),
         const SizedBox(height: kWizardSpacing / 2),
         Text(

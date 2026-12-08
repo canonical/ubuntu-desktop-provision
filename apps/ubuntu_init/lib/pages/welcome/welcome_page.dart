@@ -14,8 +14,15 @@ const _welcomeRevealDelay = Duration(milliseconds: 200);
 const _welcomeContentRevealDuration = Duration(milliseconds: 500);
 const _welcomeContentRevealCurve = Curves.ease;
 
+enum WelcomeMode { firstBoot, existingUser }
+
 class WelcomePage extends ConsumerStatefulWidget with ProvisioningPage {
-  const WelcomePage({super.key});
+  const WelcomePage({
+    this.mode = WelcomeMode.firstBoot,
+    super.key,
+  });
+
+  final WelcomeMode mode;
 
   @override
   Future<bool> load(BuildContext context, WidgetRef ref) =>
@@ -76,6 +83,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     final transitionDuration =
         reduceMotion ? Duration.zero : _welcomeTransitionDuration;
     final yaruTheme = YaruTheme.maybeOf(context) ?? const YaruThemeData();
+    final isExistingUser = widget.mode == WelcomeMode.existingUser;
 
     return YaruTheme(
       data: yaruTheme.copyWith(themeMode: ThemeMode.dark),
@@ -114,39 +122,45 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                             ),
                             const SizedBox(height: kWizardSpacing / 2),
                             _WelcomeContentReveal(
-                              child: Stack(
-                                alignment: Alignment.topCenter,
-                                children: [
-                                  _WelcomePane(
-                                    visible: !_showWhatsNew,
-                                    hiddenOffset: const Offset(
-                                      0,
-                                      -_welcomePaneHiddenOffset,
-                                    ),
-                                    duration: transitionDuration,
-                                    child: WelcomeHome(
+                              child: isExistingUser
+                                  ? WelcomeExistingUser(
                                       product: product,
-                                      onSeeWhatsNew: _showWhatsNewPane,
                                       titleFocusNode: _homeTitleFocusNode,
-                                      seeWhatsNewFocusNode:
-                                          _seeWhatsNewFocusNode,
+                                    )
+                                  : Stack(
+                                      alignment: Alignment.topCenter,
+                                      children: [
+                                        _WelcomePane(
+                                          visible: !_showWhatsNew,
+                                          hiddenOffset: const Offset(
+                                            0,
+                                            -_welcomePaneHiddenOffset,
+                                          ),
+                                          duration: transitionDuration,
+                                          child: WelcomeHome(
+                                            product: product,
+                                            onSeeWhatsNew: _showWhatsNewPane,
+                                            titleFocusNode: _homeTitleFocusNode,
+                                            seeWhatsNewFocusNode:
+                                                _seeWhatsNewFocusNode,
+                                          ),
+                                        ),
+                                        _WelcomePane(
+                                          visible: _showWhatsNew,
+                                          hiddenOffset: const Offset(
+                                            0,
+                                            _welcomePaneHiddenOffset,
+                                          ),
+                                          duration: transitionDuration,
+                                          child: WelcomeWhatsNew(
+                                            product: product,
+                                            onBack: _showWelcome,
+                                            titleFocusNode:
+                                                _whatsNewTitleFocusNode,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ),
-                                  _WelcomePane(
-                                    visible: _showWhatsNew,
-                                    hiddenOffset: const Offset(
-                                      0,
-                                      _welcomePaneHiddenOffset,
-                                    ),
-                                    duration: transitionDuration,
-                                    child: WelcomeWhatsNew(
-                                      product: product,
-                                      onBack: _showWelcome,
-                                      titleFocusNode: _whatsNewTitleFocusNode,
-                                    ),
-                                  ),
-                                ],
-                              ),
                             ),
                           ],
                         ),
@@ -157,7 +171,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                     showPageIndicator: false,
                     trailing: [
                       NextWizardButton(
-                        label: l10n.welcomeStart,
+                        label: isExistingUser ? null : l10n.welcomeStart,
                         onNext: _finishIntro,
                       ),
                     ],

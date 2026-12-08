@@ -68,6 +68,41 @@ enum InitStep with RouteName {
       values.where((e) => e.allowedToHide).map((e) => e.name);
 }
 
+enum WelcomeStep with RouteName {
+  welcome(_existingUserWelcomePage);
+
+  const WelcomeStep(this.pageFactory);
+
+  final ProvisioningPage Function() pageFactory;
+
+  WizardRoute toRoute(
+    BuildContext context,
+    WidgetRef ref, {
+    WizardRouteCallback? onNext,
+  }) {
+    final page = pageFactory();
+    final index = values.indexOf(this);
+    return WizardRoute(
+      builder: (_) => page,
+      userData: WizardRouteData(
+        step: index,
+        hasPrevious: index > 0,
+        hasNext: index < values.length - 1,
+      ),
+      onLoad: (_) => page.load(context, ref),
+      onNext: onNext,
+    );
+  }
+
+  static WelcomeStep? fromName(String name) {
+    return values.firstWhereOrNull((e) => e.name == name);
+  }
+}
+
+ProvisioningPage _existingUserWelcomePage() {
+  return const WelcomePage(mode: WelcomeMode.existingUser);
+}
+
 ProvisioningPage _errorPageFactory() {
   return const ErrorPage(allowRestart: false);
 }

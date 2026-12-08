@@ -35,7 +35,15 @@ export 'services/xdg_session_service.dart';
 Future<void> registerInitServices(List<String> args) async {
   var options = tryGetService<ArgResults>();
   if (options == null) {
-    options = parseCommandLine(args);
+    options = parseCommandLine(
+      args,
+      onPopulateOptions: (parser) {
+        parser.addFlag(
+          'welcome',
+          help: 'Show welcome wizard',
+        );
+      },
+    );
     registerServiceInstance<ArgResults>(options!);
   }
 

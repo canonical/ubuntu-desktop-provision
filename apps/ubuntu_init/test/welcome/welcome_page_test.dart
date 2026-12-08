@@ -7,6 +7,8 @@ import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_page.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_widgets.dart';
 import 'package:ubuntu_provision/ubuntu_provision.dart';
+import 'package:ubuntu_test/ubuntu_test.dart';
+import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 
 import 'test_welcome.dart';
 
@@ -16,6 +18,7 @@ void main() {
   Widget buildPage(
     Override welcomeModel, {
     bool disableAnimations = false,
+    WelcomeMode mode = WelcomeMode.firstBoot,
   }) {
     return ProviderScope(
       overrides: [
@@ -26,7 +29,7 @@ void main() {
           data: MediaQuery.of(context).copyWith(
             disableAnimations: disableAnimations,
           ),
-          child: const WelcomePage(),
+          child: WelcomePage(mode: mode),
         ),
       ),
     );
@@ -56,6 +59,38 @@ void main() {
     expect(find.text(l10n.welcomeStart), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 1);
     expect(_opacityOf(tester, WelcomeWhatsNew), 0);
+    expect(
+      _hasFocus(
+        tester,
+        l10n.welcomePageHeader(product.toString()),
+      ),
+      isTrue,
+    );
+  });
+
+  testWidgets('shows existing user welcome', (tester) async {
+    final model = buildWelcomeModel(productInfo: product);
+
+    await tester.pumpApp(
+      (_) => buildPage(model, mode: WelcomeMode.existingUser),
+      routeData: const WizardRouteData(
+        hasPrevious: false,
+        hasNext: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(WelcomePage));
+    final l10n = WelcomeLocalizations.of(context);
+
+    expect(find.byType(WelcomeExistingUser), findsOneWidget);
+    expect(find.doneLabel, findsOneWidget);
+    expect(find.text(l10n.welcomeStart), findsNothing);
+    expect(find.text(l10n.welcomePartAccount), findsNothing);
+    expect(find.text(l10n.welcomeSeeWhatsNew), findsNothing);
+    expect(find.text(l10n.welcomeExistingUserSubtitle), findsOneWidget);
+    expect(find.text(l10n.welcomeWhatsNewSubtitle), findsNothing);
+    expect(find.text(l10n.welcomeWhatsNewBootTime), findsOneWidget);
     expect(
       _hasFocus(
         tester,

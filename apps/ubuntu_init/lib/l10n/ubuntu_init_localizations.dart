@@ -310,6 +310,12 @@ abstract class UbuntuInitLocalizations {
   /// **'Start'**
   String get welcomeStart;
 
+  /// No description provided for @welcomeExistingUserSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Since 26.04 LTS, two years of work.'**
+  String get welcomeExistingUserSubtitle;
+
   /// No description provided for @welcomeWhatsNewTitle.
   ///
   /// In en, this message translates to:

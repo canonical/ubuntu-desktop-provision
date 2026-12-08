@@ -27,6 +27,8 @@
   "@welcomeSeeWhatsNew": {},
   "welcomeStart": "Start",
   "@welcomeStart": {},
+  "welcomeExistingUserSubtitle": "Since 26.04 LTS, two years of work.",
+  "@welcomeExistingUserSubtitle": {},
   "welcomeWhatsNewTitle": "What’s new in {distro}",
   "@welcomeWhatsNewTitle": {
     "placeholders": {

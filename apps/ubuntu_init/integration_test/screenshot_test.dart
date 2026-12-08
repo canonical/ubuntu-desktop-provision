@@ -34,6 +34,19 @@ Future<void> main() async {
   );
 
   testWidgets(
+    'welcome existing user',
+    (tester) async {
+      await tester.pumpInitApp(['--welcome']);
+
+      await tester.testWelcomeExistingUserPage(
+        screenshot: '$currentThemeName/welcome-existing-user',
+        shouldNavigate: false,
+      );
+    },
+    variant: themeVariant,
+  );
+
+  testWidgets(
     'locale',
     (tester) async {
       await tester.pumpInitApp();
@@ -230,10 +243,10 @@ Future<void> main() async {
 }
 
 extension on WidgetTester {
-  Future<void> pumpInitApp() async {
+  Future<void> pumpInitApp([List<String> args = const []]) async {
     await this.runApp(
       () => runInitApp(
-        [],
+        args,
         theme: currentTheme,
         darkTheme: currentTheme,
       ),

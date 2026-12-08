@@ -113,3 +113,89 @@ class _InitWizardState extends ConsumerState<InitWizard>
     );
   }
 }
+
+class WelcomeWizard extends ConsumerStatefulWidget {
+  const WelcomeWizard({
+    super.key,
+    FutureOr<void> Function()? onDone,
+  }) : _onDone = onDone;
+
+  final FutureOr<void> Function()? _onDone;
+
+  @override
+  ConsumerState<WelcomeWizard> createState() => _WelcomeWizardState();
+}
+
+class _WelcomeWizardState extends ConsumerState<WelcomeWizard>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    super.didChangePlatformBrightness();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final brightness = MediaQuery.platformBrightnessOf(context);
+      ref.read(brightnessProvider.notifier).state = brightness;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final routes = <String, WizardRoute>{
+      for (final step in WelcomeStep.values)
+        step.route: step.toRoute(
+          context,
+          ref,
+          onNext: step == WelcomeStep.values.last
+              ? (_) async {
+                  final window = YaruWindow.of(context);
+                  await widget._onDone?.call();
+                  await window.close();
+                  return null;
+                }
+              : null,
+        ),
+    };
+
+    return WizardBuilder(
+      errorRoute: InitStep.error.route,
+      routes: {
+        // TODO(Lukas): Replace this with a loader page
+        _initialPageName: WizardRoute(
+          builder: (_) => const SizedBox.shrink(),
+          onReplace: (_) async {
+            await ref.read(pageImagesProvider).preCache();
+            return null;
+          },
+        ),
+        ...routes,
+        InitStep.error.route: WizardRoute(
+          builder: (_) => const ErrorPage(),
+          userData: const WizardRouteData(
+            hasPrevious: false,
+            hasNext: false,
+          ),
+          onNext: (_) async {
+            final window = YaruWindow.of(context);
+            await window.close();
+            return _initialPageName;
+          },
+        ),
+      },
+      userData: WizardData(totalSteps: routes.length),
+      predicate: (route) =>
+          route == _initialPageName ||
+          WelcomeStep.values.any((step) => step.route == route),
+    );
+  }
+}
