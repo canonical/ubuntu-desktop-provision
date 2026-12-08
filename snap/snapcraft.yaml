@@ -63,7 +63,7 @@ parts:
     after: [flutter-git]
     plugin: nil
     source: .
-    source-commit: &commit-ref 2e1ecfffc04e2585fce15d4486ca54bb21afd6b4
+    source-commit: &commit-ref fc9a9699bc775fc1d4fbabc74322e1d5fc3b1ff8
     source-type: git
     build-attributes: [enable-patchelf]
     override-build: |
