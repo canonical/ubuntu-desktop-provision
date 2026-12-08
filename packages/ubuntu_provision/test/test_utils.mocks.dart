@@ -3225,6 +3225,13 @@ class MockSvgFileLoader extends _i1.Mock implements _i10.SvgFileLoader {
       ) as _i9.File);
 
   @override
+  bool get provideSvgInIsolate => (super.noSuchMethod(
+        Invocation.getter(#provideSvgInIsolate),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   String provideSvg(dynamic message) => (super.noSuchMethod(
         Invocation.method(
           #provideSvg,
