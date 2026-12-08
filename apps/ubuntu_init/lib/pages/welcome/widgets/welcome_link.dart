@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:yaru/yaru.dart';
 
 class WelcomeLink extends StatelessWidget {
   const WelcomeLink({
@@ -15,7 +16,8 @@ class WelcomeLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return TextButton(
+    final showFocusBorder = YaruTheme.maybeOf(context)?.focusBorders ?? false;
+    final button = TextButton(
       onPressed: onPressed,
       focusNode: focusNode,
       style: TextButton.styleFrom(
@@ -29,5 +31,11 @@ class WelcomeLink extends StatelessWidget {
       ),
       child: Text(label),
     );
+    return showFocusBorder
+        ? YaruFocusBorder.primary(
+            borderRadius: BorderRadius.circular(kYaruButtonRadius),
+            child: button,
+          )
+        : button;
   }
 }
