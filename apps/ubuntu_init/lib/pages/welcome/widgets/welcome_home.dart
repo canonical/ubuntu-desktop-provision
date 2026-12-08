@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_constants.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_link.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_title.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
 
+const _welcomeLeadMaxWidth = 640.0;
 const _welcomePlanConnectorWidth = 28.0;
 const _welcomePlanMaxWidth = 860.0;
 
@@ -33,28 +35,53 @@ class WelcomeHome extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        WelcomeTitle(
-          text: l10n.welcomePageHeader(product),
-          focusNode: titleFocusNode,
-        ),
-        const SizedBox(height: kWizardSpacing / 2),
-        Text(
-          l10n.welcomeLeadIntro,
-          textAlign: TextAlign.center,
-          style: leadStyle,
-        ),
-        Text(
-          l10n.welcomeLeadPromise,
-          textAlign: TextAlign.center,
-          style: leadStyle,
+        ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: kWelcomeContentMaxWidth,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              WelcomeTitle(
+                text: l10n.welcomePageHeader(product),
+                focusNode: titleFocusNode,
+              ),
+              const SizedBox(height: kWizardSpacing / 2),
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: _welcomeLeadMaxWidth,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l10n.welcomeLeadIntro,
+                      textAlign: TextAlign.center,
+                      style: leadStyle,
+                    ),
+                    Text(
+                      l10n.welcomeLeadPromise,
+                      textAlign: TextAlign.center,
+                      style: leadStyle,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: kWizardSpacing * 2),
         const WelcomePlan(),
         const SizedBox(height: kWizardSpacing * 2),
-        WelcomeLink(
-          label: l10n.welcomeSeeWhatsNew,
-          onPressed: onSeeWhatsNew,
-          focusNode: seeWhatsNewFocusNode,
+        ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: kWelcomeContentMaxWidth,
+          ),
+          child: WelcomeLink(
+            label: l10n.welcomeSeeWhatsNew,
+            onPressed: onSeeWhatsNew,
+            focusNode: seeWhatsNewFocusNode,
+          ),
         ),
       ],
     );

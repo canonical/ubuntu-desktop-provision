@@ -13,6 +13,7 @@ const _welcomePaneHiddenOffset = 0.04;
 const _welcomeRevealDelay = Duration(milliseconds: 200);
 const _welcomeContentRevealDuration = Duration(milliseconds: 500);
 const _welcomeContentRevealCurve = Curves.ease;
+const _welcomeHorizontalPadding = 40.0;
 
 enum WelcomeMode { firstBoot, existingUser }
 
@@ -101,6 +102,8 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                       padding: const EdgeInsets.only(
                         top: kWizardSpacing * 2,
                         bottom: kWizardSpacing,
+                        left: _welcomeHorizontalPadding,
+                        right: _welcomeHorizontalPadding,
                       ),
                       child: SizedBox(
                         width: double.infinity,

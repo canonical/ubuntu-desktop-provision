@@ -138,6 +138,8 @@ void main() {
     final context = tester.element(find.byType(WelcomePage));
     final l10n = WelcomeLocalizations.of(context);
 
+    await tester.ensureVisible(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.welcomeSeeWhatsNew));
     await tester.pump();
 
@@ -153,6 +155,8 @@ void main() {
     final context = tester.element(find.byType(WelcomePage));
     final l10n = WelcomeLocalizations.of(context);
 
+    await tester.ensureVisible(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.welcomeSeeWhatsNew));
     await tester.pumpAndSettle();
 
