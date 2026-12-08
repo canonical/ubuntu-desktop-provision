@@ -88,9 +88,15 @@ void main() {
     expect(find.text(l10n.welcomeStart), findsNothing);
     expect(find.text(l10n.welcomePartAccount), findsNothing);
     expect(find.text(l10n.welcomeSeeWhatsNew), findsNothing);
-    expect(find.text(l10n.welcomeExistingUserSubtitle), findsOneWidget);
-    expect(find.text(l10n.welcomeWhatsNewSubtitle), findsNothing);
-    expect(find.text(l10n.welcomeWhatsNewBootTime), findsOneWidget);
+    expect(
+      find.text(kWelcomeExistingUserSubtitlePlaceholder),
+      findsOneWidget,
+    );
+    expect(
+      find.text(kWelcomeWhatsNewSubtitlePlaceholder),
+      findsNothing,
+    );
+    expect(find.text(kWelcomeBootTimePlaceholder), findsOneWidget);
     expect(
       _hasFocus(
         tester,
@@ -164,10 +170,10 @@ void main() {
       find.text(l10n.welcomeWhatsNewTitle(product.toString())),
       findsOneWidget,
     );
-    expect(find.text(l10n.welcomeWhatsNewSubtitle), findsOneWidget);
-    expect(find.text(l10n.welcomeWhatsNewBootTime), findsOneWidget);
-    expect(find.text(l10n.welcomeWhatsNewMemory), findsOneWidget);
-    expect(find.text(l10n.welcomeWhatsNewSecurity), findsOneWidget);
+    expect(find.text(kWelcomeWhatsNewSubtitlePlaceholder), findsOneWidget);
+    expect(find.text(kWelcomeBootTimePlaceholder), findsOneWidget);
+    expect(find.text(kWelcomeMemoryPlaceholder), findsOneWidget);
+    expect(find.text(kWelcomeSecuritySupportPlaceholder), findsOneWidget);
     expect(find.text(l10n.welcomeWhatsNewApps), findsOneWidget);
     expect(find.text(l10n.welcomeBackToWelcome), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 0);

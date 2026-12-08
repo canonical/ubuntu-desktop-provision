@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_init/ubuntu_init.dart';
 import 'package:ubuntu_provision_test/src/wizard_tester.dart';
 import 'package:ubuntu_test/ubuntu_test.dart';
@@ -35,7 +36,10 @@ extension UbuntuInitPageTester on WidgetTester {
     final context = element(find.byType(WelcomePage));
     final l10n = UbuntuInitLocalizations.of(context);
 
-    expect(find.text(l10n.welcomeExistingUserSubtitle), findsOneWidget);
+    expect(
+      find.text(kWelcomeExistingUserSubtitlePlaceholder),
+      findsOneWidget,
+    );
     expect(find.text(l10n.welcomePartAccount), findsNothing);
     expect(find.text(l10n.welcomeStart), findsNothing);
     expect(find.doneLabel, findsOneWidget);

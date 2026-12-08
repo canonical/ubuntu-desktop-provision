@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_constants.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_release_highlights.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_title.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
@@ -30,8 +31,8 @@ class WelcomeExistingUser extends StatelessWidget {
             focusNode: titleFocusNode,
           ),
           const SizedBox(height: kWizardBarSpacing),
-          WelcomeReleaseHighlights(
-            subtitle: l10n.welcomeExistingUserSubtitle,
+          const WelcomeReleaseHighlights(
+            subtitle: kWelcomeExistingUserSubtitlePlaceholder,
           ),
         ],
       ),

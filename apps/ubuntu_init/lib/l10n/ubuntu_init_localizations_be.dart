@@ -46,33 +46,16 @@ class UbuntuInitLocalizationsBe extends UbuntuInitLocalizations {
   String get welcomeStart => 'Start';
 
   @override
-  String get welcomeExistingUserSubtitle =>
-      'Since 26.04 LTS, two years of work.';
-
-  @override
   String welcomeWhatsNewTitle(String distro) {
     return 'What’s new in $distro';
   }
-
-  @override
-  String get welcomeWhatsNewSubtitle =>
-      'Since 26.04 LTS, two years of work. The full release notes open once setup is done.';
-
-  @override
-  String get welcomeWhatsNewBootTime => '[N] s';
 
   @override
   String get welcomeWhatsNewBootTimeDescription =>
       'from power button to desktop';
 
   @override
-  String get welcomeWhatsNewMemory => '[N]%';
-
-  @override
   String get welcomeWhatsNewMemoryDescription => 'less memory when idle';
-
-  @override
-  String get welcomeWhatsNewSecurity => '5 years';
 
   @override
   String get welcomeWhatsNewSecurityDescription => 'of free security updates';

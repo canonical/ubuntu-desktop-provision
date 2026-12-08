@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_constants.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_link.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_release_highlights.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_title.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
@@ -34,7 +35,9 @@ class WelcomeWhatsNew extends StatelessWidget {
             focusNode: titleFocusNode,
           ),
           const SizedBox(height: kWizardBarSpacing),
-          const WelcomeReleaseHighlights(),
+          const WelcomeReleaseHighlights(
+            subtitle: kWelcomeWhatsNewSubtitlePlaceholder,
+          ),
           const SizedBox(height: kWizardBarSpacing * 2),
           WelcomeLink(
             label: l10n.welcomeBackToWelcome,

@@ -310,29 +310,11 @@ abstract class UbuntuInitLocalizations {
   /// **'Start'**
   String get welcomeStart;
 
-  /// No description provided for @welcomeExistingUserSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Since 26.04 LTS, two years of work.'**
-  String get welcomeExistingUserSubtitle;
-
   /// No description provided for @welcomeWhatsNewTitle.
   ///
   /// In en, this message translates to:
   /// **'What’s new in {distro}'**
   String welcomeWhatsNewTitle(String distro);
-
-  /// No description provided for @welcomeWhatsNewSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Since 26.04 LTS, two years of work. The full release notes open once setup is done.'**
-  String get welcomeWhatsNewSubtitle;
-
-  /// No description provided for @welcomeWhatsNewBootTime.
-  ///
-  /// In en, this message translates to:
-  /// **'[N] s'**
-  String get welcomeWhatsNewBootTime;
 
   /// No description provided for @welcomeWhatsNewBootTimeDescription.
   ///
@@ -340,23 +322,11 @@ abstract class UbuntuInitLocalizations {
   /// **'from power button to desktop'**
   String get welcomeWhatsNewBootTimeDescription;
 
-  /// No description provided for @welcomeWhatsNewMemory.
-  ///
-  /// In en, this message translates to:
-  /// **'[N]%'**
-  String get welcomeWhatsNewMemory;
-
   /// No description provided for @welcomeWhatsNewMemoryDescription.
   ///
   /// In en, this message translates to:
   /// **'less memory when idle'**
   String get welcomeWhatsNewMemoryDescription;
-
-  /// No description provided for @welcomeWhatsNewSecurity.
-  ///
-  /// In en, this message translates to:
-  /// **'5 years'**
-  String get welcomeWhatsNewSecurity;
 
   /// No description provided for @welcomeWhatsNewSecurityDescription.
   ///

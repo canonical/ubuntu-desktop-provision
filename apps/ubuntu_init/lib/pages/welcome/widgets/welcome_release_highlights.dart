@@ -1,31 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
 
 const _welcomeStatCardOpacity = 0.08;
 
 class WelcomeReleaseHighlights extends StatelessWidget {
-  const WelcomeReleaseHighlights({this.subtitle, super.key});
+  const WelcomeReleaseHighlights({
+    required this.subtitle,
+    super.key,
+  });
 
-  final String? subtitle;
+  final String subtitle;
 
   @override
   Widget build(BuildContext context) {
     final l10n = WelcomeLocalizations.of(context);
     final theme = Theme.of(context);
-    final subtitle = this.subtitle ?? l10n.welcomeWhatsNewSubtitle;
     final stats = <({String value, String description})>[
       (
-        value: l10n.welcomeWhatsNewBootTime,
+        value: kWelcomeBootTimePlaceholder,
         description: l10n.welcomeWhatsNewBootTimeDescription,
       ),
       (
-        value: l10n.welcomeWhatsNewMemory,
+        value: kWelcomeMemoryPlaceholder,
         description: l10n.welcomeWhatsNewMemoryDescription,
       ),
       (
-        value: l10n.welcomeWhatsNewSecurity,
+        value: kWelcomeSecuritySupportPlaceholder,
         description: l10n.welcomeWhatsNewSecurityDescription,
       ),
       (

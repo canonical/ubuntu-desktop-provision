@@ -27,8 +27,6 @@
   "@welcomeSeeWhatsNew": {},
   "welcomeStart": "Start",
   "@welcomeStart": {},
-  "welcomeExistingUserSubtitle": "Since 26.04 LTS, two years of work.",
-  "@welcomeExistingUserSubtitle": {},
   "welcomeWhatsNewTitle": "What’s new in {distro}",
   "@welcomeWhatsNewTitle": {
     "placeholders": {
@@ -37,18 +35,10 @@
       }
     }
   },
-  "welcomeWhatsNewSubtitle": "Since 26.04 LTS, two years of work. The full release notes open once setup is done.",
-  "@welcomeWhatsNewSubtitle": {},
-  "welcomeWhatsNewBootTime": "[N] s",
-  "@welcomeWhatsNewBootTime": {},
   "welcomeWhatsNewBootTimeDescription": "from power button to desktop",
   "@welcomeWhatsNewBootTimeDescription": {},
-  "welcomeWhatsNewMemory": "[N]%",
-  "@welcomeWhatsNewMemory": {},
   "welcomeWhatsNewMemoryDescription": "less memory when idle",
   "@welcomeWhatsNewMemoryDescription": {},
-  "welcomeWhatsNewSecurity": "5 years",
-  "@welcomeWhatsNewSecurity": {},
   "welcomeWhatsNewSecurityDescription": "of free security updates",
   "@welcomeWhatsNewSecurityDescription": {},
   "welcomeWhatsNewApps": "New",
