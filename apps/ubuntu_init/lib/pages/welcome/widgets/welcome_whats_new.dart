@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_constants.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_link.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
@@ -22,7 +21,6 @@ class WelcomeWhatsNew extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = WelcomeLocalizations.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(
         maxWidth: kWelcomeContentMaxWidth,
@@ -31,7 +29,7 @@ class WelcomeWhatsNew extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           WelcomeTitle(
-            text: l10n.welcomeWhatsNewTitle(product),
+            text: welcomeWhatsNewTitle(product),
             focusNode: titleFocusNode,
           ),
           const SizedBox(height: kWizardBarSpacing),
@@ -40,7 +38,7 @@ class WelcomeWhatsNew extends StatelessWidget {
           ),
           const SizedBox(height: kWizardBarSpacing * 2),
           WelcomeLink(
-            label: l10n.welcomeBackToWelcome,
+            label: kWelcomeBackToWelcome,
             onPressed: onBack,
           ),
         ],

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_model.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_widgets.dart';
 import 'package:ubuntu_provision/interfaces.dart';
@@ -77,7 +76,6 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = WelcomeLocalizations.of(context);
     final welcomeState = ref.watch(welcomeModelProvider);
     final product = welcomeState.productInfo.toString();
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
@@ -174,7 +172,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                     showPageIndicator: false,
                     trailing: [
                       NextWizardButton(
-                        label: isExistingUser ? null : l10n.welcomeStart,
+                        label: isExistingUser ? null : kWelcomeStart,
                         onNext: _finishIntro,
                       ),
                     ],

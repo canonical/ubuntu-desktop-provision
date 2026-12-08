@@ -96,7 +96,7 @@ void main() {
     );
     expect(find.byType(BackWizardButton), findsNothing);
 
-    await tester.tap(find.text(welcomeL10n.welcomeStart));
+    await tester.tap(find.text(kWelcomeStart));
     await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
 
@@ -182,13 +182,12 @@ void main() {
       WelcomeMode.existingUser,
     );
 
-    final l10n = WelcomeLocalizations.of(tester.element(welcomePage));
     expect(
       find.text(kWelcomeExistingUserSubtitlePlaceholder),
       findsOneWidget,
     );
-    expect(find.text(l10n.welcomePartAccount), findsNothing);
-    expect(find.text(l10n.welcomeStart), findsNothing);
+    expect(find.text(kWelcomePartAccount), findsNothing);
+    expect(find.text(kWelcomeStart), findsNothing);
     expect(find.doneLabel, findsOneWidget);
 
     await tester.tapDone();
@@ -216,10 +215,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
-    final welcomeL10n = WelcomeLocalizations.of(
-      tester.element(find.byType(WelcomePage)),
-    );
-    await tester.tap(find.text(welcomeL10n.welcomeStart));
+    await tester.tap(find.text(kWelcomeStart));
     await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
 
@@ -259,11 +255,8 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(find.byType(WelcomePage), findsOneWidget);
-    final welcomeL10n = WelcomeLocalizations.of(
-      tester.element(find.byType(WelcomePage)),
-    );
 
-    await tester.tap(find.text(welcomeL10n.welcomeStart));
+    await tester.tap(find.text(kWelcomeStart));
     await tester.pumpAndSettle();
     expect(find.byType(KeyboardPage), findsOneWidget);
     verify(keyboardModel.init()).called(1);

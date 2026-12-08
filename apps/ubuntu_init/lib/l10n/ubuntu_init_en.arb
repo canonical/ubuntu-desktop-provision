@@ -7,46 +7,6 @@
       }
     }
   },
-  "welcomeLeadIntro": "We guide you one step at a time, and you can skip anything.",
-  "@welcomeLeadIntro": {},
-  "welcomeLeadPromise": "Nothing is shared and nothing is installed until you say so.",
-  "@welcomeLeadPromise": {},
-  "welcomePlanSemanticLabel": "What we will set up",
-  "@welcomePlanSemanticLabel": {},
-  "welcomePartAccount": "Account",
-  "@welcomePartAccount": {},
-  "welcomePartPreferences": "Preferences",
-  "@welcomePartPreferences": {},
-  "welcomePartSoftware": "Software",
-  "@welcomePartSoftware": {},
-  "welcomePartFiles": "Files",
-  "@welcomePartFiles": {},
-  "welcomePartReady": "Then you are ready",
-  "@welcomePartReady": {},
-  "welcomeSeeWhatsNew": "See what’s new",
-  "@welcomeSeeWhatsNew": {},
-  "welcomeStart": "Start",
-  "@welcomeStart": {},
-  "welcomeWhatsNewTitle": "What’s new in {distro}",
-  "@welcomeWhatsNewTitle": {
-    "placeholders": {
-      "distro": {
-        "type": "String"
-      }
-    }
-  },
-  "welcomeWhatsNewBootTimeDescription": "from power button to desktop",
-  "@welcomeWhatsNewBootTimeDescription": {},
-  "welcomeWhatsNewMemoryDescription": "less memory when idle",
-  "@welcomeWhatsNewMemoryDescription": {},
-  "welcomeWhatsNewSecurityDescription": "of free security updates",
-  "@welcomeWhatsNewSecurityDescription": {},
-  "welcomeWhatsNewApps": "New",
-  "@welcomeWhatsNewApps": {},
-  "welcomeWhatsNewAppsDescription": "App Center, faster to find software",
-  "@welcomeWhatsNewAppsDescription": {},
-  "welcomeBackToWelcome": "Back to welcome",
-  "@welcomeBackToWelcome": {},
   "telemetryPageTitle": "Telemetry",
   "@telemetryPageTitle": {},
   "telemetryHeader": "Help improve {distro}",

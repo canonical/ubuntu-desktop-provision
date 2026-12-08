@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
@@ -16,24 +15,23 @@ class WelcomeReleaseHighlights extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = WelcomeLocalizations.of(context);
     final theme = Theme.of(context);
     final stats = <({String value, String description})>[
       (
         value: kWelcomeBootTimePlaceholder,
-        description: l10n.welcomeWhatsNewBootTimeDescription,
+        description: kWelcomeWhatsNewBootTimeDescription,
       ),
       (
         value: kWelcomeMemoryPlaceholder,
-        description: l10n.welcomeWhatsNewMemoryDescription,
+        description: kWelcomeWhatsNewMemoryDescription,
       ),
       (
         value: kWelcomeSecuritySupportPlaceholder,
-        description: l10n.welcomeWhatsNewSecurityDescription,
+        description: kWelcomeWhatsNewSecurityDescription,
       ),
       (
-        value: l10n.welcomeWhatsNewApps,
-        description: l10n.welcomeWhatsNewAppsDescription,
+        value: kWelcomeWhatsNewApps,
+        description: kWelcomeWhatsNewAppsDescription,
       ),
     ];
     return Column(

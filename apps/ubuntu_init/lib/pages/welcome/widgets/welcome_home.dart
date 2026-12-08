@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ubuntu_init/pages/welcome/welcome_l10n.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_constants.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_link.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_title.dart';
 import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
@@ -55,12 +56,12 @@ class WelcomeHome extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      l10n.welcomeLeadIntro,
+                      kWelcomeLeadIntro,
                       textAlign: TextAlign.center,
                       style: leadStyle,
                     ),
                     Text(
-                      l10n.welcomeLeadPromise,
+                      kWelcomeLeadPromise,
                       textAlign: TextAlign.center,
                       style: leadStyle,
                     ),
@@ -78,7 +79,7 @@ class WelcomeHome extends StatelessWidget {
             maxWidth: kWelcomeContentMaxWidth,
           ),
           child: WelcomeLink(
-            label: l10n.welcomeSeeWhatsNew,
+            label: kWelcomeSeeWhatsNew,
             onPressed: onSeeWhatsNew,
             focusNode: seeWhatsNewFocusNode,
           ),
@@ -94,33 +95,40 @@ class WelcomePlan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = WelcomeLocalizations.of(context);
-
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      label: l10n.welcomePlanSemanticLabel,
+      label: kWelcomePlanSemanticLabel,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: _welcomePlanMaxWidth),
         child: Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            _PlanEntry(icon: YaruIcons.log_in, label: l10n.welcomePartAccount),
+            const _PlanEntry(
+              icon: YaruIcons.log_in,
+              label: kWelcomePartAccount,
+            ),
             const _PlanConnector(),
-            _PlanEntry(
+            const _PlanEntry(
               icon: YaruIcons.colors,
-              label: l10n.welcomePartPreferences,
+              label: kWelcomePartPreferences,
             ),
             const _PlanConnector(),
-            _PlanEntry(
+            const _PlanEntry(
               icon: YaruIcons.application_bag,
-              label: l10n.welcomePartSoftware,
+              label: kWelcomePartSoftware,
             ),
             const _PlanConnector(),
-            _PlanEntry(icon: YaruIcons.folder, label: l10n.welcomePartFiles),
+            const _PlanEntry(
+              icon: YaruIcons.folder,
+              label: kWelcomePartFiles,
+            ),
             const _PlanConnector(),
-            _PlanEntry(icon: YaruIcons.ok, label: l10n.welcomePartReady),
+            const _PlanEntry(
+              icon: YaruIcons.ok,
+              label: kWelcomePartReady,
+            ),
           ],
         ),
       ),

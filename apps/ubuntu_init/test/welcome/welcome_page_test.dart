@@ -48,15 +48,15 @@ void main() {
       find.text(l10n.welcomePageHeader(product.toString())),
       findsOneWidget,
     );
-    expect(find.text(l10n.welcomeLeadIntro), findsOneWidget);
-    expect(find.text(l10n.welcomeLeadPromise), findsOneWidget);
-    expect(find.text(l10n.welcomePartAccount), findsOneWidget);
-    expect(find.text(l10n.welcomePartPreferences), findsOneWidget);
-    expect(find.text(l10n.welcomePartSoftware), findsOneWidget);
-    expect(find.text(l10n.welcomePartFiles), findsOneWidget);
-    expect(find.text(l10n.welcomePartReady), findsOneWidget);
-    expect(find.text(l10n.welcomeSeeWhatsNew), findsOneWidget);
-    expect(find.text(l10n.welcomeStart), findsOneWidget);
+    expect(find.text(kWelcomeLeadIntro), findsOneWidget);
+    expect(find.text(kWelcomeLeadPromise), findsOneWidget);
+    expect(find.text(kWelcomePartAccount), findsOneWidget);
+    expect(find.text(kWelcomePartPreferences), findsOneWidget);
+    expect(find.text(kWelcomePartSoftware), findsOneWidget);
+    expect(find.text(kWelcomePartFiles), findsOneWidget);
+    expect(find.text(kWelcomePartReady), findsOneWidget);
+    expect(find.text(kWelcomeSeeWhatsNew), findsOneWidget);
+    expect(find.text(kWelcomeStart), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 1);
     expect(_opacityOf(tester, WelcomeWhatsNew), 0);
     expect(
@@ -85,9 +85,9 @@ void main() {
 
     expect(find.byType(WelcomeExistingUser), findsOneWidget);
     expect(find.doneLabel, findsOneWidget);
-    expect(find.text(l10n.welcomeStart), findsNothing);
-    expect(find.text(l10n.welcomePartAccount), findsNothing);
-    expect(find.text(l10n.welcomeSeeWhatsNew), findsNothing);
+    expect(find.text(kWelcomeStart), findsNothing);
+    expect(find.text(kWelcomePartAccount), findsNothing);
+    expect(find.text(kWelcomeSeeWhatsNew), findsNothing);
     expect(
       find.text(kWelcomeExistingUserSubtitlePlaceholder),
       findsOneWidget,
@@ -141,12 +141,9 @@ void main() {
       findsNothing,
     );
 
-    final context = tester.element(find.byType(WelcomePage));
-    final l10n = WelcomeLocalizations.of(context);
-
-    await tester.ensureVisible(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.ensureVisible(find.text(kWelcomeSeeWhatsNew));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.tap(find.text(kWelcomeSeeWhatsNew));
     await tester.pump();
 
     expect(_opacityOf(tester, WelcomeWhatsNew), 1);
@@ -158,44 +155,41 @@ void main() {
     await tester.pumpApp((_) => buildPage(model));
     await tester.pumpAndSettle();
 
-    final context = tester.element(find.byType(WelcomePage));
-    final l10n = WelcomeLocalizations.of(context);
-
-    await tester.ensureVisible(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.ensureVisible(find.text(kWelcomeSeeWhatsNew));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(l10n.welcomeSeeWhatsNew));
+    await tester.tap(find.text(kWelcomeSeeWhatsNew));
     await tester.pumpAndSettle();
 
     expect(
-      find.text(l10n.welcomeWhatsNewTitle(product.toString())),
+      find.text(welcomeWhatsNewTitle(product.toString())),
       findsOneWidget,
     );
     expect(find.text(kWelcomeWhatsNewSubtitlePlaceholder), findsOneWidget);
     expect(find.text(kWelcomeBootTimePlaceholder), findsOneWidget);
     expect(find.text(kWelcomeMemoryPlaceholder), findsOneWidget);
     expect(find.text(kWelcomeSecuritySupportPlaceholder), findsOneWidget);
-    expect(find.text(l10n.welcomeWhatsNewApps), findsOneWidget);
-    expect(find.text(l10n.welcomeBackToWelcome), findsOneWidget);
+    expect(find.text(kWelcomeWhatsNewApps), findsOneWidget);
+    expect(find.text(kWelcomeBackToWelcome), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 0);
     expect(_opacityOf(tester, WelcomeWhatsNew), 1);
     expect(
       _hasFocus(
         tester,
-        l10n.welcomeWhatsNewTitle(product.toString()),
+        welcomeWhatsNewTitle(product.toString()),
       ),
       isTrue,
     );
 
-    await tester.tap(find.text(l10n.welcomeBackToWelcome));
+    await tester.tap(find.text(kWelcomeBackToWelcome));
     await tester.pumpAndSettle();
 
-    expect(find.text(l10n.welcomeSeeWhatsNew), findsOneWidget);
+    expect(find.text(kWelcomeSeeWhatsNew), findsOneWidget);
     expect(_opacityOf(tester, WelcomeHome), 1);
     expect(_opacityOf(tester, WelcomeWhatsNew), 0);
     expect(
       tester
           .widget<TextButton>(
-            find.widgetWithText(TextButton, l10n.welcomeSeeWhatsNew),
+            find.widgetWithText(TextButton, kWelcomeSeeWhatsNew),
           )
           .focusNode
           ?.hasFocus,

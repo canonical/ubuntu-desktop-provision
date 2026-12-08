@@ -12,17 +12,14 @@ extension UbuntuInitPageTester on WidgetTester {
   }) async {
     await pumpUntilPage(WelcomePage);
 
-    final context = element(find.byType(WelcomePage));
-    final l10n = UbuntuInitLocalizations.of(context);
-
-    expect(find.text(l10n.welcomeStart), findsOneWidget);
+    expect(find.text(kWelcomeStart), findsOneWidget);
 
     if (screenshot != null) {
       await takeScreenshot(screenshot);
     }
 
     if (shouldNavigate) {
-      await tap(find.text(l10n.welcomeStart));
+      await tap(find.text(kWelcomeStart));
       await pumpAndSettle();
     }
   }
@@ -33,15 +30,12 @@ extension UbuntuInitPageTester on WidgetTester {
   }) async {
     await pumpUntilPage(WelcomePage);
 
-    final context = element(find.byType(WelcomePage));
-    final l10n = UbuntuInitLocalizations.of(context);
-
     expect(
       find.text(kWelcomeExistingUserSubtitlePlaceholder),
       findsOneWidget,
     );
-    expect(find.text(l10n.welcomePartAccount), findsNothing);
-    expect(find.text(l10n.welcomeStart), findsNothing);
+    expect(find.text(kWelcomePartAccount), findsNothing);
+    expect(find.text(kWelcomeStart), findsNothing);
     expect(find.doneLabel, findsOneWidget);
 
     if (screenshot != null) {
