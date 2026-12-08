@@ -557,5 +557,9 @@
             }
         }
     },
-    "tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests": "このコンピューターは起動時のソフトウェア検証に手動の許可リストを使用しています。"
+    "tpmActionErrorKindPreOsSecureBootAuthByEnrolledDigests": "このコンピューターは起動時のソフトウェア検証に手動の許可リストを使用しています。",
+    "allocateDiskSpaceBootMustBeExt4": "/boot は ext4 パーティション上にマウントする必要があります",
+    "manualPartitioningBootMustBeExt4WarningTitle": "/boot は ext4 パーティション上にマウントする必要があります",
+    "manualPartitioningBootMustBeExt4WarningBody": "/ に ext4 パーティションを使用するか、/boot 用に別の ext4 パーティションを作成してください",
+    "allocateDiskSpaceBootMustBeExt4Info": "/ に ext4 パーティションを使用するか、/boot 用に別の ext4 パーティションを作成してください"
 }
