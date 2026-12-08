@@ -94,7 +94,6 @@ void main() {
     verify(
       server.start(
         args: [
-          '--dry-run-config=examples/dry-run-configs/tpm.yaml',
           '--machine-config=examples/machines/simple.json',
           '--source-catalog=examples/sources/desktop.yaml',
           '--storage-version=2',
