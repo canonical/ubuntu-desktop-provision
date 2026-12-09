@@ -144,6 +144,13 @@ In order to re-generate the generated Dart code across all Dart/Flutter packages
 melos generate
 ```
 
+Localization code (`*_localizations*.dart`) is generated from the ARB files in each package's
+`l10n` directory and is not tracked in git. Generate it with:
+```
+melos gen-l10n
+```
+This also runs automatically as part of `melos bootstrap` / `flutter pub get`.
+
 ### About the testsuite
 
 The project includes a comprehensive testsuite made of unit and integration tests. All the tests must pass before the review is considered. If you have troubles with the testsuite, feel free to mention it on your PR description.
