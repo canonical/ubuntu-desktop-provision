@@ -1,0 +1,17 @@
+Source: ubuntu-desktop-init-session
+Section: admin
+Priority: optional
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Build-Depends: debhelper-compat (= 13), dconf-cli
+Standards-Version: 4.6.2.0
+
+Package: ubuntu-desktop-init-session
+Architecture: all
+Conflicts: gnome-initial-setup
+Replaces: gnome-initial-setup
+Depends: gdm3 (>= 49~beta-0ubuntu1), gnome-shell, gnome-session-bin, polkitd,
+         dconf-gsettings-backend | gsettings-backend,
+         provd,
+         snapd (>= 2.59), ${misc:Depends}
+Description: Ubuntu Desktop first-boot session
+ Session and supporting services for the Ubuntu Desktop first-boot setup.

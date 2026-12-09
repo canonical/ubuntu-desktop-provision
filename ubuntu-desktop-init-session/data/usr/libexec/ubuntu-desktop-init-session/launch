@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+
+# Defaults are the installed paths; overrides keep this adapter testable.
+UDIS_PROVD=${UDIS_PROVD:-/usr/libexec/provd}
+UDIS_SNAP=${UDIS_SNAP:-/snap/bin/ubuntu-desktop-init}
+UDIS_WAIT_SECONDS=${UDIS_WAIT_SECONDS:-30}
+
+mkdir -p "$HOME/desktop-provision" "$HOME/.cache"
+
+if [ ! -x "$UDIS_SNAP" ]; then
+	echo "ubuntu-desktop-init snap is not available: $UDIS_SNAP" >&2
+	exit 1
+fi
+
+"$UDIS_PROVD" &
+provd_pid=$!
+
+cleanup()
+{
+	kill "$provd_pid" 2>/dev/null || true
+}
+trap cleanup 0 1 2 3 15
+
+seconds=0
+while [ ! -S "$HOME/desktop-provision/init.socket" ]; do
+	if ! kill -0 "$provd_pid" 2>/dev/null; then
+		echo "provd exited before its socket became available" >&2
+		exit 1
+	fi
+	if [ "$seconds" -ge "$UDIS_WAIT_SECONDS" ]; then
+		echo "timed out waiting for provd socket" >&2
+		exit 1
+	fi
+	sleep 1
+	seconds=$((seconds + 1))
+done
+
+trap - 0 1 2 3 15
+exec "$UDIS_SNAP"
