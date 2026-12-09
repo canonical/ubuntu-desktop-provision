@@ -36,6 +36,7 @@ void main() {
     );
 
     await tester.testWelcomePage();
+    await tester.testAppearancePage();
     await tester.testLocalePage(language: 'Deutsch');
 
     await tester.testAccessibilityPage();

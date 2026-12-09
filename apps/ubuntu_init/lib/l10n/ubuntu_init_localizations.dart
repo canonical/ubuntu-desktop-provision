@@ -250,6 +250,108 @@ abstract class UbuntuInitLocalizations {
   /// **'Welcome to {distro}'**
   String welcomePageHeader(String distro);
 
+  /// No description provided for @appearancePageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearancePageTitle;
+
+  /// No description provided for @appearanceHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your look'**
+  String get appearanceHeader;
+
+  /// No description provided for @appearanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a style and a colour. You can change them at any time in Settings.'**
+  String get appearanceDescription;
+
+  /// No description provided for @appearanceStyleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get appearanceStyleDefault;
+
+  /// No description provided for @appearanceStyleDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceStyleDark;
+
+  /// No description provided for @appearanceDefaultNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Default is light. A few apps choose their own style and may stay dark.'**
+  String get appearanceDefaultNote;
+
+  /// No description provided for @appearanceAccentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent colour'**
+  String get appearanceAccentColor;
+
+  /// No description provided for @appearanceAccentOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get appearanceAccentOrange;
+
+  /// No description provided for @appearanceAccentBark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bark'**
+  String get appearanceAccentBark;
+
+  /// No description provided for @appearanceAccentSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage'**
+  String get appearanceAccentSage;
+
+  /// No description provided for @appearanceAccentOlive.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive'**
+  String get appearanceAccentOlive;
+
+  /// No description provided for @appearanceAccentViridian.
+  ///
+  /// In en, this message translates to:
+  /// **'Viridian'**
+  String get appearanceAccentViridian;
+
+  /// No description provided for @appearanceAccentPrussianGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Prussian green'**
+  String get appearanceAccentPrussianGreen;
+
+  /// No description provided for @appearanceAccentBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get appearanceAccentBlue;
+
+  /// No description provided for @appearanceAccentPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get appearanceAccentPurple;
+
+  /// No description provided for @appearanceAccentMagenta.
+  ///
+  /// In en, this message translates to:
+  /// **'Magenta'**
+  String get appearanceAccentMagenta;
+
+  /// No description provided for @appearanceAccentRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get appearanceAccentRed;
+
   /// No description provided for @telemetryPageTitle.
   ///
   /// In en, this message translates to:

@@ -98,6 +98,22 @@ void main() {
 
     await tester.tap(find.text(kWelcomeStart));
     await tester.pumpAndSettle();
+    expect(find.byType(AppearancePage), findsOneWidget);
+
+    final accent = find.byKey(const ValueKey('appearance-accent-blue'));
+    await tester.ensureVisible(accent);
+    await tester.pumpAndSettle();
+    await tester.tap(accent);
+    await tester.pumpAndSettle();
+
+    final darkStyle = find.byKey(const ValueKey('appearance-style-dark'));
+    await tester.ensureVisible(darkStyle);
+    await tester.pumpAndSettle();
+    await tester.tap(darkStyle);
+    await tester.pumpAndSettle();
+
+    await tester.tapNext();
+    await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
 
     await tester.tapNext();
@@ -196,7 +212,7 @@ void main() {
     await expectLater(windowClosed, completes);
   });
 
-  testWidgets('back from locale', (tester) async {
+  testWidgets('back from appearance', (tester) async {
     final initModel = buildInitModel();
     final welcomeModel = buildWelcomeModel();
     final localeModel = buildLocaleModel();
@@ -217,7 +233,15 @@ void main() {
 
     await tester.tap(find.text(kWelcomeStart));
     await tester.pumpAndSettle();
+    expect(find.byType(AppearancePage), findsOneWidget);
+
+    await tester.tapNext();
+    await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
+
+    await tester.tapBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(AppearancePage), findsOneWidget);
 
     await tester.tapBack();
     await tester.pumpAndSettle();

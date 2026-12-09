@@ -14,6 +14,59 @@ class UbuntuInitLocalizationsSi extends UbuntuInitLocalizations {
   }
 
   @override
+  String get appearancePageTitle => 'Appearance';
+
+  @override
+  String get appearanceHeader => 'Choose your look';
+
+  @override
+  String get appearanceDescription =>
+      'Pick a style and a colour. You can change them at any time in Settings.';
+
+  @override
+  String get appearanceStyleDefault => 'Default';
+
+  @override
+  String get appearanceStyleDark => 'Dark';
+
+  @override
+  String get appearanceDefaultNote =>
+      'Default is light. A few apps choose their own style and may stay dark.';
+
+  @override
+  String get appearanceAccentColor => 'Accent colour';
+
+  @override
+  String get appearanceAccentOrange => 'Orange';
+
+  @override
+  String get appearanceAccentBark => 'Bark';
+
+  @override
+  String get appearanceAccentSage => 'Sage';
+
+  @override
+  String get appearanceAccentOlive => 'Olive';
+
+  @override
+  String get appearanceAccentViridian => 'Viridian';
+
+  @override
+  String get appearanceAccentPrussianGreen => 'Prussian green';
+
+  @override
+  String get appearanceAccentBlue => 'Blue';
+
+  @override
+  String get appearanceAccentPurple => 'Purple';
+
+  @override
+  String get appearanceAccentMagenta => 'Magenta';
+
+  @override
+  String get appearanceAccentRed => 'Red';
+
+  @override
   String get telemetryPageTitle => 'Telemetry';
 
   @override

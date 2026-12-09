@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_init/ubuntu_init.dart';
@@ -44,6 +45,59 @@ extension UbuntuInitPageTester on WidgetTester {
 
     if (shouldNavigate) {
       await tapDone();
+      await pumpAndSettle();
+    }
+  }
+
+  Future<void> testAppearancePage({
+    String? accent,
+    AppearanceStyle? style,
+    String? screenshot,
+    bool shouldNavigate = true,
+  }) async {
+    await pumpUntilPage(AppearancePage);
+
+    final context = element(find.byType(AppearancePage));
+    final l10n = AppearanceLocalizations.of(context);
+
+    expect(find.titleBar(l10n.appearancePageTitle), findsOneWidget);
+    expect(find.text(l10n.appearanceHeader), findsOneWidget);
+    expect(find.text(l10n.appearanceDescription), findsOneWidget);
+    expect(find.text(l10n.appearanceStyleDefault), findsOneWidget);
+    expect(find.text(l10n.appearanceStyleDark), findsOneWidget);
+    expect(find.text(l10n.appearanceDefaultNote), findsOneWidget);
+    expect(find.text(l10n.appearanceAccentColor), findsOneWidget);
+
+    if (style != null) {
+      final key = style == AppearanceStyle.dark
+          ? const ValueKey('appearance-style-dark')
+          : const ValueKey('appearance-style-default');
+      final finder = find.byKey(key);
+      await ensureVisible(finder);
+      await pumpAndSettle();
+      await tap(finder);
+      await pumpAndSettle();
+    }
+
+    if (accent != null) {
+      final finder = find.byKey(ValueKey('appearance-accent-$accent'));
+      await ensureVisible(finder);
+      await pumpAndSettle();
+      await tap(finder);
+      await pumpAndSettle();
+
+      final variant = kAppearanceAccents.firstWhere(
+        (variant) => variant.name == accent,
+      );
+      expect(find.text(appearanceAccentName(l10n, variant)), findsOneWidget);
+    }
+
+    if (screenshot != null) {
+      await takeScreenshot(screenshot);
+    }
+
+    if (shouldNavigate) {
+      await tapNext();
       await pumpAndSettle();
     }
   }

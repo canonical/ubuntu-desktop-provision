@@ -52,6 +52,7 @@ Future<void> main() async {
       await tester.pumpInitApp();
 
       await tester.testWelcomePage();
+      await tester.testAppearancePage();
       await tester.testLocalePage(
         screenshot: '$currentThemeName/locale',
         shouldNavigate: false,

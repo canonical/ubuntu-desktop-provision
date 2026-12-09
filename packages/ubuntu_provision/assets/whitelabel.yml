@@ -69,6 +69,7 @@ pages:
   telemetry:
     image: "assets/images/telemetry.svg"
   welcome:
+  appearance:
   done:
     image: "assets/images/mascot-light.svg"
     image-dark: "assets/images/mascot-dark.svg"
