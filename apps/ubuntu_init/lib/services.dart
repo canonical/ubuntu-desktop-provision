@@ -2,6 +2,7 @@ import 'package:args/args.dart';
 import 'package:gsettings/gsettings.dart';
 import 'package:timezone_map/timezone_map.dart';
 import 'package:ubuntu_init/app/init_step.dart';
+import 'package:ubuntu_init/services/appearance_service.dart';
 import 'package:ubuntu_init/services/provd_accessibility_service.dart';
 import 'package:ubuntu_init/services/provd_gdm_service.dart';
 import 'package:ubuntu_init/services/provd_identity_service.dart';
@@ -20,6 +21,7 @@ import 'package:ubuntu_utils/ubuntu_utils.dart';
 export 'package:args/args.dart' show ArgResults;
 export 'package:timezone_map/timezone_map.dart' show GeoService;
 
+export 'services/appearance_service.dart';
 export 'services/provd_accessibility_service.dart';
 export 'services/provd_gdm_service.dart';
 export 'services/provd_identity_service.dart';
@@ -49,6 +51,7 @@ Future<void> registerInitServices(List<String> args) async {
 
   tryRegisterService<ActiveDirectoryService>(RealmdActiveDirectoryService.new);
   tryRegisterService<AccessibilityService>(ProvdAccessibilityService.new);
+  tryRegisterService<AppearanceService>(GtkAppearanceService.new);
   tryRegisterService<ConfigService>(ConfigService.new);
   tryRegisterService<GdmService>(ProvdGdmService.new);
   tryRegisterServiceFactory<GSettings, String>(GSettings.new);

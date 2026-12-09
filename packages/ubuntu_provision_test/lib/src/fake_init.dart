@@ -29,14 +29,20 @@ Future<void> registerFakeInitServices({
   final client = DBusClient(address);
   addTearDown(client.close);
 
-  final keyfile =
-      GSettingsKeyfileBackend(file: File('${tempDir.path}/gsettings.ini'));
+  final keyfileFile = File('${tempDir.path}/gsettings.ini')
+    ..writeAsStringSync('''
+[org/gnome/desktop/interface]
+gtk-theme='Yaru'
+color-scheme='default'
+''');
+  final keyfile = GSettingsKeyfileBackend(file: keyfileFile);
   registerService<GdmService>(
     () => ProvdGdmService(client: _FakeProvdGdmClient()),
   );
   registerServiceFactory<GSettings, String>(
     (s) => GSettings(s, backend: keyfile),
   );
+  registerService<AppearanceService>(GtkAppearanceService.new);
 
   registerService<AccessibilityService>(
     () => ProvdAccessibilityService(client: _FakeProvdAccessibilityClient()),
@@ -63,7 +69,10 @@ Future<void> registerFakeInitServices({
     () => ProvdProService(client: _FakeProvdProClient()),
   );
   registerService<UrlLauncher>(_FakeUrlLauncher.new);
-  addTearDown(resetAllServices);
+  addTearDown(() async {
+    await tryGetService<AppearanceService>()?.close();
+    await resetAllServices();
+  });
 }
 
 class FakeDBusServer extends DBusServer {
