@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsUk extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Ласкаво просимо';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Ласкаво просимо в $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ЩО НОВОГО?';
-
-  @override
-  String get welcomeStartTitle => 'Легкий початок';
-
-  @override
-  String get welcomeStartSubtitle => 'Підтримка простих налаштування.';
-
-  @override
-  String get welcomeStoreTitle => 'Новий вигляд магазину додатків';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Ще ніколи не було простіше знайти улюблене програмне забезпечення.';
-
-  @override
-  String get welcomeSecurityTitle => 'Підвищена безпека';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Нові параметри для апаратного або ZFS шифрування.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Переглянути журнал змін</a>';
   }
 
   @override

@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsOc extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsOc([String locale = 'oc']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Benvengut';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'La benvenguda dins $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'QUÉ DE NÒU ?';
-
-  @override
-  String get welcomeStartTitle => 'Un començament simplificat';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Encoratja a una experiéncia de configuracion mai neta.';
-
-  @override
-  String get welcomeStoreTitle => 'Un estil novèl per la logitèca';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Jamai es pas estat tan simple de trobar vòstre logicial preferit.';
-
-  @override
-  String get welcomeSecurityTitle => 'Seguretat renfortida';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Opcions novèlas de chiframent material o ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Veire lo jornal de modificacions</a>';
   }
 
   @override

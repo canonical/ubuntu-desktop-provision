@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsKa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsKa([String locale = 'ka']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'მოგესალმებით';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'მოგესალმებათ $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'რამე ახალი?';
-
-  @override
-  String get welcomeStartTitle => 'დაოპტიმიზებული გაშვება';
-
-  @override
-  String get welcomeStartSubtitle => 'უფრო სუფთად მორგების მხარდაჭერა.';
-
-  @override
-  String get welcomeStoreTitle => 'ახალი ხედი App Store-სთვის';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'რჩეული პროგრამების ძებნა ასე ადვილი არასდროს ყოფილა.';
-
-  @override
-  String get welcomeSecurityTitle => 'გაფართოებული უსაფრთხოება';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'ახალი პარამეტრები აპარატურული ან ZFS დაშიფვრისთვის.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">ცვლილებების ჟურნალის ნახვა</a>';
   }
 
   @override

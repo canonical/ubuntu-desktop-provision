@@ -9,37 +9,8 @@ class UbuntuInitLocalizationsJa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'ようこそ';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro へようこそ';
-  }
-
-  @override
-  String get welcomeWhatsNew => '新機能は？';
-
-  @override
-  String get welcomeStartTitle => '洗練されたセットアップ';
-
-  @override
-  String get welcomeStartSubtitle => 'セットアップのユーザー体験をよりエレガントにしました。';
-
-  @override
-  String get welcomeStoreTitle => 'アプリストアの新しい見た目';
-
-  @override
-  String get welcomeStoreSubtitle => 'お好みのソフトウェアがより簡単に見つかるようになりました。';
-
-  @override
-  String get welcomeSecurityTitle => 'セキュリティの拡張';
-
-  @override
-  String get welcomeSecuritySubtitle => 'ハードウェベースとZFS暗号化に関する新しいオプションを追加しました。';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">変更点を確認する</a>';
   }
 
   @override

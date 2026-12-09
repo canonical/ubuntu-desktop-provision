@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsRo extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Bun venit';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Bun venit la $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'CE ESTE NOU?';
-
-  @override
-  String get welcomeStartTitle => 'A streamlined start';
-
-  @override
-  String get welcomeStartSubtitle => 'Supporting a cleaner setup experience.';
-
-  @override
-  String get welcomeStoreTitle => 'New look App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'It\'s never been easier to find your favourite software.';
-
-  @override
-  String get welcomeSecurityTitle => 'Enhanced security';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'New options for hardware-backed or ZFS encryption.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">View changelog</a>';
   }
 
   @override

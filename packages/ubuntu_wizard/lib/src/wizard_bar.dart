@@ -54,12 +54,17 @@ class WizardBar extends StatefulWidget {
       kYaruPagePadding,
       kYaruPagePadding,
     ),
+    this.showPageIndicator = true,
     this.stepSemanticsLabel,
   });
 
   final Widget? leading;
   final List<Widget>? trailing;
   final EdgeInsetsGeometry padding;
+
+  /// Whether the step indicator is shown between the leading and trailing
+  /// widgets.
+  final bool showPageIndicator;
 
   /// Builder that returns a semantic label for the step indicator.
   ///
@@ -75,7 +80,11 @@ class WizardBar extends StatefulWidget {
 
 class _WizardBarState extends State<WizardBar> {
   Widget? _buildPageIndicator(int? currentStep, int? totalSteps) {
-    if (currentStep == null || totalSteps == null) return null;
+    if (!widget.showPageIndicator ||
+        currentStep == null ||
+        totalSteps == null) {
+      return null;
+    }
 
     final indicator = YaruPageIndicator.builder(
       page: currentStep,

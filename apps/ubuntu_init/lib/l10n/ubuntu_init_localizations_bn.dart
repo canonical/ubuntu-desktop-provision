@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsBn extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Welcome';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Welcome to $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'WHAT\'S NEW?';
-
-  @override
-  String get welcomeStartTitle => 'A streamlined start';
-
-  @override
-  String get welcomeStartSubtitle => '';
-
-  @override
-  String get welcomeStoreTitle => 'New look App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'It\'s never been easier to find your favourite software.';
-
-  @override
-  String get welcomeSecurityTitle => 'Enhanced security';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'New options for hardware-backed or ZFS encryption.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">View changelog</a>';
   }
 
   @override

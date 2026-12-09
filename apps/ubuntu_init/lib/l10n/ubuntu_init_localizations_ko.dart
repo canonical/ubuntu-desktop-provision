@@ -9,37 +9,8 @@ class UbuntuInitLocalizationsKo extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get welcomePageTitle => '환영합니다';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro에 오신 것을 환영합니다';
-  }
-
-  @override
-  String get welcomeWhatsNew => '변경 사항';
-
-  @override
-  String get welcomeStartTitle => '간소화된 설치';
-
-  @override
-  String get welcomeStartSubtitle => '더욱 깔끔한 설치 경험을 제공합니다.';
-
-  @override
-  String get welcomeStoreTitle => '새단장한 앱 스토어';
-
-  @override
-  String get welcomeStoreSubtitle => '좋아하는 소프트웨어를 찾기가 더욱 쉬워졌습니다.';
-
-  @override
-  String get welcomeSecurityTitle => '향상된 보안';
-
-  @override
-  String get welcomeSecuritySubtitle => '하드웨어 / ZFS 암호화에 대한 새로운 옵션을 제공합니다.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">변경 기록 확인</a>';
   }
 
   @override

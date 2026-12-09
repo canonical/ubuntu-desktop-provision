@@ -123,7 +123,7 @@ class WelcomeWizard extends ConsumerStatefulWidget {
   final FutureOr<void> Function()? _onDone;
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _WelcomeWizardState();
+  ConsumerState<WelcomeWizard> createState() => _WelcomeWizardState();
 }
 
 class _WelcomeWizardState extends ConsumerState<WelcomeWizard>
@@ -153,8 +153,18 @@ class _WelcomeWizardState extends ConsumerState<WelcomeWizard>
   Widget build(BuildContext context) {
     final routes = <String, WizardRoute>{
       for (final step in WelcomeStep.values)
-        if (ref.read(initModelProvider).hasRoute(step.route))
-          step.route: step.toRoute(context, ref),
+        step.route: step.toRoute(
+          context,
+          ref,
+          onNext: step == WelcomeStep.values.last
+              ? (_) async {
+                  final window = YaruWindow.of(context);
+                  await widget._onDone?.call();
+                  await window.close();
+                  return null;
+                }
+              : null,
+        ),
     };
 
     return WizardBuilder(
@@ -169,23 +179,6 @@ class _WelcomeWizardState extends ConsumerState<WelcomeWizard>
           },
         ),
         ...routes,
-        // TODO: Replace with 'done' page
-        // Currently the following entry explicitly overrides the telemetry page
-        // entry from `routes` and makes it behave as the final page.
-        WelcomeStep.welcome.route: WizardRoute(
-          builder: (_) => const WelcomePage(),
-          userData: WizardRouteData(
-            step: routes.length - 1,
-            hasNext: false,
-          ),
-          onLoad: (_) => const WelcomePage().load(context, ref),
-          onNext: (_) async {
-            final window = YaruWindow.of(context);
-            await widget._onDone?.call();
-            await window.close();
-            return null;
-          },
-        ),
         InitStep.error.route: WizardRoute(
           builder: (_) => const ErrorPage(),
           userData: const WizardRouteData(
@@ -200,9 +193,9 @@ class _WelcomeWizardState extends ConsumerState<WelcomeWizard>
         ),
       },
       userData: WizardData(totalSteps: routes.length),
-      predicate: (route) => route == _initialPageName
-          ? true
-          : ref.read(initModelProvider).hasRoute(route),
+      predicate: (route) =>
+          route == _initialPageName ||
+          WelcomeStep.values.any((step) => step.route == route),
     );
   }
 }

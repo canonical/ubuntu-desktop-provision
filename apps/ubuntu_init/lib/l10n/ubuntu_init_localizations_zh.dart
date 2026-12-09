@@ -9,37 +9,8 @@ class UbuntuInitLocalizationsZh extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get welcomePageTitle => '欢迎';
-
-  @override
   String welcomePageHeader(String distro) {
     return '欢迎使用 $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => '有什么新功能？';
-
-  @override
-  String get welcomeStartTitle => '顺畅起步';
-
-  @override
-  String get welcomeStartSubtitle => '支持更简洁的安装体验。';
-
-  @override
-  String get welcomeStoreTitle => '应用商店新外观';
-
-  @override
-  String get welcomeStoreSubtitle => '找到您喜欢的软件从未如此简单。';
-
-  @override
-  String get welcomeSecurityTitle => '增强安全';
-
-  @override
-  String get welcomeSecuritySubtitle => '新的硬件支持加密或 ZFS 加密选项。';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">查看更新日志</a>';
   }
 
   @override
@@ -166,37 +137,8 @@ class UbuntuInitLocalizationsZhTw extends UbuntuInitLocalizationsZh {
   UbuntuInitLocalizationsZhTw() : super('zh_TW');
 
   @override
-  String get welcomePageTitle => '歡迎';
-
-  @override
   String welcomePageHeader(String distro) {
     return '歡迎使用 $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => '有什麼新玩意兒？';
-
-  @override
-  String get welcomeStartTitle => '流暢的開局';
-
-  @override
-  String get welcomeStartSubtitle => '提供更加簡潔的安裝體驗。';
-
-  @override
-  String get welcomeStoreTitle => '全新外觀的 App Store';
-
-  @override
-  String get welcomeStoreSubtitle => '尋找您喜愛的軟體從未如此簡單。';
-
-  @override
-  String get welcomeSecurityTitle => '增強安全性';
-
-  @override
-  String get welcomeSecuritySubtitle => '提供硬體支援磁碟加密或 ZFS 加密的選項。';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">檢視變更日誌</a>';
   }
 
   @override

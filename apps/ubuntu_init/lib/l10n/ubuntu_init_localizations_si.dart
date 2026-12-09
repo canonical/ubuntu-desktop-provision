@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsSi extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsSi([String locale = 'si']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'ආයුබෝවන්';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro වෙත පිළිගනිමු';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'අළුත් දෑ';
-
-  @override
-  String get welcomeStartTitle => 'A streamlined start';
-
-  @override
-  String get welcomeStartSubtitle => 'Supporting a cleaner setup experience.';
-
-  @override
-  String get welcomeStoreTitle => 'New look App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'It\'s never been easier to find your favourite software.';
-
-  @override
-  String get welcomeSecurityTitle => 'Enhanced security';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'New options for hardware-backed or ZFS encryption.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\"> වෙනස්කම් සටහන බලන්න </a>';
   }
 
   @override

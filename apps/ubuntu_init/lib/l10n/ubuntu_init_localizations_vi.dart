@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsVi extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Chào mừng';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Chào mừng tới $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'CÓ GÌ MỚI?';
-
-  @override
-  String get welcomeStartTitle => 'A streamlined start';
-
-  @override
-  String get welcomeStartSubtitle => 'Hỗ trợ trải nghiệm cài đặt gọn gàng hơn.';
-
-  @override
-  String get welcomeStoreTitle => 'App Store với diện mạo mới';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Tìm kiếm phần mềm yêu thích của bạn chưa bao giờ dễ dàng hơn.';
-
-  @override
-  String get welcomeSecurityTitle => 'Bảo mật được tăng cường';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Các tùy chọn mới cho mã hóa bằng phần cứng hoặc ZTS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Xem nhật ký thay đổi</a>';
   }
 
   @override

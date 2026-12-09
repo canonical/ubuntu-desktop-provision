@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsNb extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsNb([String locale = 'nb']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Velkommen';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Velkommen til $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'Hva er nytt?';
-
-  @override
-  String get welcomeStartTitle => 'En strømlinjeformet start';
-
-  @override
-  String get welcomeStartSubtitle => 'Tilbyr renere oppsettsflyt.';
-
-  @override
-  String get welcomeStoreTitle => 'Programbutikk med nytt utseende';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Det har aldri vært enklere å finne dine favorittprogrammer.';
-
-  @override
-  String get welcomeSecurityTitle => 'Økt sikkerhet';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nye alternativer for maskinvarebasert- eller ZFS-kryptering.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Vis endringslogg</a>';
   }
 
   @override

@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsPl extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Witamy';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Witaj w $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'CO NOWEGO?';
-
-  @override
-  String get welcomeStartTitle => 'Usprawniony początek';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Obsługiwanie przejrzystszej konfiguracji.';
-
-  @override
-  String get welcomeStoreTitle => 'Nowy wygląd Centrum oprogramowania';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Znalezienie ulubionego oprogramowania nigdy nie było łatwiejsze.';
-
-  @override
-  String get welcomeSecurityTitle => 'Zwiększone bezpieczeństwo';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nowe opcje szyfrowania sprzętowego lub ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Zobacz listę zmian</a>';
   }
 
   @override

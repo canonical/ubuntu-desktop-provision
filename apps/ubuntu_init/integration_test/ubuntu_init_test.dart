@@ -24,6 +24,7 @@ void main() {
 
     await tester.runApp(() => runInitApp([]));
 
+    await tester.testWelcomePage();
     await tester.testLocalePage(language: 'Deutsch');
     await expectLocale('de_DE.UTF-8');
 
@@ -61,7 +62,7 @@ void main() {
 
     await tester.runApp(() => runInitApp(['--welcome']));
 
-    await tester.testWelcomeInitPage();
+    await tester.testWelcomeExistingUserPage();
     await expectLater(windowClosed, completes);
   });
 }

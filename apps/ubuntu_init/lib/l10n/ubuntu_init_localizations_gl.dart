@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsGl extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsGl([String locale = 'gl']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Benvido';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Benvido a $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'QUE HAI DE NOVO?';
-
-  @override
-  String get welcomeStartTitle => 'Un comezo simplificado';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Apoiando unha experiencia de configuración máis limpa.';
-
-  @override
-  String get welcomeStoreTitle => 'Ollada á nova App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Nunca foi tan doado atopar o teu programa favorito.';
-
-  @override
-  String get welcomeSecurityTitle => 'Seguranza mellorada';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Novas opcións para o cifrado con respaldo de hardware ou ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Ver rexistro de cambios</a>';
   }
 
   @override

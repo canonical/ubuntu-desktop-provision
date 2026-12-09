@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsCa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Us donem la benvinguda';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Us donem la benvinguda a $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'NOVETATS';
-
-  @override
-  String get welcomeStartTitle => 'Un inici àgil';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Afavoreix una experiència d’instal·lació més senzilla.';
-
-  @override
-  String get welcomeStoreTitle => 'Botiga d’aplicacions amb un aspecte nou';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Mai no ha estat més fàcil trobar el vostre programari preferit.';
-
-  @override
-  String get welcomeSecurityTitle => 'Seguretat millorada';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Opcions noves per al xifrat per maquinari o mitjançant el ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Vegeu el registre de canvis</a>';
   }
 
   @override

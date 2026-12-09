@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsSk extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsSk([String locale = 'sk']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Vitajte';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Vitajte v $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ČO JE NOVÉ?';
-
-  @override
-  String get welcomeStartTitle => 'Zjednodušený štart';
-
-  @override
-  String get welcomeStartSubtitle => 'Podpora čistejšieho procesu nastavenia.';
-
-  @override
-  String get welcomeStoreTitle => 'Obchod s aplikáciami v novom vzhľade';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Nikdy nebolo jednoduchšie nájsť váš obľúbený softvér.';
-
-  @override
-  String get welcomeSecurityTitle => 'Vylepšené zabezpečenie';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nové možnosti šifrovania s hardvérovou podporou alebo ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Zobraziť zoznam zmien</a>';
   }
 
   @override

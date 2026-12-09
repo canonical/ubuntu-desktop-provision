@@ -1,9 +1,4 @@
 {
-    "welcomePageTitle": "Καλώς ορίσατε",
-    "welcomeWhatsNew": "ΤΙ ΝΕΟ ΥΠΑΡΧΕΙ;",
-    "welcomeStartSubtitle": "Υποστηρίζοντας μια πιο καθαρή εμπειρία εγκατάστασης.",
-    "welcomeStoreSubtitle": "Ποτέ δεν ήταν ευκολότερο να βρείτε το αγαπημένο σας λογισμικό.",
-    "welcomeSecurityTitle": "Ενισχυμένη ασφάλεια",
     "telemetryLabelOff": "Όχι, να μη γίνει κοινοποίηση δεδομένων συστήματος",
     "telemetryLegalLabel": "Νομική σημείωση",
     "privacyPageTitle": "Υπηρεσίες τοποθεσίας",
@@ -17,23 +12,12 @@
     "ubuntuProSucessAttachDescription": "Μπορείτε να κάνετε διαχείριση της Pro υπηρεσίας στην εφαρμογή «Λογισμικό και Ενημερώσεις».",
     "telemetryReportLabel": "Εμφάνιση της πρώτης αναφοράς",
     "telemetryLabelOn": "Ναι, κοινοποίηση δεδομένων συστήματος στην ομάδα του {distro}",
-    "welcomeStoreTitle": "Νέα εμφάνιση για το Κέντρο εφαρμογών",
     "welcomePageHeader": "Καλώς ορίσατε στο {distro}",
     "ubuntuProSubscriptionFreeForPersonalUse": "Πάντα δωρεάν για προσωπική χρήση. Δοκιμαστική περίοδος 30 ημερών για επιχειρήσεις. <a href=\"https://{url}\">Μάθετε περισσότερα</a>",
-    "welcomeChangelogLabel": "<a href=\"{url}\">Προβολή αρχείου αλλαγών</a>",
-    "@welcomeChangelogLabel": {
-        "placeholders": {
-            "url": {
-                "type": "String"
-            }
-        }
-    },
     "successIconSemanticLabel": "Επιτυχία",
     "closeIconSemanticLabel": "Κλείσιμο",
     "maximizeIconSemanticLabel": "Μεγιστοποίηση",
     "minimizeIconSemanticLabel": "Ελαχιστοποίηση",
-    "welcomeStartTitle": "Μια απλοποιημένη εκκίνηση",
-    "welcomeSecuritySubtitle": "Νέες επιλογές για κρυπτογράφηση μέσω υλικού (hardware-backed) ή ZFS.",
     "telemetryPageTitle": "Τηλεμετρία",
     "telemetryHeader": "Βοηθήστε στη βελτίωση του {distro}",
     "@telemetryHeader": {

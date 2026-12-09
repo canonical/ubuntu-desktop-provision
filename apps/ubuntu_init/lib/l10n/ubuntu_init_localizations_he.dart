@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsHe extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'ברוך בואך';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'ברוך בואך אל $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'מה חדש?';
-
-  @override
-  String get welcomeStartTitle => 'התחלה חלקה';
-
-  @override
-  String get welcomeStartSubtitle => 'תמיכה בחוויית הקמה פשוטה יותר.';
-
-  @override
-  String get welcomeStoreTitle => 'חנות יישומים במראה חדש';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'מעולם לא היה קל יותר למצוא את התוכנות האהובות.';
-
-  @override
-  String get welcomeSecurityTitle => 'אבטחה משופרת';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'אפשרויות חדשות להצפנת ZFS בגיבוי חומרה.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">הצגת יומן השינויים</a>';
   }
 
   @override

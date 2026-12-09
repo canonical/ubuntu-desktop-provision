@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsLt extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsLt([String locale = 'lt']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Sveiki!';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Išbandykite ar įdiekite $distro sistemą';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'Kas naujo?';
-
-  @override
-  String get welcomeStartTitle => 'Modernizuotas paleidimas';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Tvarkingesnio sąrankos patyrimo palaikymas.';
-
-  @override
-  String get welcomeStoreTitle => 'New look App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Mėgstamos programinės įrangos paieška dar niekada nebuvo tokia lengva.';
-
-  @override
-  String get welcomeSecurityTitle => 'Sustiprintas saugumas';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'New options for hardware-backed or ZFS encryption.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Rodyti keitinių žurnalą</a>';
   }
 
   @override

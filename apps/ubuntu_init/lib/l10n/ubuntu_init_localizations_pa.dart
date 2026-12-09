@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsPa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsPa([String locale = 'pa']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'ਜੀ ਆਇਆਂ ਨੂੰ';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro ਵਲੋਂ ਜੀ ਆਇਆਂ ਨੂੰ';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ਨਵਾਂ ਕੀ ਹੈ?';
-
-  @override
-  String get welcomeStartTitle => 'A streamlined start';
-
-  @override
-  String get welcomeStartSubtitle => 'Supporting a cleaner setup experience.';
-
-  @override
-  String get welcomeStoreTitle => 'ਐਪ ਸਟੋਰ ਦੀ ਨਵੀਂ ਦਿੱਖ';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'It\'s never been easier to find your favourite software.';
-
-  @override
-  String get welcomeSecurityTitle => 'ਵਧਾਈ ਗਈ ਸੁਰੱਖਿਆ';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'New options for hardware-backed or ZFS encryption.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">View changelog</a>';
   }
 
   @override

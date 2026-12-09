@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsGa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Fáilte';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Fáilte go dtí $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'CAD ATÁ NUA?';
-
-  @override
-  String get welcomeStartTitle => 'Tús sruthlínithe';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Ag tacú le heispéireas socraithe níos glaine.';
-
-  @override
-  String get welcomeStoreTitle => 'App Store cuma nua';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Ní raibh sé riamh níos éasca teacht ar na bogearraí is fearr leat.';
-
-  @override
-  String get welcomeSecurityTitle => 'Slándála feabhsaithe';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Roghanna nua le haghaidh criptithe crua-earraí nó ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Féach ar loga athruithe</a>';
   }
 
   @override

@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsId extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Selamat Datang';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Selamat datang di $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'APA YANG BARU?';
-
-  @override
-  String get welcomeStartTitle => 'Awal yang dirampingkan';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Mendukung pengalaman penyiapan yang lebih bersih.';
-
-  @override
-  String get welcomeStoreTitle => 'Tampilan baru App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Tidak pernah lebih mudah untuk menemukan perangkat lunak favorit Anda.';
-
-  @override
-  String get welcomeSecurityTitle => 'Keamanan yang ditingkatkan';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Opsi baru untuk enkripsi ZFS atau yang didukung perangkat keras.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Lihat changelog</a>';
   }
 
   @override

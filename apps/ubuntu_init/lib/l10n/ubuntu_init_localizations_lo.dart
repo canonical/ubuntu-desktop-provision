@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsLo extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsLo([String locale = 'lo']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'ຍິນດີຕ້ອນຮັບ';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'ຍິນດີຕ້ອນຮັບສູ່ $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ມີຫຍັງໃໝ່?';
-
-  @override
-  String get welcomeStartTitle => 'ການເລີ່ມຕົ້ນທີ່ລຽບງ່າຍ';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'ສະໜັບສະໜູນປະສົບການການຕິດຕັ້ງທີ່ສະອາດຕາກວ່າເກົ່າ.';
-
-  @override
-  String get welcomeStoreTitle => 'ຮູບໂສມໃໝ່ຂອງຮ້ານຄ້າແອັບ';
-
-  @override
-  String get welcomeStoreSubtitle => 'ຄົ້ນຫາຊອບແວທີ່ທ່ານມັກໄດ້ງ່າຍກວ່າທີ່ເຄີຍ.';
-
-  @override
-  String get welcomeSecurityTitle => 'ຍົກລະດັບຄວາມປອດໄພ';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'ຕົວເລືອກໃໝ່ສຳລັບການເຂົ້າລະຫັດທີ່ຮອງຮັບດ້ວຍຮາດແວ ຫຼື ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">ເບິ່ງບັນທຶກການປ່ຽນແປງ</a>';
   }
 
   @override

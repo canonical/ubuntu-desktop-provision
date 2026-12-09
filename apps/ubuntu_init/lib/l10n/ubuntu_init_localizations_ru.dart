@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsRu extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Добро пожаловать';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Добро пожаловать в $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ЧТО НОВОГО?';
-
-  @override
-  String get welcomeStartTitle => 'Оптимизированный запуск';
-
-  @override
-  String get welcomeStartSubtitle => 'Поддержка более чистой настройки.';
-
-  @override
-  String get welcomeStoreTitle => 'Новый внешний вид центра приложений';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Поиск любимого программного обеспечения ещё никогда не был таким простым.';
-
-  @override
-  String get welcomeSecurityTitle => 'Повышенная безопасность';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Новые параметры для аппаратного или ZFS шифрования.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Посмотреть список изменений</a>';
   }
 
   @override

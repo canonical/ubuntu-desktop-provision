@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsCs extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Vítejte';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Vítejte v $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'CO JE NOVÉHO?';
-
-  @override
-  String get welcomeStartTitle => 'Zjednodušený začátek';
-
-  @override
-  String get welcomeStartSubtitle => 'Podporuje srozumitelnější nastavování.';
-
-  @override
-  String get welcomeStoreTitle => 'Nový vzhled katalogu aplikací';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Najít vámi oblíbený software nikdy nebylo snazší.';
-
-  @override
-  String get welcomeSecurityTitle => 'Vylepšené zabezpečení';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nové možnosti šifrování – klíčem uloženým v hardware, dále také nově pro ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Zobrazit seznam změn</a>';
   }
 
   @override

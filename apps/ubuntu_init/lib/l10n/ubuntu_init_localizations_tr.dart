@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsTr extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Hoş Geldiniz';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro dağıtımına hoş geldiniz';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'NELER YENİ?';
-
-  @override
-  String get welcomeStartTitle => 'Modern bir başlangıç';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Daha temiz bir kurulum deneyimini destekler.';
-
-  @override
-  String get welcomeStoreTitle => 'Yeni görünüm Uygulama Mağazası';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Gözde yazılımınızı bulmak hiç bu kadar kolay olmamıştı.';
-
-  @override
-  String get welcomeSecurityTitle => 'Arttırılmış güvenlik';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Donanım destekli ya da ZFS şifrelemesi için yeni seçenekler.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Değişiklik günlüğünü görüntüle</a>';
   }
 
   @override

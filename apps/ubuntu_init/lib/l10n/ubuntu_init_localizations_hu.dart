@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsHu extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Üdvözöljük';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Üdvözli a(z) $distro!';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ÚJDONSÁGOK';
-
-  @override
-  String get welcomeStartTitle => 'Egyszerűsített indítás';
-
-  @override
-  String get welcomeStartSubtitle => 'Tisztább beállítási élmény támogatása.';
-
-  @override
-  String get welcomeStoreTitle => 'Új megjelenésű alkalmazásbolt';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Soha sem volt még ilyen egyszerű megtalálni a kedvenc szoftverét.';
-
-  @override
-  String get welcomeSecurityTitle => 'Fokozott biztonság';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Új lehetőségek a hardveresen támogatott vagy ZFS titkosításhoz.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Változásnapló megtekintése</a>';
   }
 
   @override

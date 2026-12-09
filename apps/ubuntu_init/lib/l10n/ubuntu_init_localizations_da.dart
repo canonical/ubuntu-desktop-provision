@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsDa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsDa([String locale = 'da']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Velkommen';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Velkommen til $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'NYHEDER';
-
-  @override
-  String get welcomeStartTitle => 'En strømlinet start';
-
-  @override
-  String get welcomeStartSubtitle => 'Velorganiseret opsætning.';
-
-  @override
-  String get welcomeStoreTitle => 'Appbutik med nyt udseende';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Det har aldrig været nemmere at finde din yndlingssoftware.';
-
-  @override
-  String get welcomeSecurityTitle => 'Forbedret sikkerhed';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nye indstillinger for hardwareunderstøttet eller ZFS-kryptering.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Vis ændringslog</a>';
   }
 
   @override

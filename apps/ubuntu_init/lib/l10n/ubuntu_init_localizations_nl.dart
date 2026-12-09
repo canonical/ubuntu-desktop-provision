@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsNl extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Welkom';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Welkom bij $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'WAT IS ER NIEUW?';
-
-  @override
-  String get welcomeStartTitle => 'Een optimale start';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Ondersteuning voor een schonere inrichting.';
-
-  @override
-  String get welcomeStoreTitle => 'Nieuw uiterlijk voor de App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Het was nog nooit zo eenvoudig om uw favoriete software te vinden.';
-
-  @override
-  String get welcomeSecurityTitle => 'Verbeterde beveiliging';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nieuwe opties voor hardwarematige of ZFS-codering.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Wijzigingen bekijken</a>';
   }
 
   @override

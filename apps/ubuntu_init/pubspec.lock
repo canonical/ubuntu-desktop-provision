@@ -377,7 +377,7 @@ packages:
     source: hosted
     version: "0.13.1"
   flutter_svg:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: flutter_svg
       sha256: "1ded017b39c8e15c8948ea855070a5ff8ff8b3d5e83f3446e02d6bb12add7ad9"
@@ -650,6 +650,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0+1"
+  lottie:
+    dependency: "direct main"
+    description:
+      name: lottie
+      sha256: "3ce005da56c2ce38b97d2fe8ca812627d12aae3d13bb611f735c4a506cdf46b9"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.8.2"
   markdown:
     dependency: transitive
     description:
@@ -1458,5 +1466,5 @@ packages:
     source: hosted
     version: "0.0.4"
 sdks:
-  dart: ">=3.12.0 <4.0.0"
+  dart: ">=3.13.0 <4.0.0"
   flutter: ">=3.47.0"

@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsUg extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsUg([String locale = 'ug']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'خۇش كەلدىڭىز';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro غا خۇش كەلدىڭىز';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'قانداق يېڭىلىق بار؟';
-
-  @override
-  String get welcomeStartTitle => 'راۋان باشلىنىش';
-
-  @override
-  String get welcomeStartSubtitle => 'تېخىمۇ ئاددىي ئورنىتىش تەسىراتى.';
-
-  @override
-  String get welcomeStoreTitle => 'يېڭى ئۇسلۇبتىكى ئەپ دۇكىنى';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'سىز ياقتۇرىدىغان يۇمشاق دېتالنى ئىزدەش ئەزەلدىن بۇنداق ئاسان بولۇپ باقمىغان.';
-
-  @override
-  String get welcomeSecurityTitle => 'كۈچەيتىلگەن بىخەتەرلىك';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'قاتتىق ئاساسىدىكى شىفىرلاش يېڭى تاللانمىسى ياكى ZFS شىفىرلاش.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">ئۆزگىرىش خاتىرىسىنى كۆرسەت</a>';
   }
 
   @override

@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsEl extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Καλώς ορίσατε';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Καλώς ορίσατε στο $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ΤΙ ΝΕΟ ΥΠΑΡΧΕΙ;';
-
-  @override
-  String get welcomeStartTitle => 'Μια απλοποιημένη εκκίνηση';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Υποστηρίζοντας μια πιο καθαρή εμπειρία εγκατάστασης.';
-
-  @override
-  String get welcomeStoreTitle => 'Νέα εμφάνιση για το Κέντρο εφαρμογών';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Ποτέ δεν ήταν ευκολότερο να βρείτε το αγαπημένο σας λογισμικό.';
-
-  @override
-  String get welcomeSecurityTitle => 'Ενισχυμένη ασφάλεια';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Νέες επιλογές για κρυπτογράφηση μέσω υλικού (hardware-backed) ή ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Προβολή αρχείου αλλαγών</a>';
   }
 
   @override

@@ -12,7 +12,7 @@ TelemetryModel buildTelemetryModel({
   Stream<String>? collect,
 }) {
   final model = MockTelemetryModel();
-  when(model.enabled).thenReturn(enabled ?? true);
+  when(model.enabled).thenReturn(enabled ?? false);
   when(model.init()).thenAnswer((_) async => true);
   when(model.collect()).thenAnswer((_) => collect ?? Stream.value(''));
   return model;

@@ -18,11 +18,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.4.3
-  flutter_svg: ^2.0.10
   form_field_validator: ^1.1.0
   gsettings: ^0.2.8
   handy_window: ^0.4.0
   intl: ^0.20.2
+  lottie: ^3.8.2
   meta: ^1.11.0
   path: ^1.8.3
   provd_client: ^0.1.0

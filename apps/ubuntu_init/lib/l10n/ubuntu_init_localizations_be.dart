@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsBe extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsBe([String locale = 'be']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Вітаем';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Вітаем у $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ШТО НОВАГА?';
-
-  @override
-  String get welcomeStartTitle => 'Спрошчаны пачатак';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Падтрымка працэсу спрошчанага наладжвання.';
-
-  @override
-  String get welcomeStoreTitle => 'Новы выгляд App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Ніколі не было так проста знайсці ваша ўлюблёнае праграмнае забеспячэнне.';
-
-  @override
-  String get welcomeSecurityTitle => 'Павышэнне бяспекі';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Новыя параметры для апаратнага забеспячэння або шыфравання ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Паглядзець журнал змен</a>';
   }
 
   @override

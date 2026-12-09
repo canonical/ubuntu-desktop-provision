@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsSr extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsSr([String locale = 'sr']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Добродошли';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Добродошли у $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ШТА ЈЕ НОВО?';
-
-  @override
-  String get welcomeStartTitle => 'Поједностављен почетак';
-
-  @override
-  String get welcomeStartSubtitle => 'Подршка за чистије искуство подешавања.';
-
-  @override
-  String get welcomeStoreTitle => 'Нова изглед Продавнице Апликација';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Никада није било лакше пронаћи ваш омиљени софтвер.';
-
-  @override
-  String get welcomeSecurityTitle => 'Побољшана безбедност';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Нове опције за хардверски подржану или ZFS енкрипцију.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Погледајте дневник промена</a>';
   }
 
   @override

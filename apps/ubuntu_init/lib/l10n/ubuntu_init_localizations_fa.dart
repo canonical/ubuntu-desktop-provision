@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsFa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'خوش آمدید';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'به $distro‌ خوش آمدید';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'چیزهای جدید؟';
-
-  @override
-  String get welcomeStartTitle => 'شروعی روان‌تر';
-
-  @override
-  String get welcomeStartSubtitle => 'پشتیبانی از یک تجربهٔ برپایی تمیزتر.';
-
-  @override
-  String get welcomeStoreTitle => 'فروشگاه کاره با ظاهر جدید';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'یافتن نرم‌افزارهای دلخواهتان هرگز بدین سادگی نبوده.';
-
-  @override
-  String get welcomeSecurityTitle => 'امنیت بهبود یافته';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'گزینه‌هایی جدید برای رمزنگاری ZFS یا با پشتیبانی از سخت‌افزار.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">دیدن گزارش دگرگونی</a>';
   }
 
   @override

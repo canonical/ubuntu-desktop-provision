@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsKn extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsKn([String locale = 'kn']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'ಸ್ವಾಗತ';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro ಗೆ ಸುಸ್ವಾಗತ';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ಹೊಸದೇನಿದೆ?';
-
-  @override
-  String get welcomeStartTitle => 'ಸುವ್ಯವಸ್ಥಿತ ಆರಂಭ';
-
-  @override
-  String get welcomeStartSubtitle => 'ಕ್ಲೀನರ್ ಸೆಟಪ್ ಅನುಭವವನ್ನು ಬೆಂಬಲಿಸುವುದು.';
-
-  @override
-  String get welcomeStoreTitle => 'ಹೊಸ ನೋಟ ಆಪ್ ಸ್ಟೋರ್';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'ನಿಮ್ಮ ಮೆಚ್ಚಿನ ಸಾಫ್ಟ್‌ವೇರ್ ಅನ್ನು ಕಂಡುಹಿಡಿಯುವುದು ಎಂದಿಗೂ ಸುಲಭವಲ್ಲ.';
-
-  @override
-  String get welcomeSecurityTitle => 'ಸುಧಾರಿತ ಭದ್ರತೆ';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'ಹಾರ್ಡ್‌ವೇರ್-ಬೆಂಬಲಿತ ಅಥವಾ ZFS ಎನ್‌ಕ್ರಿಪ್ಶನ್‌ಗಾಗಿ ಹೊಸ ಆಯ್ಕೆಗಳು.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">ಚೇಂಜ್ಲಾಗ್ ವೀಕ್ಷಿಸಿ</a>';
   }
 
   @override

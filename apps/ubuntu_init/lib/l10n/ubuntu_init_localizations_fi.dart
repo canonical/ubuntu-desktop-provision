@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsFi extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Tervetuloa';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Tervetuloa, tämä on $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'MITÄ UUTTA?';
-
-  @override
-  String get welcomeStartTitle => 'Suoraviivaistettu aloitus';
-
-  @override
-  String get welcomeStartSubtitle => 'Aiempaa siistimpi asennuskokemus.';
-
-  @override
-  String get welcomeStoreTitle => 'Sovelluskeskuksen uusi ulkoasu';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Suosikkisovellusten löytäminen ei ole koskaan ollut yhtä helppoa.';
-
-  @override
-  String get welcomeSecurityTitle => 'Kohennettu tietoturva';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Uusia asetuksia laitteistopohjaiselle salaukselle ja ZFS-salaukselle.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Näytä muutosloki</a>';
   }
 
   @override

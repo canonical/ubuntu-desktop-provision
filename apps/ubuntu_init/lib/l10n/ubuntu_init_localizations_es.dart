@@ -9,41 +9,8 @@ class UbuntuInitLocalizationsEs extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Le damos la bienvenida';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Le damos la bienvenida a $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => '¿QUÉ HAY DE NUEVO?';
-
-  @override
-  String get welcomeStartTitle => 'Un comienzo simplificado';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'A favor de una experiencia de puesta en marcha más prolija.';
-
-  @override
-  String get welcomeStoreTitle =>
-      'Un nuevo aspecto para la Tienda de Aplicaciones';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Nunca ha sido tan fácil encontrar sus programas favoritos.';
-
-  @override
-  String get welcomeSecurityTitle => 'Mayor seguridad';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nuevas opciones de cifrado por hardware o ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Ver registro de cambios</a>';
   }
 
   @override

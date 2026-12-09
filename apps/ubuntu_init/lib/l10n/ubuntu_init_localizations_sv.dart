@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsSv extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Välkommen';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Välkommen till $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'VAD ÄR NYTT?';
-
-  @override
-  String get welcomeStartTitle => 'En smidig start';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Stöd för en renare installationsupplevelse.';
-
-  @override
-  String get welcomeStoreTitle => 'Nytt utseende för App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Det har aldrig varit lättare att hitta din favoritprogramvara.';
-
-  @override
-  String get welcomeSecurityTitle => 'Utökad säkerhet';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Nya alternativ för hårdvarustödd kryptering eller ZFS-kryptering.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Visa ändringslogg</a>';
   }
 
   @override

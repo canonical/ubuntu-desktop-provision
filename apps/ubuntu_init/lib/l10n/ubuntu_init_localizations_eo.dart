@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsEo extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsEo([String locale = 'eo']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Bonvenon';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Bonvenon al $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'KIO NOVAS?';
-
-  @override
-  String get welcomeStartTitle => 'Glatigita komenco';
-
-  @override
-  String get welcomeStartSubtitle => 'Pli simpla komenca agordado.';
-
-  @override
-  String get welcomeStoreTitle => 'Novaspekta Apovendejo';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'La plej facila kielo trovi viajn preferatajn programojn.';
-
-  @override
-  String get welcomeSecurityTitle => 'Plifortikigita sekureco';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Novaj opcioj pri aparato-baza aŭ ZFS-baza ĉifrado.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Vidi protokolon de ŝanĝoj</a>';
   }
 
   @override

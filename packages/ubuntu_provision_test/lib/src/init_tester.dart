@@ -1,20 +1,42 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ubuntu_init/pages/welcome/widgets/welcome_placeholders.dart';
 import 'package:ubuntu_init/ubuntu_init.dart';
 import 'package:ubuntu_provision_test/src/wizard_tester.dart';
 import 'package:ubuntu_test/ubuntu_test.dart';
 import 'package:yaru_test/yaru_test.dart';
 
 extension UbuntuInitPageTester on WidgetTester {
-  Future<void> testWelcomeInitPage({
+  Future<void> testWelcomePage({
     String? screenshot,
     bool shouldNavigate = true,
   }) async {
     await pumpUntilPage(WelcomePage);
 
-    final context = element(find.byType(WelcomePage));
-    final l10n = UbuntuInitLocalizations.of(context);
+    expect(find.text(kWelcomeStart), findsOneWidget);
 
-    expect(find.titleBar(l10n.welcomePageTitle), findsOneWidget);
+    if (screenshot != null) {
+      await takeScreenshot(screenshot);
+    }
+
+    if (shouldNavigate) {
+      await tap(find.text(kWelcomeStart));
+      await pumpAndSettle();
+    }
+  }
+
+  Future<void> testWelcomeExistingUserPage({
+    String? screenshot,
+    bool shouldNavigate = true,
+  }) async {
+    await pumpUntilPage(WelcomePage);
+
+    expect(
+      find.text(kWelcomeExistingUserSubtitlePlaceholder),
+      findsOneWidget,
+    );
+    expect(find.text(kWelcomePartAccount), findsNothing);
+    expect(find.text(kWelcomeStart), findsNothing);
+    expect(find.doneLabel, findsOneWidget);
 
     if (screenshot != null) {
       await takeScreenshot(screenshot);

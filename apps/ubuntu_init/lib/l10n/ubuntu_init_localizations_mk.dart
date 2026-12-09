@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsMk extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsMk([String locale = 'mk']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Добредојдовте';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Добредојдовте во $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'ШТО Е НОВО?';
-
-  @override
-  String get welcomeStartTitle => 'Поедноставен почеток';
-
-  @override
-  String get welcomeStartSubtitle => 'Попрегледно поставување.';
-
-  @override
-  String get welcomeStoreTitle => 'Продавница за апликации со нов изглед';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Никогаш не било полесно да го најдете омилениот софтвер.';
-
-  @override
-  String get welcomeSecurityTitle => 'Подобрена безбедност';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Нови опции за хардверско или ZFS шифрирање.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Види список на промени</a>';
   }
 
   @override

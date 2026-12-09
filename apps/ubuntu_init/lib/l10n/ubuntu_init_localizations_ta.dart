@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsTa extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsTa([String locale = 'ta']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'வரவேற்கிறோம்';
-
-  @override
   String welcomePageHeader(String distro) {
     return '$distro க்கு வருக';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'புதியது என்ன?';
-
-  @override
-  String get welcomeStartTitle => 'ஒரு நெறிப்படுத்தப்பட்ட தொடக்க';
-
-  @override
-  String get welcomeStartSubtitle => 'தூய்மையான அமைப்பு அனுபவத்தை ஆதரிக்கிறது.';
-
-  @override
-  String get welcomeStoreTitle => 'புதிய தோற்ற ஆப் கடை';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'உங்களுக்கு பிடித்த மென்பொருளை கண்டுபிடிப்பது ஒருபோதும் எளிதாக இல்லை.';
-
-  @override
-  String get welcomeSecurityTitle => 'மேம்பட்ட பாதுகாப்பு';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'வன்பொருள் உதவி அல்லது ZFS குறியாக்கத்திற்கான புதிய விருப்பங்கள்.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href = \"$url\"> சேஞ்ச்லாக் காண்க </a>';
   }
 
   @override

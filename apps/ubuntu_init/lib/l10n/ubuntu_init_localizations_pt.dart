@@ -9,40 +9,8 @@ class UbuntuInitLocalizationsPt extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Bem-vindo';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Bem-vindo ao $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'O QUE É NOVO?';
-
-  @override
-  String get welcomeStartTitle => 'Um início simplificado';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Apoiando uma experiência de configuração mais limpa.';
-
-  @override
-  String get welcomeStoreTitle => 'Novo visual da App Store';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Nunca foi tão fácil encontrar o seu software favorito.';
-
-  @override
-  String get welcomeSecurityTitle => 'Segurança melhorada';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Novas opções para a criptografia baseada em hardware ou ZFS.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Visualizar registo de alteração</a>';
   }
 
   @override
@@ -173,40 +141,8 @@ class UbuntuInitLocalizationsPtBr extends UbuntuInitLocalizationsPt {
   UbuntuInitLocalizationsPtBr() : super('pt_BR');
 
   @override
-  String get welcomePageTitle => 'Bem-vindo';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Boas-vindas ao $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'O QUE É NOVIDADE?';
-
-  @override
-  String get welcomeStartTitle => 'Um começo simplificado';
-
-  @override
-  String get welcomeStartSubtitle =>
-      'Suportando uma experiência de instalação mais limpa.';
-
-  @override
-  String get welcomeStoreTitle => 'Novo visual da Loja de Aplicativos';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Nunca foi tão fácil encontrar o seu software favorito.';
-
-  @override
-  String get welcomeSecurityTitle => 'Segurança aprimorada';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Novas opções para criptografia ZFS ou com suporte de hardware.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Exibir log de alterações</a>';
   }
 
   @override

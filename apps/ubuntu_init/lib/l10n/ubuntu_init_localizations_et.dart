@@ -9,39 +9,8 @@ class UbuntuInitLocalizationsEt extends UbuntuInitLocalizations {
   UbuntuInitLocalizationsEt([String locale = 'et']) : super(locale);
 
   @override
-  String get welcomePageTitle => 'Tere tulemast';
-
-  @override
   String welcomePageHeader(String distro) {
     return 'Tere tulemast, see on $distro';
-  }
-
-  @override
-  String get welcomeWhatsNew => 'MIDA ON SIIN UUT?';
-
-  @override
-  String get welcomeStartTitle => 'Tõhusam kasutuselvõtmine';
-
-  @override
-  String get welcomeStartSubtitle => 'Senisest parem paigaldusliides.';
-
-  @override
-  String get welcomeStoreTitle => 'Rakendustepoe uus välimus';
-
-  @override
-  String get welcomeStoreSubtitle =>
-      'Sinu lemmikrakenduste leidmine pole kunagi olnud nii lihtne.';
-
-  @override
-  String get welcomeSecurityTitle => 'Parem turvalisus';
-
-  @override
-  String get welcomeSecuritySubtitle =>
-      'Uued raudvara- või ZFSi-põhise krüptimise valikud.';
-
-  @override
-  String welcomeChangelogLabel(String url) {
-    return '<a href=\"$url\">Vaata muudatuste logi</a>';
   }
 
   @override
