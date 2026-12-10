@@ -86,10 +86,13 @@ extension UbuntuInitPageTester on WidgetTester {
       await tap(finder);
       await pumpAndSettle();
 
-      final variant = kAppearanceAccents.firstWhere(
-        (variant) => variant.name == accent,
+      final appearanceAccent = AppearanceAccent.values.firstWhere(
+        (value) => value.name == accent,
       );
-      expect(find.text(appearanceAccentName(l10n, variant)), findsOneWidget);
+      expect(
+        find.text(appearanceAccentName(l10n, appearanceAccent)),
+        findsOneWidget,
+      );
     }
 
     if (screenshot != null) {

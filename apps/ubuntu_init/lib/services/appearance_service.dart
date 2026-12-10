@@ -17,6 +17,9 @@ enum AppearanceStyle {
   dark,
 }
 
+/// The current system appearance.
+typedef AppearanceSettings = ({AppearanceStyle style, String? accent});
+
 /// An interface for managing the system appearance.
 abstract class AppearanceService {
   /// Returns the current appearance style.
@@ -29,13 +32,20 @@ abstract class AppearanceService {
   Future<String?> getAccent();
 
   /// Applies an [accent].
-  Future<void> setAccent(String? accent);
+  Future<void> setAccent(String accent);
 
   /// Closes the service and releases any resources.
   Future<void> close();
 }
 
-class GtkAppearanceService implements AppearanceService {
+/// An appearance service that can report changes made outside the app.
+abstract interface class AppearanceChangeSource {
+  /// Emits when the system accent or style changes.
+  Stream<AppearanceSettings> get appearanceChanged;
+}
+
+class GtkAppearanceService
+    implements AppearanceService, AppearanceChangeSource {
   GtkAppearanceService({GSettings? settings})
       : settings = settings ??
             createService<GSettings, String>('org.gnome.desktop.interface');
@@ -48,7 +58,7 @@ class GtkAppearanceService implements AppearanceService {
     try {
       final scheme =
           await settings.get('color-scheme').then((v) => v.asString());
-      return scheme.hasSuffix('dark')
+      return scheme.endsWith('dark')
           ? AppearanceStyle.dark
           : AppearanceStyle.defaultStyle;
     } catch (e) {
@@ -60,31 +70,39 @@ class GtkAppearanceService implements AppearanceService {
   @override
   Future<void> setStyle(AppearanceStyle style) async {
     try {
-      final theme = await settings.get('gtk-theme').then((v) => v.asString());
-      switch (style) {
-        case AppearanceStyle.dark:
-          await settings.set('gtk-theme', DBusString(theme.addSuffix('dark')));
-          await settings.set('color-scheme', const DBusString('prefer-dark'));
-          break;
-        case AppearanceStyle.defaultStyle:
-          await settings.set(
-            'gtk-theme',
-            DBusString(theme.removeSuffix('dark')),
-          );
-          await settings.set('color-scheme', const DBusString('default'));
-          break;
-      }
+      await settings.set(
+        'color-scheme',
+        DBusString(
+          style == AppearanceStyle.dark ? 'prefer-dark' : 'default',
+        ),
+      );
+      await _syncThemes();
     } catch (e) {
       _log.error('Error setting appearance style: $e');
     }
   }
 
   @override
+  Stream<AppearanceSettings> get appearanceChanged {
+    return settings.keysChanged
+        .where(
+          (keys) =>
+              keys.contains('accent-color') || keys.contains('color-scheme'),
+        )
+        .asyncMap(
+          (_) async => (
+            style: await getStyle(),
+            accent: await getAccent(),
+          ),
+        );
+  }
+
+  @override
   Future<String?> getAccent() async {
     try {
-      final theme = await settings.get('gtk-theme').then((v) => v.asString());
-      final parts = theme.removeSuffix('dark').split('-');
-      return parts.length > 1 ? parts[1] : null;
+      final accent =
+          await settings.get('accent-color').then((v) => v.asString());
+      return accent.isEmpty ? null : accent;
     } catch (e) {
       _log.error('Error getting accent color: $e');
       return null;
@@ -92,36 +110,54 @@ class GtkAppearanceService implements AppearanceService {
   }
 
   @override
-  Future<void> setAccent(String? accent) async {
+  Future<void> setAccent(String accent) async {
     try {
-      final theme = await settings.get('gtk-theme').then((v) => v.asString());
-      final value = [
-        theme.getPrefix(),
-        if (accent?.isNotEmpty ?? false) accent!.toLowerCase(),
-        if (theme.hasSuffix('dark')) 'dark',
-      ].join('-');
-      await settings.set('gtk-theme', DBusString(value));
+      await settings.set('accent-color', DBusString(accent));
+      await _syncThemes();
     } catch (e) {
       _log.error('Error setting accent color: $e');
     }
   }
 
+  Future<void> _syncThemes() async {
+    try {
+      final accent = await getAccent() ?? 'orange';
+      final style = await getStyle();
+      final accentSuffix = _accentThemeSuffix(accent);
+      final theme = [
+        'Yaru',
+        if (accentSuffix != null) '-$accentSuffix',
+        if (style == AppearanceStyle.dark) '-dark',
+      ].join();
+
+      final currentTheme =
+          await settings.get('gtk-theme').then((v) => v.asString());
+      if (currentTheme != theme) {
+        await settings.set('gtk-theme', DBusString(theme));
+      }
+
+      final currentIconTheme =
+          await settings.get('icon-theme').then((v) => v.asString());
+      if (currentIconTheme.startsWith('Yaru') && currentIconTheme != theme) {
+        await settings.set('icon-theme', DBusString(theme));
+      }
+    } catch (e) {
+      _log.error('Error syncing Yaru themes: $e');
+    }
+  }
+
+  String? _accentThemeSuffix(String accent) {
+    return switch (accent) {
+      'orange' || 'default' || '' => null,
+      'green' => 'olive',
+      'teal' => 'prussiangreen',
+      'slate' => 'sage',
+      'pink' => 'magenta',
+      'brown' => 'wartybrown',
+      _ => accent,
+    };
+  }
+
   @override
   Future<void> close() => settings.close();
-}
-
-extension on String {
-  String getPrefix() => split('-').first;
-
-  bool hasSuffix(String suffix) => endsWith('-$suffix');
-
-  String addSuffix(String suffix) {
-    if (hasSuffix(suffix)) return this;
-    return '$this-$suffix';
-  }
-
-  String removeSuffix(String suffix) {
-    if (!hasSuffix(suffix)) return this;
-    return substring(0, length - suffix.length - 1);
-  }
 }

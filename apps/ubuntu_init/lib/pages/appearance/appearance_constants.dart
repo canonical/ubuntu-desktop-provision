@@ -1,5 +1,3 @@
-import 'package:yaru/yaru.dart';
-
 /// The aspect ratio of the style previews.
 const kAppearancePreviewAspectRatio = 16 / 10;
 
@@ -35,20 +33,3 @@ const kAppearanceAccentSwatchIconSize = 16.0;
 
 /// The duration of the selection animations on the appearance page.
 const kAppearanceSelectionAnimationDuration = Duration(milliseconds: 150);
-
-/// The accent colours offered on the appearance page.
-///
-/// Yaru also exposes additional accent variants; the appearance page only
-/// offers the ten Ubuntu accent colours from the design.
-const kAppearanceAccents = <YaruVariant>[
-  YaruVariant.orange,
-  YaruVariant.bark,
-  YaruVariant.sage,
-  YaruVariant.olive,
-  YaruVariant.viridian,
-  YaruVariant.prussianGreen,
-  YaruVariant.blue,
-  YaruVariant.purple,
-  YaruVariant.magenta,
-  YaruVariant.red,
-];

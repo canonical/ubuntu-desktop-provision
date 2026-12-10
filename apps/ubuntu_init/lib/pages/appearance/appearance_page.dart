@@ -147,13 +147,13 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                 spacing: kAppearanceAccentSwatchGap,
                 runSpacing: kAppearanceAccentSwatchGap,
                 children: [
-                  for (final variant in kAppearanceAccents)
+                  for (final accent in AppearanceAccent.values)
                     AppearanceAccentSwatch(
-                      key: ValueKey('appearance-accent-${variant.name}'),
-                      variant: variant,
-                      label: appearanceAccentName(l10n, variant),
-                      selected: variant == model.accent,
-                      onPressed: () => unawaited(notifier.setAccent(variant)),
+                      key: ValueKey('appearance-accent-${accent.name}'),
+                      accent: accent,
+                      label: appearanceAccentName(l10n, accent),
+                      selected: accent == model.accent,
+                      onPressed: () => unawaited(notifier.setAccent(accent)),
                     ),
                 ],
               ),

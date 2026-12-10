@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/misc.dart';
+import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_model.dart';
 import 'package:ubuntu_init/services.dart';
-import 'package:yaru/yaru.dart';
 
 export '../test_utils.dart';
 
 Override buildAppearanceModel({
   AppearanceStyle style = AppearanceStyle.defaultStyle,
-  YaruVariant accent = YaruVariant.orange,
+  AppearanceAccent accent = AppearanceAccent.orange,
 }) {
   return appearanceModelProvider.overrideWith(
     () => _TestAppearanceModel(style: style, accent: accent),
@@ -21,7 +21,7 @@ class _TestAppearanceModel extends AppearanceModel {
   });
 
   final AppearanceStyle style;
-  final YaruVariant accent;
+  final AppearanceAccent accent;
 
   @override
   AppearanceState build() => (style: style, accent: accent);
@@ -35,7 +35,7 @@ class _TestAppearanceModel extends AppearanceModel {
   }
 
   @override
-  Future<void> setAccent(YaruVariant accent) async {
+  Future<void> setAccent(AppearanceAccent accent) async {
     state = (style: state.style, accent: accent);
   }
 }

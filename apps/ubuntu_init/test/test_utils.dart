@@ -66,6 +66,7 @@ InitModel buildInitModel({List<String>? pages}) {
 }
 
 @GenerateMocks([
+  AppearanceService,
   PrivacyService,
   ProductService,
   ThemeVariantService,
