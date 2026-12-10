@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:ubuntu_init/ubuntu_init.dart';
-import 'package:yaru/yaru.dart';
 
 abstract class AppearanceLocalizations extends UbuntuInitLocalizations {
   AppearanceLocalizations(super.locale);
@@ -15,19 +14,18 @@ abstract class AppearanceLocalizations extends UbuntuInitLocalizations {
 
 String appearanceAccentName(
   UbuntuInitLocalizations l10n,
-  YaruVariant variant,
+  AppearanceAccent accent,
 ) {
-  return switch (variant) {
-    YaruVariant.orange => l10n.appearanceAccentOrange,
-    YaruVariant.bark => l10n.appearanceAccentBark,
-    YaruVariant.sage => l10n.appearanceAccentSage,
-    YaruVariant.olive => l10n.appearanceAccentOlive,
-    YaruVariant.viridian => l10n.appearanceAccentViridian,
-    YaruVariant.prussianGreen => l10n.appearanceAccentPrussianGreen,
-    YaruVariant.blue => l10n.appearanceAccentBlue,
-    YaruVariant.purple => l10n.appearanceAccentPurple,
-    YaruVariant.magenta => l10n.appearanceAccentMagenta,
-    YaruVariant.red => l10n.appearanceAccentRed,
-    _ => variant.name,
+  return switch (accent) {
+    AppearanceAccent.blue => l10n.appearanceAccentBlue,
+    AppearanceAccent.teal => l10n.appearanceAccentTeal,
+    AppearanceAccent.green => l10n.appearanceAccentGreen,
+    AppearanceAccent.yellow => l10n.appearanceAccentYellow,
+    AppearanceAccent.orange => l10n.appearanceAccentOrange,
+    AppearanceAccent.red => l10n.appearanceAccentRed,
+    AppearanceAccent.pink => l10n.appearanceAccentPink,
+    AppearanceAccent.purple => l10n.appearanceAccentPurple,
+    AppearanceAccent.slate => l10n.appearanceAccentSlate,
+    AppearanceAccent.brown => l10n.appearanceAccentBrown,
   };
 }

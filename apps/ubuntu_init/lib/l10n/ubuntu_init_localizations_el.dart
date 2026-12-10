@@ -37,34 +37,34 @@ class UbuntuInitLocalizationsEl extends UbuntuInitLocalizations {
   String get appearanceAccentColor => 'Accent colour';
 
   @override
+  String get appearanceAccentBlue => 'Blue';
+
+  @override
+  String get appearanceAccentTeal => 'Teal';
+
+  @override
+  String get appearanceAccentGreen => 'Green';
+
+  @override
+  String get appearanceAccentYellow => 'Yellow';
+
+  @override
   String get appearanceAccentOrange => 'Orange';
 
   @override
-  String get appearanceAccentBark => 'Bark';
+  String get appearanceAccentRed => 'Red';
 
   @override
-  String get appearanceAccentSage => 'Sage';
-
-  @override
-  String get appearanceAccentOlive => 'Olive';
-
-  @override
-  String get appearanceAccentViridian => 'Viridian';
-
-  @override
-  String get appearanceAccentPrussianGreen => 'Prussian green';
-
-  @override
-  String get appearanceAccentBlue => 'Blue';
+  String get appearanceAccentPink => 'Pink';
 
   @override
   String get appearanceAccentPurple => 'Purple';
 
   @override
-  String get appearanceAccentMagenta => 'Magenta';
+  String get appearanceAccentSlate => 'Slate';
 
   @override
-  String get appearanceAccentRed => 'Red';
+  String get appearanceAccentBrown => 'Warty Brown';
 
   @override
   String get telemetryPageTitle => 'Τηλεμετρία';

@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_constants.dart';
 import 'package:yaru/yaru.dart';
 
 /// A selectable accent colour swatch.
 class AppearanceAccentSwatch extends StatelessWidget {
   const AppearanceAccentSwatch({
-    required this.variant,
+    required this.accent,
     required this.label,
     required this.selected,
     required this.onPressed,
     super.key,
   });
 
-  final YaruVariant variant;
+  final AppearanceAccent accent;
   final String label;
   final bool selected;
   final VoidCallback onPressed;
@@ -27,7 +28,7 @@ class AppearanceAccentSwatch extends StatelessWidget {
     final gapSize =
         kAppearanceAccentSwatchSize + 2 * kAppearanceAccentSwatchSelectionGap;
     final checkColor =
-        ThemeData.estimateBrightnessForColor(variant.color) == Brightness.dark
+        ThemeData.estimateBrightnessForColor(accent.color) == Brightness.dark
             ? YaruColors.porcelain
             : YaruColors.jet;
 
@@ -51,7 +52,7 @@ class AppearanceAccentSwatch extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: variant.color,
+                    color: accent.color,
                     width: kAppearanceAccentSwatchSelectionWidth,
                   ),
                 ),
@@ -70,7 +71,7 @@ class AppearanceAccentSwatch extends StatelessWidget {
               height: kAppearanceAccentSwatchSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: variant.color,
+                color: accent.color,
               ),
               child: selected
                   ? Icon(

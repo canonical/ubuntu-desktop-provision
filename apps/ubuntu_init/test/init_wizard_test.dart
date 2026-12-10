@@ -36,9 +36,14 @@ import 'welcome/test_welcome.dart';
 void main() {
   LiveTestWidgetsFlutterBinding.ensureInitialized();
 
+  late MockAppearanceService appearanceService;
+
   setUp(() {
     YaruTestWindow.ensureInitialized(state: const YaruWindowState());
     setupMockPageConfig();
+    appearanceService = MockAppearanceService();
+    when(appearanceService.getAccent()).thenAnswer((_) async => null);
+    registerMockService<AppearanceService>(appearanceService);
     registerMockService<ThemeVariantService>(MockThemeVariantService());
   });
 
@@ -99,12 +104,14 @@ void main() {
     await tester.tap(find.text(kWelcomeStart));
     await tester.pumpAndSettle();
     expect(find.byType(AppearancePage), findsOneWidget);
+    verify(appearanceService.getAccent()).called(1);
 
     final accent = find.byKey(const ValueKey('appearance-accent-blue'));
     await tester.ensureVisible(accent);
     await tester.pumpAndSettle();
     await tester.tap(accent);
     await tester.pumpAndSettle();
+    verify(appearanceService.setAccent('blue')).called(1);
 
     final darkStyle = find.byKey(const ValueKey('appearance-style-dark'));
     await tester.ensureVisible(darkStyle);

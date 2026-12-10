@@ -36,6 +36,64 @@ class _FakeProductInfo_0 extends _i1.SmartFake implements _i2.ProductInfo {
         );
 }
 
+/// A class which mocks [AppearanceService].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockAppearanceService extends _i1.Mock implements _i3.AppearanceService {
+  MockAppearanceService() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i4.Future<_i3.AppearanceStyle> getStyle() => (super.noSuchMethod(
+        Invocation.method(
+          #getStyle,
+          [],
+        ),
+        returnValue: _i4.Future<_i3.AppearanceStyle>.value(
+            _i3.AppearanceStyle.defaultStyle),
+      ) as _i4.Future<_i3.AppearanceStyle>);
+
+  @override
+  _i4.Future<void> setStyle(_i3.AppearanceStyle? style) => (super.noSuchMethod(
+        Invocation.method(
+          #setStyle,
+          [style],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
+  _i4.Future<String?> getAccent() => (super.noSuchMethod(
+        Invocation.method(
+          #getAccent,
+          [],
+        ),
+        returnValue: _i4.Future<String?>.value(),
+      ) as _i4.Future<String?>);
+
+  @override
+  _i4.Future<void> setAccent(String? accent) => (super.noSuchMethod(
+        Invocation.method(
+          #setAccent,
+          [accent],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
+  _i4.Future<void> close() => (super.noSuchMethod(
+        Invocation.method(
+          #close,
+          [],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+}
+
 /// A class which mocks [PrivacyService].
 ///
 /// See the documentation for Mockito's code generation for more information.

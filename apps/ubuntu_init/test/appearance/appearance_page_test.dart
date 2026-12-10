@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_l10n.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_page.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_widgets.dart';
-import 'package:yaru/yaru.dart';
 
 import 'test_appearance.dart';
 
@@ -42,9 +41,9 @@ void main() {
       findsNothing,
     );
 
-    for (final variant in kAppearanceAccents) {
+    for (final accent in AppearanceAccent.values) {
       expect(
-        find.byKey(ValueKey('appearance-accent-${variant.name}')),
+        find.byKey(ValueKey('appearance-accent-${accent.name}')),
         findsOneWidget,
       );
     }
@@ -137,7 +136,7 @@ void main() {
             find.byKey(const ValueKey('appearance-style-default')),
           )
           .accentColor,
-      YaruVariant.blue.color,
+      AppearanceAccent.blue.color,
     );
   });
 

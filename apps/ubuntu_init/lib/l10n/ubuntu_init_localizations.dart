@@ -292,47 +292,47 @@ abstract class UbuntuInitLocalizations {
   /// **'Accent colour'**
   String get appearanceAccentColor;
 
+  /// No description provided for @appearanceAccentBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get appearanceAccentBlue;
+
+  /// No description provided for @appearanceAccentTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get appearanceAccentTeal;
+
+  /// No description provided for @appearanceAccentGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get appearanceAccentGreen;
+
+  /// No description provided for @appearanceAccentYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get appearanceAccentYellow;
+
   /// No description provided for @appearanceAccentOrange.
   ///
   /// In en, this message translates to:
   /// **'Orange'**
   String get appearanceAccentOrange;
 
-  /// No description provided for @appearanceAccentBark.
+  /// No description provided for @appearanceAccentRed.
   ///
   /// In en, this message translates to:
-  /// **'Bark'**
-  String get appearanceAccentBark;
+  /// **'Red'**
+  String get appearanceAccentRed;
 
-  /// No description provided for @appearanceAccentSage.
+  /// No description provided for @appearanceAccentPink.
   ///
   /// In en, this message translates to:
-  /// **'Sage'**
-  String get appearanceAccentSage;
-
-  /// No description provided for @appearanceAccentOlive.
-  ///
-  /// In en, this message translates to:
-  /// **'Olive'**
-  String get appearanceAccentOlive;
-
-  /// No description provided for @appearanceAccentViridian.
-  ///
-  /// In en, this message translates to:
-  /// **'Viridian'**
-  String get appearanceAccentViridian;
-
-  /// No description provided for @appearanceAccentPrussianGreen.
-  ///
-  /// In en, this message translates to:
-  /// **'Prussian green'**
-  String get appearanceAccentPrussianGreen;
-
-  /// No description provided for @appearanceAccentBlue.
-  ///
-  /// In en, this message translates to:
-  /// **'Blue'**
-  String get appearanceAccentBlue;
+  /// **'Pink'**
+  String get appearanceAccentPink;
 
   /// No description provided for @appearanceAccentPurple.
   ///
@@ -340,17 +340,17 @@ abstract class UbuntuInitLocalizations {
   /// **'Purple'**
   String get appearanceAccentPurple;
 
-  /// No description provided for @appearanceAccentMagenta.
+  /// No description provided for @appearanceAccentSlate.
   ///
   /// In en, this message translates to:
-  /// **'Magenta'**
-  String get appearanceAccentMagenta;
+  /// **'Slate'**
+  String get appearanceAccentSlate;
 
-  /// No description provided for @appearanceAccentRed.
+  /// No description provided for @appearanceAccentBrown.
   ///
   /// In en, this message translates to:
-  /// **'Red'**
-  String get appearanceAccentRed;
+  /// **'Warty Brown'**
+  String get appearanceAccentBrown;
 
   /// No description provided for @telemetryPageTitle.
   ///

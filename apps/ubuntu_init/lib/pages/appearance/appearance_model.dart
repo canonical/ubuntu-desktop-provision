@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/services.dart';
-import 'package:yaru/yaru.dart';
+import 'package:ubuntu_service/ubuntu_service.dart';
 
-typedef AppearanceState = ({AppearanceStyle style, YaruVariant accent});
+typedef AppearanceState = ({AppearanceStyle style, AppearanceAccent accent});
 
 final appearanceModelProvider =
     NotifierProvider<AppearanceModel, AppearanceState>(
@@ -14,17 +15,29 @@ class AppearanceModel extends Notifier<AppearanceState> {
   @override
   AppearanceState build() => (
         style: AppearanceStyle.defaultStyle,
-        accent: YaruVariant.orange,
+        accent: AppearanceAccent.orange,
       );
 
-  Future<bool> init() async => true;
+  Future<bool> init() async {
+    final accent = await getService<AppearanceService>().getAccent();
+    state = (style: state.style, accent: _parseAccent(accent));
+    return true;
+  }
 
   Future<void> setStyle(AppearanceStyle style) async {
     state = (style: style, accent: state.accent);
   }
 
-  Future<void> setAccent(YaruVariant accent) async {
+  Future<void> setAccent(AppearanceAccent accent) async {
     state = (style: state.style, accent: accent);
+    await getService<AppearanceService>().setAccent(accent.name);
+  }
+
+  AppearanceAccent _parseAccent(String? name) {
+    return AppearanceAccent.values.firstWhere(
+      (accent) => accent.name == name,
+      orElse: () => AppearanceAccent.orange,
+    );
   }
 }
 
