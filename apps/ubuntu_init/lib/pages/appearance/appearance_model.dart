@@ -19,13 +19,16 @@ class AppearanceModel extends Notifier<AppearanceState> {
       );
 
   Future<bool> init() async {
-    final accent = await getService<AppearanceService>().getAccent();
-    state = (style: state.style, accent: _parseAccent(accent));
+    final service = getService<AppearanceService>();
+    final accent = await service.getAccent();
+    final style = await service.getStyle();
+    state = (style: style, accent: _parseAccent(accent));
     return true;
   }
 
   Future<void> setStyle(AppearanceStyle style) async {
     state = (style: style, accent: state.accent);
+    await getService<AppearanceService>().setStyle(style);
   }
 
   Future<void> setAccent(AppearanceAccent accent) async {
