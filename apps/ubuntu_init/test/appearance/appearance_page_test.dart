@@ -59,7 +59,6 @@ void main() {
     expect(find.text(l10n.appearanceStyleDark), findsOneWidget);
     expect(find.text(kAppearanceDefaultNotePlaceholder), findsOneWidget);
     expect(find.text(l10n.appearanceAccentColor), findsOneWidget);
-    expect(find.text(l10n.appearanceAccentOrange), findsOneWidget);
     expect(find.byType(AppearancePreview), findsNWidgets(2));
     expect(
       find.descendant(
@@ -75,6 +74,23 @@ void main() {
         findsOneWidget,
       );
     }
+  });
+
+  testWidgets('labels the appearance groups', (tester) async {
+    final semantics = tester.ensureSemantics();
+
+    final model = buildAppearanceModel();
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AppearancePage));
+    final l10n = AppearanceLocalizations.of(context);
+
+    expect(find.bySemanticsLabel(l10n.appearanceStyleLabel), findsOneWidget);
+    expect(find.bySemanticsLabel(l10n.appearanceAccentColor), findsOneWidget);
+
+    semantics.dispose();
   });
 
   testWidgets('selects style', (tester) async {
@@ -132,8 +148,6 @@ void main() {
     await tester.pumpApp((_) => buildPage(model));
     await tester.pumpAndSettle();
 
-    final context = tester.element(find.byType(AppearancePage));
-    final l10n = AppearanceLocalizations.of(context);
     const orangeKey = ValueKey('appearance-accent-orange');
     const blueKey = ValueKey('appearance-accent-blue');
 
@@ -141,7 +155,6 @@ void main() {
       tester.widget<AppearanceAccentSwatch>(find.byKey(orangeKey)).selected,
       isTrue,
     );
-    expect(find.text(l10n.appearanceAccentOrange), findsOneWidget);
 
     final blue = find.byKey(blueKey);
     await tester.ensureVisible(blue);
@@ -157,7 +170,6 @@ void main() {
       tester.widget<AppearanceAccentSwatch>(find.byKey(blueKey)).selected,
       isTrue,
     );
-    expect(find.text(l10n.appearanceAccentBlue), findsOneWidget);
     expect(
       tester
           .widget<AppearanceOption>(
@@ -258,16 +270,9 @@ void main() {
 
     final context = tester.element(find.byType(AppearancePage));
     final l10n = AppearanceLocalizations.of(context);
-    final focus = tester.widget<Focus>(
-      find
-          .ancestor(
-            of: find.text(l10n.appearanceHeader),
-            matching: find.byType(Focus),
-          )
-          .first,
-    );
+    final title = find.text(l10n.appearanceHeader);
 
-    expect(focus.focusNode?.hasFocus, isTrue);
+    expect(Focus.of(tester.element(title)).hasFocus, isTrue);
   });
 
   testWidgets('fits narrow windows', (tester) async {

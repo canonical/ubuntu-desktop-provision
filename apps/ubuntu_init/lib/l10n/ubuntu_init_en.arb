@@ -17,6 +17,8 @@
   "@appearanceStyleDefault": {},
   "appearanceStyleDark": "Dark",
   "@appearanceStyleDark": {},
+  "appearanceStyleLabel": "Style",
+  "@appearanceStyleLabel": {},
   "appearanceAccentColor": "Accent color",
   "@appearanceAccentColor": {},
   "appearanceAccentBlue": "Blue",

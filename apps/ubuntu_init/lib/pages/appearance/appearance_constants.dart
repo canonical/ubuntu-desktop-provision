@@ -41,9 +41,6 @@ const kAppearancePreviewAspectRatio =
 /// The gap between the main sections of the appearance page.
 const kAppearanceSectionSpacing = 24.0;
 
-/// The gap between the accent label and the selected accent name.
-const kAppearanceAccentLabelSpacing = 6.0;
-
 /// The gap between a style preview and its selection border.
 const kAppearanceStyleSelectionGap = 3.0;
 

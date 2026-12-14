@@ -85,14 +85,6 @@ extension UbuntuInitPageTester on WidgetTester {
       await pumpAndSettle();
       await tap(finder);
       await pumpAndSettle();
-
-      final appearanceAccent = AppearanceAccent.values.firstWhere(
-        (value) => value.name == accent,
-      );
-      expect(
-        find.text(appearanceAccentName(l10n, appearanceAccent)),
-        findsOneWidget,
-      );
     }
 
     if (screenshot != null) {

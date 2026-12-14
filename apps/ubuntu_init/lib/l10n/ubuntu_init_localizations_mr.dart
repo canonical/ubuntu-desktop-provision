@@ -30,6 +30,9 @@ class UbuntuInitLocalizationsMr extends UbuntuInitLocalizations {
   String get appearanceStyleDark => 'Dark';
 
   @override
+  String get appearanceStyleLabel => 'Style';
+
+  @override
   String get appearanceAccentColor => 'Accent color';
 
   @override

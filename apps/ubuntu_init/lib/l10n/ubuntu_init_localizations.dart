@@ -280,6 +280,12 @@ abstract class UbuntuInitLocalizations {
   /// **'Dark'**
   String get appearanceStyleDark;
 
+  /// No description provided for @appearanceStyleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get appearanceStyleLabel;
+
   /// No description provided for @appearanceAccentColor.
   ///
   /// In en, this message translates to:
