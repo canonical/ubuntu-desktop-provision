@@ -19,7 +19,7 @@ class AppearancePreview extends StatelessWidget {
     final highContrast = Theme.of(context).colorScheme.isHighContrast;
     return YaruTheme(
       data: YaruThemeData(
-        variant: _previewVariant(accent),
+        variant: accent.previewVariant,
         themeMode:
             brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
         highContrast: highContrast,
@@ -46,15 +46,6 @@ class AppearancePreview extends StatelessWidget {
       ),
     );
   }
-}
-
-YaruVariant _previewVariant(AppearanceAccent accent) {
-  return switch (accent) {
-    AppearanceAccent.green => YaruVariant.olive,
-    AppearanceAccent.teal => YaruVariant.prussianGreen,
-    AppearanceAccent.slate => YaruVariant.sage,
-    _ => accent.variant,
-  };
 }
 
 class _AppearancePreviewPainter extends CustomPainter {

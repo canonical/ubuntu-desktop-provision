@@ -12,12 +12,21 @@ import 'package:yaru/yaru.dart';
 import 'test_appearance.dart';
 
 void main() {
-  test('swatch accents keep GNOME variants', () {
+  test('accent mappings keep GNOME swatches and Yaru themes', () {
     expect(AppearanceAccent.green.variant, YaruVariant.adwaitaGreen);
     expect(AppearanceAccent.teal.variant, YaruVariant.adwaitaTeal);
     expect(AppearanceAccent.slate.variant, YaruVariant.adwaitaSlate);
     expect(AppearanceAccent.pink.variant, YaruVariant.magenta);
     expect(AppearanceAccent.brown.variant, YaruVariant.wartyBrown);
+
+    expect(AppearanceAccent.green.previewVariant, YaruVariant.olive);
+    expect(AppearanceAccent.teal.previewVariant, YaruVariant.prussianGreen);
+    expect(AppearanceAccent.slate.previewVariant, YaruVariant.sage);
+
+    expect(AppearanceAccent.green.themeSuffix, 'olive');
+    expect(AppearanceAccent.teal.themeSuffix, 'prussiangreen');
+    expect(AppearanceAccent.slate.themeSuffix, 'sage');
+    expect(AppearanceAccent.orange.themeSuffix, isNull);
   });
 
   test('init reads the current accent and style', () async {

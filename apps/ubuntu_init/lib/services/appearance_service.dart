@@ -3,6 +3,7 @@
 import 'package:dbus/dbus.dart';
 import 'package:gsettings/gsettings.dart';
 import 'package:meta/meta.dart';
+import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_logger/ubuntu_logger.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
 
@@ -147,15 +148,12 @@ class GtkAppearanceService
   }
 
   String? _accentThemeSuffix(String accent) {
-    return switch (accent) {
-      'orange' || 'default' || '' => null,
-      'green' => 'olive',
-      'teal' => 'prussiangreen',
-      'slate' => 'sage',
-      'pink' => 'magenta',
-      'brown' => 'wartybrown',
-      _ => accent,
-    };
+    for (final value in AppearanceAccent.values) {
+      if (value.name == accent) {
+        return value.themeSuffix;
+      }
+    }
+    return accent;
   }
 
   @override
