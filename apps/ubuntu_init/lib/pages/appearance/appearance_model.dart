@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/services.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
 
@@ -23,11 +22,10 @@ class AppearanceModel extends Notifier<AppearanceState> {
   AppearanceState build() {
     unawaited(_settingsSubscription?.cancel());
     final service = getService<AppearanceService>();
-    if (service is AppearanceChangeSource) {
-      _settingsSubscription =
-          (service as AppearanceChangeSource).appearanceChanged.listen(
-                _applySettings,
-              );
+    if (service case final AppearanceChangeSource source) {
+      _settingsSubscription = source.appearanceChanged.listen(
+        _applySettings,
+      );
     }
     ref.onDispose(() => unawaited(_settingsSubscription?.cancel()));
     return (

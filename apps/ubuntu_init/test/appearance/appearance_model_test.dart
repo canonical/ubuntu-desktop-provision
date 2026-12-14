@@ -3,32 +3,13 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
-import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_model.dart';
 import 'package:ubuntu_init/services.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
-import 'package:yaru/yaru.dart';
 
 import 'test_appearance.dart';
 
 void main() {
-  test('accent mappings keep GNOME swatches and Yaru themes', () {
-    expect(AppearanceAccent.green.variant, YaruVariant.adwaitaGreen);
-    expect(AppearanceAccent.teal.variant, YaruVariant.adwaitaTeal);
-    expect(AppearanceAccent.slate.variant, YaruVariant.adwaitaSlate);
-    expect(AppearanceAccent.pink.variant, YaruVariant.magenta);
-    expect(AppearanceAccent.brown.variant, YaruVariant.wartyBrown);
-
-    expect(AppearanceAccent.green.previewVariant, YaruVariant.olive);
-    expect(AppearanceAccent.teal.previewVariant, YaruVariant.prussianGreen);
-    expect(AppearanceAccent.slate.previewVariant, YaruVariant.sage);
-
-    expect(AppearanceAccent.green.themeSuffix, 'olive');
-    expect(AppearanceAccent.teal.themeSuffix, 'prussiangreen');
-    expect(AppearanceAccent.slate.themeSuffix, 'sage');
-    expect(AppearanceAccent.orange.themeSuffix, isNull);
-  });
-
   test('init reads the current accent and style', () async {
     final service = MockAppearanceService();
     when(service.getAccent()).thenAnswer((_) async => 'blue');

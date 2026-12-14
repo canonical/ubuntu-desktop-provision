@@ -3,23 +3,11 @@
 import 'package:dbus/dbus.dart';
 import 'package:gsettings/gsettings.dart';
 import 'package:meta/meta.dart';
-import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
+import 'package:ubuntu_init/services/appearance.dart';
 import 'package:ubuntu_logger/ubuntu_logger.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
 
 final _log = Logger('appearance_service');
-
-/// The system appearance style.
-enum AppearanceStyle {
-  /// GNOME's default style: apps choose their own light or dark preference.
-  defaultStyle,
-
-  /// Force the dark style.
-  dark,
-}
-
-/// The current system appearance.
-typedef AppearanceSettings = ({AppearanceStyle style, String? accent});
 
 /// An interface for managing the system appearance.
 abstract class AppearanceService {

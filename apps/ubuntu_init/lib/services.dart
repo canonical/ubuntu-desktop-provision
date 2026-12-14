@@ -22,6 +22,7 @@ import 'package:ubuntu_utils/ubuntu_utils.dart';
 export 'package:args/args.dart' show ArgResults;
 export 'package:timezone_map/timezone_map.dart' show GeoService;
 
+export 'services/appearance.dart';
 export 'services/appearance_service.dart';
 export 'services/display_service.dart';
 export 'services/provd_accessibility_service.dart';

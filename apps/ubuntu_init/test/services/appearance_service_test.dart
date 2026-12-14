@@ -5,12 +5,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gsettings/gsettings.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+import 'package:ubuntu_init/services/appearance.dart';
 import 'package:ubuntu_init/services/appearance_service.dart';
 
 import 'appearance_service_test.mocks.dart';
 
 @GenerateMocks([GSettings])
 void main() {
+  test('accent mappings provide Yaru theme suffixes', () {
+    expect(AppearanceAccent.green.themeSuffix, 'olive');
+    expect(AppearanceAccent.teal.themeSuffix, 'prussiangreen');
+    expect(AppearanceAccent.slate.themeSuffix, 'sage');
+    expect(AppearanceAccent.pink.themeSuffix, 'magenta');
+    expect(AppearanceAccent.brown.themeSuffix, 'wartybrown');
+    expect(AppearanceAccent.orange.themeSuffix, isNull);
+  });
+
   test('getStyle reads color-scheme', () async {
     final settings = MockGSettings();
     final service = GtkAppearanceService(settings: settings);

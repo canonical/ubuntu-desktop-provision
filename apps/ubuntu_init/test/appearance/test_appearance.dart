@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/misc.dart';
-import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_model.dart';
 import 'package:ubuntu_init/services.dart';
 

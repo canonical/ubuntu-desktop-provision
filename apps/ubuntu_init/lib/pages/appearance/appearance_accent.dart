@@ -1,34 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:ubuntu_init/services/appearance.dart';
 import 'package:yaru/yaru.dart';
 
-/// The accent colors exposed by GNOME's `org.gnome.desktop.interface`
-/// `accent-color` key.
-enum AppearanceAccent {
-  blue(YaruVariant.blue, YaruVariant.blue, 'blue'),
-  teal(YaruVariant.adwaitaTeal, YaruVariant.prussianGreen, 'prussiangreen'),
-  green(YaruVariant.adwaitaGreen, YaruVariant.olive, 'olive'),
-  yellow(YaruVariant.adwaitaYellow, YaruVariant.adwaitaYellow, 'yellow'),
-  orange(YaruVariant.orange, YaruVariant.orange, null),
-  red(YaruVariant.red, YaruVariant.red, 'red'),
-  pink(YaruVariant.magenta, YaruVariant.magenta, 'magenta'),
-  purple(YaruVariant.purple, YaruVariant.purple, 'purple'),
-  slate(YaruVariant.adwaitaSlate, YaruVariant.sage, 'sage'),
-  brown(YaruVariant.wartyBrown, YaruVariant.wartyBrown, 'wartybrown');
+export 'package:ubuntu_init/services/appearance.dart' show AppearanceAccent;
 
-  const AppearanceAccent(
-    this.variant,
-    this.previewVariant,
-    this.themeSuffix,
-  );
-
+/// Presentational properties for [AppearanceAccent].
+extension AppearanceAccentPresentation on AppearanceAccent {
   /// The GNOME accent variant used by the swatches.
-  final YaruVariant variant;
+  YaruVariant get variant => switch (this) {
+        AppearanceAccent.blue => YaruVariant.blue,
+        AppearanceAccent.teal => YaruVariant.adwaitaTeal,
+        AppearanceAccent.green => YaruVariant.adwaitaGreen,
+        AppearanceAccent.yellow => YaruVariant.adwaitaYellow,
+        AppearanceAccent.orange => YaruVariant.orange,
+        AppearanceAccent.red => YaruVariant.red,
+        AppearanceAccent.pink => YaruVariant.magenta,
+        AppearanceAccent.purple => YaruVariant.purple,
+        AppearanceAccent.slate => YaruVariant.adwaitaSlate,
+        AppearanceAccent.brown => YaruVariant.wartyBrown,
+      };
 
   /// The Yaru variant used by the preview.
-  final YaruVariant previewVariant;
-
-  /// The Yaru GTK and icon theme suffix, if the default theme has no suffix.
-  final String? themeSuffix;
+  YaruVariant get previewVariant => switch (this) {
+        AppearanceAccent.blue => YaruVariant.blue,
+        AppearanceAccent.teal => YaruVariant.prussianGreen,
+        AppearanceAccent.green => YaruVariant.olive,
+        AppearanceAccent.yellow => YaruVariant.adwaitaYellow,
+        AppearanceAccent.orange => YaruVariant.orange,
+        AppearanceAccent.red => YaruVariant.red,
+        AppearanceAccent.pink => YaruVariant.magenta,
+        AppearanceAccent.purple => YaruVariant.purple,
+        AppearanceAccent.slate => YaruVariant.sage,
+        AppearanceAccent.brown => YaruVariant.wartyBrown,
+      };
 
   Color get color => variant.color;
 }
