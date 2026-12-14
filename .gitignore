@@ -36,3 +36,7 @@ provd/vendor/
 
 # Rust target files for mock landscape server
 packages/landscape_mock_server/target
+
+# Generated localization files (regenerate with: melos gen-l10n)
+**/l10n/*_localizations.dart
+**/l10n/*_localizations_*.dart

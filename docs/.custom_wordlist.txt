@@ -1,4 +1,5 @@
 # Leave a blank line at the end of this file to support concatenation
+ARB
 autoinstall
 freezed
 FVM
@@ -7,6 +8,7 @@ hostnames
 init
 json
 LiveCD
+Localization
 melos
 Melos
 mockito
