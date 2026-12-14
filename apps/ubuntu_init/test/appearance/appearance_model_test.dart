@@ -7,10 +7,19 @@ import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_model.dart';
 import 'package:ubuntu_init/services.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
+import 'package:yaru/yaru.dart';
 
 import 'test_appearance.dart';
 
 void main() {
+  test('swatch accents keep GNOME variants', () {
+    expect(AppearanceAccent.green.variant, YaruVariant.adwaitaGreen);
+    expect(AppearanceAccent.teal.variant, YaruVariant.adwaitaTeal);
+    expect(AppearanceAccent.slate.variant, YaruVariant.adwaitaSlate);
+    expect(AppearanceAccent.pink.variant, YaruVariant.magenta);
+    expect(AppearanceAccent.brown.variant, YaruVariant.wartyBrown);
+  });
+
   test('init reads the current accent and style', () async {
     final service = MockAppearanceService();
     when(service.getAccent()).thenAnswer((_) async => 'blue');

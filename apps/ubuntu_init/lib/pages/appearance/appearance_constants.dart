@@ -1,8 +1,48 @@
+import 'package:yaru/yaru.dart';
+
+/// The background colour of a light style preview window.
+const kAppearancePreviewWindowLight = YaruColors.porcelain;
+
+/// The background colour of a dark style preview window.
+final kAppearancePreviewWindowDark = YaruColors.jet.scale(lightness: 0.018);
+
+/// The title bar colour of a light style preview window.
+const kAppearancePreviewTitleBarLight = YaruColors.titleBarLight;
+
+/// The title bar colour of a dark style preview window.
+const kAppearancePreviewTitleBarDark = YaruColors.titleBarDark;
+
+/// The border colour around an unselected light style preview.
+final kAppearancePreviewBorderLight =
+    YaruColors.porcelain.scale(lightness: -0.165);
+
+/// The border colour around an unselected dark style preview.
+const kAppearancePreviewBorderDark = YaruColors.inkstone;
+
+/// The maximum width of the style previews.
+const kAppearancePreviewMaxWidth = 640.0;
+
+/// The gap between the style previews.
+const kAppearancePreviewGap = 24.0;
+
+/// The radius of the style previews.
+const kAppearancePreviewRadius = 10.0;
+
+/// The drawing width of the style previews.
+const kAppearancePreviewDesignWidth = 160.0;
+
+/// The drawing height of the style previews.
+const kAppearancePreviewDesignHeight = 100.0;
+
 /// The aspect ratio of the style previews.
-const kAppearancePreviewAspectRatio = 16 / 10;
+const kAppearancePreviewAspectRatio =
+    kAppearancePreviewDesignWidth / kAppearancePreviewDesignHeight;
 
 /// The gap between the main sections of the appearance page.
 const kAppearanceSectionSpacing = 24.0;
+
+/// The gap between the accent label and the selected accent name.
+const kAppearanceAccentLabelSpacing = 6.0;
 
 /// The gap between a style preview and its selection border.
 const kAppearanceStyleSelectionGap = 3.0;
@@ -10,11 +50,8 @@ const kAppearanceStyleSelectionGap = 3.0;
 /// The width of a selected style preview border.
 const kAppearanceStyleSelectionWidth = 2.0;
 
-/// The size of the radio indicator next to a style label.
-const kAppearanceStyleIndicatorSize = 16.0;
-
-/// The width of the selected radio indicator ring.
-const kAppearanceStyleIndicatorWidth = 5.0;
+/// The duration of the selection animations on the appearance page.
+const kAppearanceSelectionAnimationDuration = Duration(milliseconds: 150);
 
 /// The size of an accent colour swatch.
 const kAppearanceAccentSwatchSize = 32.0;
@@ -30,6 +67,3 @@ const kAppearanceAccentSwatchSelectionGap = 2.0;
 
 /// The size of the check mark inside an accent colour swatch.
 const kAppearanceAccentSwatchIconSize = 16.0;
-
-/// The duration of the selection animations on the appearance page.
-const kAppearanceSelectionAnimationDuration = Duration(milliseconds: 150);

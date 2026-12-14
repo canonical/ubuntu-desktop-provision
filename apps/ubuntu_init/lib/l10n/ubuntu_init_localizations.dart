@@ -265,7 +265,7 @@ abstract class UbuntuInitLocalizations {
   /// No description provided for @appearanceDescription.
   ///
   /// In en, this message translates to:
-  /// **'Pick a style and a colour. You can change them at any time in Settings.'**
+  /// **'Pick a style and a color. You can change them later in the Settings app.'**
   String get appearanceDescription;
 
   /// No description provided for @appearanceStyleDefault.
@@ -280,16 +280,10 @@ abstract class UbuntuInitLocalizations {
   /// **'Dark'**
   String get appearanceStyleDark;
 
-  /// No description provided for @appearanceDefaultNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Default is light. A few apps choose their own style and may stay dark.'**
-  String get appearanceDefaultNote;
-
   /// No description provided for @appearanceAccentColor.
   ///
   /// In en, this message translates to:
-  /// **'Accent colour'**
+  /// **'Accent color'**
   String get appearanceAccentColor;
 
   /// No description provided for @appearanceAccentBlue.

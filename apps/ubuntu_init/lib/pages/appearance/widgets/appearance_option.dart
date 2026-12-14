@@ -25,69 +25,78 @@ class AppearanceOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final borderRadius = BorderRadius.circular(kYaruButtonRadius);
+    final borderRadius = BorderRadius.circular(kAppearancePreviewRadius);
+    final borderColor = theme.brightness == Brightness.dark
+        ? kAppearancePreviewBorderDark
+        : kAppearancePreviewBorderLight;
+    final ringExtent =
+        kAppearanceStyleSelectionGap + kAppearanceStyleSelectionWidth;
+
+    final previewTile = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ClipRRect(
+          borderRadius: borderRadius,
+          child: preview,
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: AnimatedContainer(
+              duration: kAppearanceSelectionAnimationDuration,
+              decoration: BoxDecoration(
+                borderRadius: borderRadius,
+                border: Border.all(
+                  color: selected ? Colors.transparent : borderColor,
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          left: -ringExtent,
+          top: -ringExtent,
+          right: -ringExtent,
+          bottom: -ringExtent,
+          child: IgnorePointer(
+            child: AnimatedContainer(
+              duration: kAppearanceSelectionAnimationDuration,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(
+                  kAppearancePreviewRadius + ringExtent,
+                ),
+                border: Border.all(
+                  color: selected ? accentColor : Colors.transparent,
+                  width: kAppearanceStyleSelectionWidth,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
 
     final content = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
           width: width,
-          child: Theme(
-            data: theme.copyWith(
+          child: YaruFocusBorder.primary(
+            borderRadius: BorderRadius.circular(
+              kAppearancePreviewRadius + ringExtent,
+            ),
+            child: InkWell(
+              onTap: onPressed,
               hoverColor: Colors.transparent,
               highlightColor: Colors.transparent,
               splashColor: Colors.transparent,
               focusColor: Colors.transparent,
-            ),
-            child: YaruSelectableContainer(
-              selected: selected,
-              padding: const EdgeInsets.all(kAppearanceStyleSelectionWidth),
-              selectionColor: accentColor,
-              borderRadius: BorderRadius.circular(
-                kYaruButtonRadius + kAppearanceStyleSelectionWidth,
-              ),
-              onTap: onPressed,
-              child: Container(
-                padding: const EdgeInsets.all(kAppearanceStyleSelectionGap),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surface,
-                  borderRadius: borderRadius,
-                  border: Border.all(
-                    color: selected
-                        ? Colors.transparent
-                        : theme.colorScheme.outlineVariant,
-                  ),
-                ),
-                child: ClipRRect(
-                  borderRadius: borderRadius,
-                  child: preview,
-                ),
-              ),
+              customBorder: RoundedRectangleBorder(borderRadius: borderRadius),
+              child: previewTile,
             ),
           ),
         ),
         const SizedBox(height: kWizardSpacing / 2),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedContainer(
-              duration: kAppearanceSelectionAnimationDuration,
-              width: kAppearanceStyleIndicatorSize,
-              height: kAppearanceStyleIndicatorSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: selected
-                      ? accentColor
-                      : theme.colorScheme.onSurfaceVariant,
-                  width: selected ? kAppearanceStyleIndicatorWidth : 2,
-                ),
-              ),
-            ),
-            const SizedBox(width: kWizardSpacing / 2),
-            Text(label, style: theme.textTheme.bodyMedium),
-          ],
-        ),
+        Text(label, style: theme.textTheme.bodyMedium),
       ],
     );
 

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_l10n.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_page.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_widgets.dart';
+import 'package:yaru/yaru.dart';
 
 import 'test_appearance.dart';
 
@@ -15,6 +16,33 @@ void main() {
       child: const AppearancePage(),
     );
   }
+
+  test('preview colours match the prototype', () {
+    expect(
+      kAppearancePreviewWindowLight,
+      const Color.fromARGB(255, 250, 250, 250),
+    );
+    expect(
+      kAppearancePreviewWindowDark,
+      const Color.fromARGB(255, 36, 36, 36),
+    );
+    expect(
+      kAppearancePreviewTitleBarLight,
+      const Color.fromARGB(255, 235, 235, 235),
+    );
+    expect(
+      kAppearancePreviewTitleBarDark,
+      const Color.fromARGB(255, 48, 48, 48),
+    );
+    expect(
+      kAppearancePreviewBorderLight,
+      const Color.fromARGB(255, 209, 209, 209),
+    );
+    expect(
+      kAppearancePreviewBorderDark,
+      const Color.fromARGB(255, 59, 59, 59),
+    );
+  });
 
   testWidgets('shows appearance content', (tester) async {
     final model = buildAppearanceModel();
@@ -29,10 +57,10 @@ void main() {
     expect(find.text(l10n.appearanceDescription), findsOneWidget);
     expect(find.text(l10n.appearanceStyleDefault), findsOneWidget);
     expect(find.text(l10n.appearanceStyleDark), findsOneWidget);
-    expect(find.text(l10n.appearanceDefaultNote), findsOneWidget);
+    expect(find.text(kAppearanceDefaultNotePlaceholder), findsOneWidget);
     expect(find.text(l10n.appearanceAccentColor), findsOneWidget);
     expect(find.text(l10n.appearanceAccentOrange), findsOneWidget);
-    expect(find.byType(AppearancePreviewPlaceholder), findsNWidgets(2));
+    expect(find.byType(AppearancePreview), findsNWidgets(2));
     expect(
       find.descendant(
         of: find.byType(AppearancePage),
@@ -139,6 +167,88 @@ void main() {
       AppearanceAccent.blue.color,
     );
   });
+
+  testWidgets('previews use the selected accent', (tester) async {
+    final model = buildAppearanceModel();
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final previews = tester
+        .widgetList<AppearancePreview>(find.byType(AppearancePreview))
+        .toList();
+    expect(previews, hasLength(2));
+    expect(previews[0].brightness, Brightness.light);
+    expect(previews[1].brightness, Brightness.dark);
+    expect(
+      previews.every((preview) => preview.accent == AppearanceAccent.orange),
+      isTrue,
+    );
+
+    final blue = find.byKey(const ValueKey('appearance-accent-blue'));
+    await tester.ensureVisible(blue);
+    await tester.pumpAndSettle();
+    await tester.tap(blue);
+    await tester.pumpAndSettle();
+
+    final updatedPreviews = tester
+        .widgetList<AppearancePreview>(find.byType(AppearancePreview))
+        .toList();
+    expect(
+      updatedPreviews.every(
+        (preview) => preview.accent == AppearanceAccent.blue,
+      ),
+      isTrue,
+    );
+
+    final lightPreview = find.byType(AppearancePreview).first;
+    final lightPaint = find.descendant(
+      of: lightPreview,
+      matching: find.byKey(const ValueKey('appearance-preview-paint')),
+    );
+    final lightTheme = Theme.of(tester.element(lightPaint));
+    expect(lightTheme.brightness, Brightness.light);
+    expect(
+      lightTheme.colorScheme.primary,
+      AppearanceAccent.blue.variant.theme.colorScheme.primary,
+    );
+
+    final darkPreview = find.byType(AppearancePreview).last;
+    final darkPaint = find.descendant(
+      of: darkPreview,
+      matching: find.byKey(const ValueKey('appearance-preview-paint')),
+    );
+    final darkTheme = Theme.of(tester.element(darkPaint));
+    expect(darkTheme.brightness, Brightness.dark);
+    expect(
+      darkTheme.colorScheme.primary,
+      AppearanceAccent.blue.variant.darkTheme.colorScheme.primary,
+    );
+  });
+
+  for (final (accent, variant) in [
+    (AppearanceAccent.teal, YaruVariant.prussianGreen),
+    (AppearanceAccent.green, YaruVariant.olive),
+    (AppearanceAccent.slate, YaruVariant.sage),
+  ]) {
+    testWidgets('previews use the ${variant.name} palette variant', (
+      tester,
+    ) async {
+      final model = buildAppearanceModel(accent: accent);
+
+      await tester.pumpApp((_) => buildPage(model));
+      await tester.pumpAndSettle();
+
+      final lightPaint = find.descendant(
+        of: find.byType(AppearancePreview).first,
+        matching: find.byKey(const ValueKey('appearance-preview-paint')),
+      );
+      final theme = Theme.of(tester.element(lightPaint));
+
+      expect(theme.brightness, Brightness.light);
+      expect(theme.colorScheme.primary, variant.theme.colorScheme.primary);
+    });
+  }
 
   testWidgets('focuses the title', (tester) async {
     final model = buildAppearanceModel();

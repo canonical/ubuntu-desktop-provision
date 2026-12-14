@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,7 +47,6 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     final notifier = ref.read(appearanceModelProvider.notifier);
     final theme = Theme.of(context);
     final accentName = appearanceAccentName(l10n, model.accent);
-    final width = MediaQuery.sizeOf(context).width / 3;
 
     return WizardPage(
       title: YaruWindowTitleBar(
@@ -85,42 +85,56 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                 ),
               ),
               const SizedBox(height: kAppearanceSectionSpacing),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AppearanceOption(
-                    width: width,
-                    key: const ValueKey('appearance-style-default'),
-                    label: l10n.appearanceStyleDefault,
-                    selected: model.style == AppearanceStyle.defaultStyle,
-                    accentColor: model.accent.color,
-                    onPressed: () => unawaited(
-                      notifier.setStyle(AppearanceStyle.defaultStyle),
-                    ),
-                    preview: const AppearancePreviewPlaceholder(
-                      brightness: Brightness.light,
-                    ),
-                  ),
-                  SizedBox(width: width / 20),
-                  AppearanceOption(
-                    width: width,
-                    key: const ValueKey('appearance-style-dark'),
-                    label: l10n.appearanceStyleDark,
-                    selected: model.style == AppearanceStyle.dark,
-                    accentColor: model.accent.color,
-                    onPressed: () => unawaited(
-                      notifier.setStyle(AppearanceStyle.dark),
-                    ),
-                    preview: const AppearancePreviewPlaceholder(
-                      brightness: Brightness.dark,
-                    ),
-                  ),
-                ],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final availableWidth = math.min(
+                    constraints.maxWidth,
+                    kAppearancePreviewMaxWidth,
+                  );
+                  final width = math.max(
+                    0.0,
+                    (availableWidth - kAppearancePreviewGap) / 2,
+                  );
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AppearanceOption(
+                        width: width,
+                        key: const ValueKey('appearance-style-default'),
+                        label: l10n.appearanceStyleDefault,
+                        selected: model.style == AppearanceStyle.defaultStyle,
+                        accentColor: model.accent.color,
+                        onPressed: () => unawaited(
+                          notifier.setStyle(AppearanceStyle.defaultStyle),
+                        ),
+                        preview: AppearancePreview(
+                          accent: model.accent,
+                          brightness: Brightness.light,
+                        ),
+                      ),
+                      const SizedBox(width: kAppearancePreviewGap),
+                      AppearanceOption(
+                        width: width,
+                        key: const ValueKey('appearance-style-dark'),
+                        label: l10n.appearanceStyleDark,
+                        selected: model.style == AppearanceStyle.dark,
+                        accentColor: model.accent.color,
+                        onPressed: () => unawaited(
+                          notifier.setStyle(AppearanceStyle.dark),
+                        ),
+                        preview: AppearancePreview(
+                          accent: model.accent,
+                          brightness: Brightness.dark,
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: kWizardSpacing / 2),
               Text(
-                l10n.appearanceDefaultNote,
+                kAppearanceDefaultNotePlaceholder,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -129,12 +143,13 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
               const SizedBox(height: kAppearanceSectionSpacing),
               Row(
                 mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     l10n.appearanceAccentColor,
                     style: theme.textTheme.bodyMedium,
                   ),
-                  const SizedBox(width: kWizardSpacing / 2),
+                  const SizedBox(width: kAppearanceAccentLabelSpacing),
                   Text(
                     accentName,
                     style: theme.textTheme.titleSmall,

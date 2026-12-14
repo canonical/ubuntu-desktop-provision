@@ -21,7 +21,7 @@ class UbuntuInitLocalizationsNe extends UbuntuInitLocalizations {
 
   @override
   String get appearanceDescription =>
-      'Pick a style and a colour. You can change them at any time in Settings.';
+      'Pick a style and a color. You can change them later in the Settings app.';
 
   @override
   String get appearanceStyleDefault => 'Default';
@@ -30,11 +30,7 @@ class UbuntuInitLocalizationsNe extends UbuntuInitLocalizations {
   String get appearanceStyleDark => 'Dark';
 
   @override
-  String get appearanceDefaultNote =>
-      'Default is light. A few apps choose their own style and may stay dark.';
-
-  @override
-  String get appearanceAccentColor => 'Accent colour';
+  String get appearanceAccentColor => 'Accent color';
 
   @override
   String get appearanceAccentBlue => 'Blue';
