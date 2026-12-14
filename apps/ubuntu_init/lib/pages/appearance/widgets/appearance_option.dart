@@ -80,9 +80,9 @@ class AppearanceOption extends StatelessWidget {
         SizedBox(
           width: width,
           child: YaruFocusBorder.primary(
-            borderRadius: BorderRadius.circular(
-              kAppearancePreviewRadius + ringExtent,
-            ),
+            borderRadius: BorderRadius.circular(kAppearancePreviewRadius),
+            borderWidth: kAppearanceStyleFocusWidth,
+            borderStrokeAlign: kAppearanceStyleFocusStrokeAlign,
             child: InkWell(
               onTap: onPressed,
               excludeFromSemantics: true,

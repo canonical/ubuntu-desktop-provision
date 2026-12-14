@@ -57,6 +57,22 @@ const kAppearanceStyleSelectionGap = 3.0;
 /// The width of a selected style preview border.
 const kAppearanceStyleSelectionWidth = 2.0;
 
+/// The gap between the selection ring and the focus ring around a style preview.
+const kAppearanceStyleFocusGap = 1.0;
+
+/// The distance from a style preview's edge to the inner edge of its focus ring.
+const kAppearanceStyleFocusOffset = kAppearanceStyleSelectionGap +
+    kAppearanceStyleSelectionWidth +
+    kAppearanceStyleFocusGap;
+
+/// The width of the focus ring around a style preview.
+const kAppearanceStyleFocusWidth = 2.0;
+
+/// The stroke alignment that draws the style preview focus ring at
+/// [kAppearanceStyleFocusOffset].
+const kAppearanceStyleFocusStrokeAlign =
+    1 + 2 * kAppearanceStyleFocusOffset / kAppearanceStyleFocusWidth;
+
 /// The duration of the selection animations on the appearance page.
 const kAppearanceSelectionAnimationDuration = Duration(milliseconds: 150);
 

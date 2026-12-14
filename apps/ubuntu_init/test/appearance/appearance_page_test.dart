@@ -152,6 +152,58 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('draws the style focus ring outside the selection ring', (
+    tester,
+  ) async {
+    final model = buildAppearanceModel();
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final focusBorder = tester.widget<YaruFocusBorder>(
+      find.descendant(
+        of: find.byKey(const ValueKey('appearance-style-default')),
+        matching: find.byType(YaruFocusBorder),
+      ),
+    );
+
+    expect(
+      focusBorder.borderRadius,
+      BorderRadius.circular(kAppearancePreviewRadius),
+    );
+    expect(focusBorder.borderWidth, kAppearanceStyleFocusWidth);
+    expect(focusBorder.borderStrokeAlign, kAppearanceStyleFocusStrokeAlign);
+    expect(
+      kAppearanceStyleFocusWidth * (focusBorder.borderStrokeAlign! - 1) / 2,
+      kAppearanceStyleFocusOffset,
+    );
+    expect(
+      kAppearanceStyleFocusOffset,
+      greaterThan(
+        kAppearanceStyleSelectionGap + kAppearanceStyleSelectionWidth,
+      ),
+    );
+  });
+
+  testWidgets('uses the standard focus color for accent swatches', (
+    tester,
+  ) async {
+    final model = buildAppearanceModel();
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final focusBorder = tester.widget<YaruFocusBorder>(
+      find.descendant(
+        of: find.byKey(const ValueKey('appearance-accent-orange')),
+        matching: find.byType(YaruFocusBorder),
+      ),
+    );
+
+    expect(focusBorder.borderColor, isNull);
+    expect(focusBorder.borderStrokeAlign, BorderSide.strokeAlignOutside);
+  });
+
   testWidgets('selects style', (tester) async {
     final model = buildAppearanceModel();
 
