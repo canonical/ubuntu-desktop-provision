@@ -41,6 +41,8 @@
   "@appearanceAccentSlate": {},
   "appearanceAccentBrown": "Brown",
   "@appearanceAccentBrown": {},
+  "appearanceOledNote": "OLED screen detected. Dark style may save power.",
+  "@appearanceOledNote": {},
   "telemetryPageTitle": "Telemetry",
   "@telemetryPageTitle": {},
   "telemetryHeader": "Help improve {distro}",

@@ -5,7 +5,11 @@ import 'package:ubuntu_init/pages/appearance/appearance_accent.dart';
 import 'package:ubuntu_init/services.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
 
-typedef AppearanceState = ({AppearanceStyle style, AppearanceAccent accent});
+typedef AppearanceState = ({
+  AppearanceStyle style,
+  AppearanceAccent accent,
+  bool hasOledDisplay,
+});
 
 final appearanceModelProvider =
     NotifierProvider<AppearanceModel, AppearanceState>(
@@ -29,6 +33,7 @@ class AppearanceModel extends Notifier<AppearanceState> {
     return (
       style: AppearanceStyle.defaultStyle,
       accent: AppearanceAccent.orange,
+      hasOledDisplay: false,
     );
   }
 
@@ -36,6 +41,7 @@ class AppearanceModel extends Notifier<AppearanceState> {
     state = (
       style: settings.style,
       accent: _parseAccent(settings.accent),
+      hasOledDisplay: state.hasOledDisplay,
     );
   }
 
@@ -43,17 +49,30 @@ class AppearanceModel extends Notifier<AppearanceState> {
     final service = getService<AppearanceService>();
     final accent = await service.getAccent();
     final style = await service.getStyle();
-    state = (style: style, accent: _parseAccent(accent));
+    final hasOledDisplay = await getService<DisplayService>().hasOledDisplay();
+    state = (
+      style: style,
+      accent: _parseAccent(accent),
+      hasOledDisplay: hasOledDisplay,
+    );
     return true;
   }
 
   Future<void> setStyle(AppearanceStyle style) async {
-    state = (style: style, accent: state.accent);
+    state = (
+      style: style,
+      accent: state.accent,
+      hasOledDisplay: state.hasOledDisplay,
+    );
     await getService<AppearanceService>().setStyle(style);
   }
 
   Future<void> setAccent(AppearanceAccent accent) async {
-    state = (style: state.style, accent: accent);
+    state = (
+      style: state.style,
+      accent: accent,
+      hasOledDisplay: state.hasOledDisplay,
+    );
     await getService<AppearanceService>().setAccent(accent.name);
   }
 

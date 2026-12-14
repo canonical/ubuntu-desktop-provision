@@ -65,7 +65,6 @@ extension UbuntuInitPageTester on WidgetTester {
     expect(find.text(l10n.appearanceDescription), findsOneWidget);
     expect(find.text(l10n.appearanceStyleDefault), findsOneWidget);
     expect(find.text(l10n.appearanceStyleDark), findsOneWidget);
-    expect(find.text(kAppearanceDefaultNotePlaceholder), findsOneWidget);
     expect(find.text(l10n.appearanceAccentColor), findsOneWidget);
 
     if (style != null) {

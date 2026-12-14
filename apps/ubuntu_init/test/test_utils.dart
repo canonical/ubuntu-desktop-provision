@@ -65,6 +65,16 @@ InitModel buildInitModel({List<String>? pages}) {
   return model;
 }
 
+class FakeDisplayService implements DisplayService {
+  FakeDisplayService({bool hasOledDisplay = false})
+      : _hasOledDisplay = hasOledDisplay;
+
+  final bool _hasOledDisplay;
+
+  @override
+  Future<bool> hasOledDisplay() async => _hasOledDisplay;
+}
+
 @GenerateMocks([
   AppearanceService,
   PrivacyService,

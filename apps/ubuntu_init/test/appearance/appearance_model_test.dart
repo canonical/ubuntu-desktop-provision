@@ -35,6 +35,7 @@ void main() {
     when(service.getStyle())
         .thenAnswer((_) async => AppearanceStyle.defaultStyle);
     registerMockService<AppearanceService>(service);
+    registerMockService<DisplayService>(FakeDisplayService());
     addTearDown(resetAllServices);
 
     final container = ProviderContainer();
@@ -52,6 +53,10 @@ void main() {
       container.read(appearanceModelProvider).style,
       AppearanceStyle.defaultStyle,
     );
+    expect(
+      container.read(appearanceModelProvider).hasOledDisplay,
+      isFalse,
+    );
     verify(service.getAccent()).called(1);
     verify(service.getStyle()).called(1);
   });
@@ -61,6 +66,7 @@ void main() {
     when(service.getAccent()).thenAnswer((_) async => 'orange');
     when(service.getStyle()).thenAnswer((_) async => AppearanceStyle.dark);
     registerMockService<AppearanceService>(service);
+    registerMockService<DisplayService>(FakeDisplayService());
     addTearDown(resetAllServices);
 
     final container = ProviderContainer();
@@ -74,12 +80,34 @@ void main() {
     verify(service.getStyle()).called(1);
   });
 
+  test('init detects an OLED display', () async {
+    final service = MockAppearanceService();
+    when(service.getAccent()).thenAnswer((_) async => 'orange');
+    when(service.getStyle())
+        .thenAnswer((_) async => AppearanceStyle.defaultStyle);
+    registerMockService<AppearanceService>(service);
+    registerMockService<DisplayService>(
+      FakeDisplayService(hasOledDisplay: true),
+    );
+    addTearDown(resetAllServices);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    await container.read(appearanceModelProvider.notifier).init();
+    expect(
+      container.read(appearanceModelProvider).hasOledDisplay,
+      isTrue,
+    );
+  });
+
   test('init falls back to orange for an unknown accent', () async {
     final service = MockAppearanceService();
     when(service.getAccent()).thenAnswer((_) async => 'chartreuse');
     when(service.getStyle())
         .thenAnswer((_) async => AppearanceStyle.defaultStyle);
     registerMockService<AppearanceService>(service);
+    registerMockService<DisplayService>(FakeDisplayService());
     addTearDown(resetAllServices);
 
     final container = ProviderContainer();

@@ -63,7 +63,7 @@ void main() {
     expect(find.text(l10n.appearanceDescription), findsOneWidget);
     expect(find.text(l10n.appearanceStyleDefault), findsOneWidget);
     expect(find.text(l10n.appearanceStyleDark), findsOneWidget);
-    expect(find.text(kAppearanceDefaultNotePlaceholder), findsOneWidget);
+    expect(find.text(l10n.appearanceOledNote), findsNothing);
     expect(find.text(l10n.appearanceAccentColor), findsOneWidget);
     expect(find.byType(AppearancePreview), findsNWidgets(2));
     expect(
@@ -80,6 +80,36 @@ void main() {
         findsOneWidget,
       );
     }
+  });
+
+  testWidgets('shows the OLED note on OLED displays', (tester) async {
+    final model = buildAppearanceModel(hasOledDisplay: true);
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AppearancePage));
+    final l10n = AppearanceLocalizations.of(context);
+
+    expect(find.text(l10n.appearanceOledNote), findsOneWidget);
+  });
+
+  testWidgets('exposes the OLED note to screen readers', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final model = buildAppearanceModel(hasOledDisplay: true);
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AppearancePage));
+    final l10n = AppearanceLocalizations.of(context);
+
+    expect(
+      find.bySemanticsLabel(RegExp(RegExp.escape(l10n.appearanceOledNote))),
+      findsOneWidget,
+    );
+
+    semantics.dispose();
   });
 
   testWidgets('labels the appearance groups', (tester) async {

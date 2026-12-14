@@ -127,14 +127,16 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                     );
                   },
                 ),
-                const SizedBox(height: kWizardSpacing / 2),
-                Text(
-                  kAppearanceDefaultNotePlaceholder,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: secondaryTextColor,
+                if (model.hasOledDisplay) ...[
+                  const SizedBox(height: kWizardSpacing / 2),
+                  Text(
+                    l10n.appearanceOledNote,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: secondaryTextColor,
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: kAppearanceSectionSpacing),
                 Semantics(
                   container: true,

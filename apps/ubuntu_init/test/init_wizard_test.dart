@@ -46,6 +46,7 @@ void main() {
     when(appearanceService.getStyle())
         .thenAnswer((_) async => AppearanceStyle.defaultStyle);
     registerMockService<AppearanceService>(appearanceService);
+    registerMockService<DisplayService>(FakeDisplayService());
     registerMockService<ThemeVariantService>(MockThemeVariantService());
   });
 

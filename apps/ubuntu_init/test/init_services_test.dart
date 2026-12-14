@@ -19,6 +19,7 @@ void main() {
     expect(tryGetService<AppearanceService>(), isNotNull);
     expect(tryGetService<ArgResults>(), isNotNull);
     expect(tryGetService<ConfigService>(), isNotNull);
+    expect(tryGetService<DisplayService>(), isNotNull);
     expect(tryGetService<GeoService>(), isNotNull);
     expect(tryGetService<IdentityService>(), isNotNull);
     expect(tryGetService<KeyboardService>(), isNotNull);

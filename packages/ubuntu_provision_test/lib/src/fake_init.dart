@@ -16,6 +16,7 @@ Future<void> registerFakeInitServices({
   List<String> locale = const ['LANG=C.UTF-8'],
   KeyboardSetting keyboard = const KeyboardSetting(layout: 'us'),
   String timezone = 'Etc/UTC',
+  bool hasOledDisplay = false,
 }) async {
   final tempDir = Directory.systemTemp.createTempSync('ubuntu_init-');
   addTearDown(() => tempDir.deleteSync(recursive: true));
@@ -43,6 +44,9 @@ color-scheme='default'
     (s) => GSettings(s, backend: keyfile),
   );
   registerService<AppearanceService>(GtkAppearanceService.new);
+  registerService<DisplayService>(
+    () => DrmDisplayService(probe: () => hasOledDisplay),
+  );
 
   registerService<AccessibilityService>(
     () => ProvdAccessibilityService(client: _FakeProvdAccessibilityClient()),
