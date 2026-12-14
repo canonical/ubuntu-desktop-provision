@@ -10,5 +10,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Check consistency of subiquity deps in snapcraft.yaml
+      - name: Check consistency of subiquity deps and launcher Python version
         run: scripts/subiquity-check.sh

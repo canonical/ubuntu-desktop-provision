@@ -40,5 +40,45 @@ if [[ -n "$DEP_DIFF" ]]; then
     exit 1
 fi
 
+# Ensure the Python interpreter used by the subiquity-server launcher matches
+# the one shipped in the snap. This catches base/Python bumps that update
+# snapcraft.yaml but forget the launcher wrapper.
+LAUNCHER_VERSIONS=$(grep -v '^[[:space:]]*#' snap/local/subiquity-server | grep -oE 'python3\.[0-9]+' | sort -u)
+if [ -z "$LAUNCHER_VERSIONS" ] || [ "$(printf '%s\n' "$LAUNCHER_VERSIONS" | wc -l)" -ne 1 ]; then
+    echo "Expected exactly one Python version in snap/local/subiquity-server, found: ${LAUNCHER_VERSIONS:-none}"
+    exit 1
+fi
+LAUNCHER_PYTHON=$LAUNCHER_VERSIONS
+
+SNAP_VERSIONS=$(grep -v '^[[:space:]]*#' snap/snapcraft.yaml | grep -oE 'python3\.[0-9]+' | sort -u)
+if [ "$SNAP_VERSIONS" != "$LAUNCHER_PYTHON" ]; then
+    echo "Python version mismatch: snap/local/subiquity-server uses ${LAUNCHER_PYTHON}, snapcraft.yaml uses ${SNAP_VERSIONS:-none}"
+    exit 1
+fi
+
+if ! grep -Fqx "export PYTHON=\$SNAP/usr/bin/${LAUNCHER_PYTHON}" snap/local/subiquity-server; then
+    echo "snap/local/subiquity-server does not export PYTHON=\$SNAP/usr/bin/${LAUNCHER_PYTHON}"
+    exit 1
+fi
+
+if ! grep -Fq "\$SNAP/lib/${LAUNCHER_PYTHON}/site-packages" snap/local/subiquity-server; then
+    echo "snap/local/subiquity-server does not reference \$SNAP/lib/${LAUNCHER_PYTHON}/site-packages"
+    exit 1
+fi
+
+if ! grep -v '^[[:space:]]*#' snap/snapcraft.yaml | grep -Fq "\$SNAP/usr/bin/${LAUNCHER_PYTHON}"; then
+    echo "snapcraft.yaml does not use \$SNAP/usr/bin/${LAUNCHER_PYTHON}"
+    exit 1
+fi
+
+for pkg in "${LAUNCHER_PYTHON}-minimal" "lib${LAUNCHER_PYTHON}-minimal"; do
+    if ! grep -v '^[[:space:]]*#' snap/snapcraft.yaml | grep -Fq -- "- ${pkg}"; then
+        echo "Missing stage package ${pkg} in snap/snapcraft.yaml"
+        exit 1
+    fi
+done
+
+echo "Launcher Python check passed."
+
 
 echo "Dependency check passed."
