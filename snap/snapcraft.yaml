@@ -330,6 +330,16 @@ parts:
       - usr/lib/${CRAFT_ARCH_TRIPLET}/dri
       - usr/share/drirc.d
       - usr/lib/${CRAFT_ARCH_TRIPLET}/libgallium*
+      # mesa-libgallium's dependencies are staged by this part but were
+      # previously filtered out of the final snap. Keep them bundled so the
+      # snap's EGL stack does not depend on host library versions (e.g. LLVM
+      # 22 in the core26 build environment vs LLVM 23 on a 27.04 host).
+      - usr/lib/${CRAFT_ARCH_TRIPLET}/libLLVM*.so.*
+      - usr/lib/${CRAFT_ARCH_TRIPLET}/libdrm_amdgpu*.so.*
+      - usr/lib/${CRAFT_ARCH_TRIPLET}/libdrm_intel*.so.*
+      - usr/lib/${CRAFT_ARCH_TRIPLET}/libsensors*.so.*
+      - usr/lib/${CRAFT_ARCH_TRIPLET}/libxcb-sync*.so.*
+      - usr/lib/${CRAFT_ARCH_TRIPLET}/libz3*.so.*
 
   version:
     plugin: nil
