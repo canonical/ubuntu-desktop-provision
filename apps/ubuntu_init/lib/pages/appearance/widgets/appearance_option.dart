@@ -85,6 +85,7 @@ class AppearanceOption extends StatelessWidget {
             ),
             child: InkWell(
               onTap: onPressed,
+              excludeFromSemantics: true,
               hoverColor: Colors.transparent,
               highlightColor: Colors.transparent,
               splashColor: Colors.transparent,
@@ -95,7 +96,9 @@ class AppearanceOption extends StatelessWidget {
           ),
         ),
         const SizedBox(height: kAppearanceStyleLabelSpacing),
-        Text(label, style: theme.textTheme.bodyMedium),
+        ExcludeSemantics(
+          child: Text(label, style: theme.textTheme.bodyMedium),
+        ),
       ],
     );
 
@@ -106,7 +109,7 @@ class AppearanceOption extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       label: label,
       onTap: onPressed,
-      child: ExcludeSemantics(child: content),
+      child: content,
     );
   }
 }

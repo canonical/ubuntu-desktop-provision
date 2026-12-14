@@ -34,6 +34,7 @@ class AppearanceAccentSwatch extends StatelessWidget {
 
     final content = InkWell(
       onTap: onPressed,
+      excludeFromSemantics: true,
       hoverColor: Colors.transparent,
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
@@ -88,19 +89,19 @@ class AppearanceAccentSwatch extends StatelessWidget {
 
     return Tooltip(
       message: label,
+      excludeFromSemantics: true,
       child: Semantics(
+        container: true,
         button: true,
         checked: selected,
         inMutuallyExclusiveGroup: true,
         label: label,
         onTap: onPressed,
-        child: ExcludeSemantics(
-          child: YaruFocusBorder.primary(
-            borderRadius: BorderRadius.circular(outerSize / 2),
-            borderColor: theme.colorScheme.primary.withValues(alpha: 0.3),
-            borderStrokeAlign: BorderSide.strokeAlignOutside,
-            child: content,
-          ),
+        child: YaruFocusBorder.primary(
+          borderRadius: BorderRadius.circular(outerSize / 2),
+          borderColor: theme.colorScheme.primary.withValues(alpha: 0.3),
+          borderStrokeAlign: BorderSide.strokeAlignOutside,
+          child: content,
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,6 +95,59 @@ void main() {
 
     expect(find.bySemanticsLabel(l10n.appearanceStyleLabel), findsOneWidget);
     expect(find.bySemanticsLabel(l10n.appearanceAccentColor), findsOneWidget);
+
+    semantics.dispose();
+  });
+
+  testWidgets('exposes focus state for style options and swatches', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+
+    final model = buildAppearanceModel();
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AppearancePage));
+    final l10n = AppearanceLocalizations.of(context);
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(l10n.appearanceStyleDefault)),
+      isSemantics(
+        label: l10n.appearanceStyleDefault,
+        isButton: true,
+        hasCheckedState: true,
+        isChecked: true,
+        isInMutuallyExclusiveGroup: true,
+        isFocusable: true,
+        isFocused: false,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(l10n.appearanceAccentOrange)),
+      isSemantics(
+        label: l10n.appearanceAccentOrange,
+        isButton: true,
+        hasCheckedState: true,
+        isChecked: true,
+        isInMutuallyExclusiveGroup: true,
+        isFocusable: true,
+        isFocused: false,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(l10n.appearanceStyleDefault)),
+      isSemantics(isFocused: true),
+    );
 
     semantics.dispose();
   });
