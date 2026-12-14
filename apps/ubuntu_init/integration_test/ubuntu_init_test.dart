@@ -25,7 +25,10 @@ void main() {
     await tester.runApp(() => runInitApp([]));
 
     await tester.testWelcomePage();
-    await tester.testAppearancePage();
+    await tester.testAppearancePage(
+      style: AppearanceStyle.dark,
+      accent: 'blue',
+    );
     await tester.testLocalePage(language: 'Deutsch');
     await expectLocale('de_DE.UTF-8');
 

@@ -77,6 +77,7 @@ extension UbuntuInitPageTester on WidgetTester {
       await pumpAndSettle();
       await tap(finder);
       await pumpAndSettle();
+      expect(widget<AppearanceOption>(finder).selected, isTrue);
     }
 
     if (accent != null) {
@@ -85,6 +86,7 @@ extension UbuntuInitPageTester on WidgetTester {
       await pumpAndSettle();
       await tap(finder);
       await pumpAndSettle();
+      expect(widget<AppearanceAccentSwatch>(finder).selected, isTrue);
     }
 
     if (screenshot != null) {
