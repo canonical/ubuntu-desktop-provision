@@ -42,6 +42,11 @@ void main() {
       kAppearancePreviewBorderDark,
       const Color.fromARGB(255, 59, 59, 59),
     );
+    expect(
+      kAppearanceDescriptionDark,
+      const Color.fromARGB(255, 224, 224, 224),
+    );
+    expect(kAppearanceAccentSwatchLayoutGap, 4.0);
   });
 
   testWidgets('shows appearance content', (tester) async {

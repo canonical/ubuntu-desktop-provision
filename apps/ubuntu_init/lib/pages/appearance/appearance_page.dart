@@ -30,6 +30,10 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     final model = ref.watch(appearanceModelProvider);
     final notifier = ref.read(appearanceModelProvider.notifier);
     final theme = Theme.of(context);
+    final secondaryTextColor =
+        !theme.colorScheme.isHighContrast && theme.brightness == Brightness.dark
+            ? kAppearanceDescriptionDark
+            : theme.colorScheme.onSurfaceVariant;
 
     return WizardPage(
       title: YaruWindowTitleBar(
@@ -62,12 +66,12 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                     ),
                   ),
                 ),
-                const SizedBox(height: kWizardSpacing / 2),
+                const SizedBox(height: kAppearanceTitleDescriptionSpacing),
                 Text(
                   l10n.appearanceDescription,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    color: secondaryTextColor,
                   ),
                 ),
                 const SizedBox(height: kAppearanceSectionSpacing),
@@ -128,7 +132,7 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                   kAppearanceDefaultNotePlaceholder,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    color: secondaryTextColor,
                   ),
                 ),
                 const SizedBox(height: kAppearanceSectionSpacing),
@@ -148,8 +152,8 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                       const SizedBox(height: kWizardSpacing / 2),
                       Wrap(
                         alignment: WrapAlignment.center,
-                        spacing: kAppearanceAccentSwatchGap,
-                        runSpacing: kAppearanceAccentSwatchGap,
+                        spacing: kAppearanceAccentSwatchLayoutGap,
+                        runSpacing: kAppearanceAccentSwatchLayoutGap,
                         children: [
                           for (final accent in AppearanceAccent.values)
                             AppearanceAccentSwatch(

@@ -19,6 +19,10 @@ final kAppearancePreviewBorderLight =
 /// The border colour around an unselected dark style preview.
 const kAppearancePreviewBorderDark = YaruColors.inkstone;
 
+/// The description colour in the dark theme.
+final kAppearanceDescriptionDark =
+    YaruColors.porcelain.scale(lightness: -0.104);
+
 /// The maximum width of the style previews.
 const kAppearancePreviewMaxWidth = 640.0;
 
@@ -38,8 +42,14 @@ const kAppearancePreviewDesignHeight = 100.0;
 const kAppearancePreviewAspectRatio =
     kAppearancePreviewDesignWidth / kAppearancePreviewDesignHeight;
 
+/// The gap between the appearance title and description.
+const kAppearanceTitleDescriptionSpacing = 6.0;
+
 /// The gap between the main sections of the appearance page.
 const kAppearanceSectionSpacing = 24.0;
+
+/// The gap between a style preview and its label.
+const kAppearanceStyleLabelSpacing = 12.0;
 
 /// The gap between a style preview and its selection border.
 const kAppearanceStyleSelectionGap = 3.0;
@@ -53,8 +63,14 @@ const kAppearanceSelectionAnimationDuration = Duration(milliseconds: 150);
 /// The size of an accent colour swatch.
 const kAppearanceAccentSwatchSize = 32.0;
 
-/// The gap between accent colour swatches.
+/// The visual gap between accent colour disks.
 const kAppearanceAccentSwatchGap = 12.0;
+
+/// The layout gap between accent swatches, excluding their selection rings.
+const kAppearanceAccentSwatchLayoutGap = kAppearanceAccentSwatchGap -
+    2 *
+        (kAppearanceAccentSwatchSelectionGap +
+            kAppearanceAccentSwatchSelectionWidth);
 
 /// The width of the selected accent colour swatch ring.
 const kAppearanceAccentSwatchSelectionWidth = 2.0;

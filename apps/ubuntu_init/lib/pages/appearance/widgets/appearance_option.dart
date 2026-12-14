@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ubuntu_init/pages/appearance/appearance_constants.dart';
-import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 import 'package:yaru/yaru.dart';
 
 /// A selectable style preview with a label.
@@ -95,7 +94,7 @@ class AppearanceOption extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: kWizardSpacing / 2),
+        const SizedBox(height: kAppearanceStyleLabelSpacing),
         Text(label, style: theme.textTheme.bodyMedium),
       ],
     );
