@@ -248,6 +248,8 @@ parts:
       - libcairo2
       - libegl-mesa0
       - libegl1
+      # Stage mesa-libgallium directly instead of virtual libglapi-mesa; see https://github.com/canonical/ubuntu-desktop-provision/pull/1665
+      - mesa-libgallium
       # Needed for the dri drivers see https://github.com/canonical/ubuntu-desktop-installer/issues/2391
       - libelf1t64
       - libgl1
@@ -264,7 +266,6 @@ parts:
       - libdatrie1
       - libdrm2
       - libgbm1
-      - libglapi-mesa
       - libgraphite2-3
       - libxshmfence1
       - libpciaccess0
@@ -277,6 +278,7 @@ parts:
       - usr/lib/*/libEGL*.so.*
       - usr/lib/*/libGL*.so.*
       - usr/lib/*/libX*.so.*
+      - usr/lib/*/libLLVM*.so.*
       - usr/lib/*/liba*.so.*
       - usr/lib/*/libcairo*.so.*
       - usr/lib/*/libe*.so.*
@@ -297,6 +299,7 @@ parts:
       - usr/lib/*/libglapi*.so.*
       - usr/lib/*/libgraphite2*.so.*
       - usr/lib/*/libxshmfence*.so.*
+      - usr/lib/*/libz3*.so.*
       - usr/lib/*/libpciaccess*.so.*
       - usr/lib/*/libsensors*.so.*
       - usr/lib/*/libvulkan*.so.*
