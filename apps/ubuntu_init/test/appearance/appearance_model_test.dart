@@ -10,6 +10,23 @@ import 'package:ubuntu_service/ubuntu_service.dart';
 import 'test_appearance.dart';
 
 void main() {
+  test('copyWith keeps unspecified state fields', () {
+    const state = AppearanceState(
+      style: AppearanceStyle.dark,
+      accent: AppearanceAccent.blue,
+      hasOledDisplay: true,
+    );
+
+    expect(
+      state.copyWith(accent: AppearanceAccent.teal),
+      const AppearanceState(
+        style: AppearanceStyle.dark,
+        accent: AppearanceAccent.teal,
+        hasOledDisplay: true,
+      ),
+    );
+  });
+
   test('init reads the current accent and style', () async {
     final service = MockAppearanceService();
     when(service.getAccent()).thenAnswer((_) async => 'blue');

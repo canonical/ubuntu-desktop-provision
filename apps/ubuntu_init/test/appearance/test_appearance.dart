@@ -30,7 +30,7 @@ class _TestAppearanceModel extends AppearanceModel {
   final bool hasOledDisplay;
 
   @override
-  AppearanceState build() => (
+  AppearanceState build() => AppearanceState(
         style: style,
         accent: accent,
         hasOledDisplay: hasOledDisplay,
@@ -41,19 +41,11 @@ class _TestAppearanceModel extends AppearanceModel {
 
   @override
   Future<void> setStyle(AppearanceStyle style) async {
-    state = (
-      style: style,
-      accent: state.accent,
-      hasOledDisplay: state.hasOledDisplay,
-    );
+    state = state.copyWith(style: style);
   }
 
   @override
   Future<void> setAccent(AppearanceAccent accent) async {
-    state = (
-      style: state.style,
-      accent: accent,
-      hasOledDisplay: state.hasOledDisplay,
-    );
+    state = state.copyWith(accent: accent);
   }
 }

@@ -1,14 +1,46 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart';
 import 'package:ubuntu_init/services.dart';
 import 'package:ubuntu_service/ubuntu_service.dart';
 
-typedef AppearanceState = ({
-  AppearanceStyle style,
-  AppearanceAccent accent,
-  bool hasOledDisplay,
-});
+@immutable
+class AppearanceState {
+  const AppearanceState({
+    required this.style,
+    required this.accent,
+    required this.hasOledDisplay,
+  });
+
+  final AppearanceStyle style;
+  final AppearanceAccent accent;
+  final bool hasOledDisplay;
+
+  AppearanceState copyWith({
+    AppearanceStyle? style,
+    AppearanceAccent? accent,
+    bool? hasOledDisplay,
+  }) {
+    return AppearanceState(
+      style: style ?? this.style,
+      accent: accent ?? this.accent,
+      hasOledDisplay: hasOledDisplay ?? this.hasOledDisplay,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is AppearanceState &&
+            other.style == style &&
+            other.accent == accent &&
+            other.hasOledDisplay == hasOledDisplay;
+  }
+
+  @override
+  int get hashCode => Object.hash(style, accent, hasOledDisplay);
+}
 
 final appearanceModelProvider =
     NotifierProvider<AppearanceModel, AppearanceState>(
@@ -28,7 +60,7 @@ class AppearanceModel extends Notifier<AppearanceState> {
       );
     }
     ref.onDispose(() => unawaited(_settingsSubscription?.cancel()));
-    return (
+    return const AppearanceState(
       style: AppearanceStyle.defaultStyle,
       accent: AppearanceAccent.orange,
       hasOledDisplay: false,
@@ -36,10 +68,9 @@ class AppearanceModel extends Notifier<AppearanceState> {
   }
 
   void _applySettings(AppearanceSettings settings) {
-    state = (
+    state = state.copyWith(
       style: settings.style,
       accent: _parseAccent(settings.accent),
-      hasOledDisplay: state.hasOledDisplay,
     );
   }
 
@@ -48,7 +79,7 @@ class AppearanceModel extends Notifier<AppearanceState> {
     final accent = await service.getAccent();
     final style = await service.getStyle();
     final hasOledDisplay = await getService<DisplayService>().hasOledDisplay();
-    state = (
+    state = state.copyWith(
       style: style,
       accent: _parseAccent(accent),
       hasOledDisplay: hasOledDisplay,
@@ -57,20 +88,12 @@ class AppearanceModel extends Notifier<AppearanceState> {
   }
 
   Future<void> setStyle(AppearanceStyle style) async {
-    state = (
-      style: style,
-      accent: state.accent,
-      hasOledDisplay: state.hasOledDisplay,
-    );
+    state = state.copyWith(style: style);
     await getService<AppearanceService>().setStyle(style);
   }
 
   Future<void> setAccent(AppearanceAccent accent) async {
-    state = (
-      style: state.style,
-      accent: accent,
-      hasOledDisplay: state.hasOledDisplay,
-    );
+    state = state.copyWith(accent: accent);
     await getService<AppearanceService>().setAccent(accent.name);
   }
 
