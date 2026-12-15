@@ -7,14 +7,19 @@ import 'package:ubuntu_utils/ubuntu_utils.dart';
 void main() {
   setUpAll(TestWidgetsFlutterBinding.ensureInitialized);
 
-  tearDown(resetAllServices);
+  tearDown(() async {
+    await tryGetService<AppearanceService>()?.close();
+    await resetAllServices();
+  });
 
   test('register init services', () async {
     await registerInitServices([]);
 
     expect(tryGetService<ActiveDirectoryService>(), isNotNull);
+    expect(tryGetService<AppearanceService>(), isNotNull);
     expect(tryGetService<ArgResults>(), isNotNull);
     expect(tryGetService<ConfigService>(), isNotNull);
+    expect(tryGetService<DisplayService>(), isNotNull);
     expect(tryGetService<GeoService>(), isNotNull);
     expect(tryGetService<IdentityService>(), isNotNull);
     expect(tryGetService<KeyboardService>(), isNotNull);

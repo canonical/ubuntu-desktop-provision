@@ -36,7 +36,7 @@ class TimezonePage extends ConsumerWidget with ProvisioningPage {
     return WizardPage(
       title: YaruWindowTitleBar(
         title: Semantics(
-          // TODO: Re-enable `header: true` once upstream Flutter Linux AT-SPI bug is fixed. https://github.com/flutter/flutter/issues/184568
+          header: true,
           child: Text(lang.timezonePageTitle),
         ),
         closeSemanticLabel: lang.closeIconSemanticLabel,

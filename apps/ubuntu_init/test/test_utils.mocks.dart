@@ -6,10 +6,11 @@
 import 'dart:async' as _i4;
 
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i5;
+import 'package:mockito/src/dummies.dart' as _i6;
+import 'package:ubuntu_init/services/appearance.dart' as _i5;
 import 'package:ubuntu_init/ubuntu_init.dart' as _i3;
 import 'package:ubuntu_provision/services.dart' as _i2;
-import 'package:ubuntu_utils/src/url_launcher.dart' as _i6;
+import 'package:ubuntu_utils/src/url_launcher.dart' as _i7;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -34,6 +35,64 @@ class _FakeProductInfo_0 extends _i1.SmartFake implements _i2.ProductInfo {
           parent,
           parentInvocation,
         );
+}
+
+/// A class which mocks [AppearanceService].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockAppearanceService extends _i1.Mock implements _i3.AppearanceService {
+  MockAppearanceService() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i4.Future<_i5.AppearanceStyle> getStyle() => (super.noSuchMethod(
+        Invocation.method(
+          #getStyle,
+          [],
+        ),
+        returnValue: _i4.Future<_i5.AppearanceStyle>.value(
+            _i5.AppearanceStyle.defaultStyle),
+      ) as _i4.Future<_i5.AppearanceStyle>);
+
+  @override
+  _i4.Future<void> setStyle(_i5.AppearanceStyle? style) => (super.noSuchMethod(
+        Invocation.method(
+          #setStyle,
+          [style],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
+  _i4.Future<String?> getAccent() => (super.noSuchMethod(
+        Invocation.method(
+          #getAccent,
+          [],
+        ),
+        returnValue: _i4.Future<String?>.value(),
+      ) as _i4.Future<String?>);
+
+  @override
+  _i4.Future<void> setAccent(String? accent) => (super.noSuchMethod(
+        Invocation.method(
+          #setAccent,
+          [accent],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
+  _i4.Future<void> close() => (super.noSuchMethod(
+        Invocation.method(
+          #close,
+          [],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
 }
 
 /// A class which mocks [PrivacyService].
@@ -93,7 +152,7 @@ class MockProductService extends _i1.Mock implements _i2.ProductService {
           #getReleaseNotesURL,
           [languageCode],
         ),
-        returnValue: _i5.dummyValue<String>(
+        returnValue: _i6.dummyValue<String>(
           this,
           Invocation.method(
             #getReleaseNotesURL,
@@ -147,7 +206,7 @@ class MockProvdTelemetryService extends _i1.Mock
           #collect,
           [],
         ),
-        returnValue: _i4.Future<String>.value(_i5.dummyValue<String>(
+        returnValue: _i4.Future<String>.value(_i6.dummyValue<String>(
           this,
           Invocation.method(
             #collect,
@@ -180,7 +239,7 @@ class MockProvdTelemetryService extends _i1.Mock
 /// A class which mocks [UrlLauncher].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockUrlLauncher extends _i1.Mock implements _i6.UrlLauncher {
+class MockUrlLauncher extends _i1.Mock implements _i7.UrlLauncher {
   MockUrlLauncher() {
     _i1.throwOnMissingStub(this);
   }

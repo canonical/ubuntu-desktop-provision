@@ -1,3 +1,7 @@
+export 'pages/appearance/appearance_l10n.dart';
+export 'pages/appearance/appearance_model.dart';
+export 'pages/appearance/appearance_page.dart';
+export 'pages/appearance/appearance_widgets.dart';
 export 'pages/telemetry/telemetry_l10n.dart';
 export 'pages/telemetry/telemetry_model.dart';
 export 'pages/telemetry/telemetry_page.dart';

@@ -286,7 +286,7 @@ class _Headline extends StatelessWidget {
             child: FocusBorderFocus(
               autofocus: true,
               child: Semantics(
-                // TODO: Re-enable `header: true` once upstream Flutter Linux AT-SPI bug is fixed. https://github.com/flutter/flutter/issues/184568
+                header: true,
                 child: Text(
                   title,
                   style: theme.textTheme.titleLarge,

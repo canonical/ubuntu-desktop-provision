@@ -8,6 +8,7 @@ import 'package:ubuntu_wizard/ubuntu_wizard.dart';
 
 enum InitStep with RouteName {
   welcome(WelcomePage.new, hasPrevious: false),
+  appearance(AppearancePage.new, allowedToHide: true),
   locale(LocalePage.new),
   accessibility(AccessibilityPage.new, allowedToHide: true),
   keyboard(KeyboardPage.new),

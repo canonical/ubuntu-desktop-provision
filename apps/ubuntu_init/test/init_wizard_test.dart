@@ -36,9 +36,17 @@ import 'welcome/test_welcome.dart';
 void main() {
   LiveTestWidgetsFlutterBinding.ensureInitialized();
 
+  late MockAppearanceService appearanceService;
+
   setUp(() {
     YaruTestWindow.ensureInitialized(state: const YaruWindowState());
     setupMockPageConfig();
+    appearanceService = MockAppearanceService();
+    when(appearanceService.getAccent()).thenAnswer((_) async => null);
+    when(appearanceService.getStyle())
+        .thenAnswer((_) async => AppearanceStyle.defaultStyle);
+    registerMockService<AppearanceService>(appearanceService);
+    registerMockService<DisplayService>(FakeDisplayService());
     registerMockService<ThemeVariantService>(MockThemeVariantService());
   });
 
@@ -97,6 +105,26 @@ void main() {
     expect(find.byType(BackWizardButton), findsNothing);
 
     await tester.tap(find.text(kWelcomeStart));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppearancePage), findsOneWidget);
+    verify(appearanceService.getAccent()).called(1);
+    verify(appearanceService.getStyle()).called(1);
+
+    final accent = find.byKey(const ValueKey('appearance-accent-blue'));
+    await tester.ensureVisible(accent);
+    await tester.pumpAndSettle();
+    await tester.tap(accent);
+    await tester.pumpAndSettle();
+    verify(appearanceService.setAccent('blue')).called(1);
+
+    final darkStyle = find.byKey(const ValueKey('appearance-style-dark'));
+    await tester.ensureVisible(darkStyle);
+    await tester.pumpAndSettle();
+    await tester.tap(darkStyle);
+    await tester.pumpAndSettle();
+    verify(appearanceService.setStyle(AppearanceStyle.dark)).called(1);
+
+    await tester.tapNext();
     await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
 
@@ -196,7 +224,7 @@ void main() {
     await expectLater(windowClosed, completes);
   });
 
-  testWidgets('back from locale', (tester) async {
+  testWidgets('back from appearance', (tester) async {
     final initModel = buildInitModel();
     final welcomeModel = buildWelcomeModel();
     final localeModel = buildLocaleModel();
@@ -217,7 +245,15 @@ void main() {
 
     await tester.tap(find.text(kWelcomeStart));
     await tester.pumpAndSettle();
+    expect(find.byType(AppearancePage), findsOneWidget);
+
+    await tester.tapNext();
+    await tester.pumpAndSettle();
     expect(find.byType(LocalePage), findsOneWidget);
+
+    await tester.tapBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(AppearancePage), findsOneWidget);
 
     await tester.tapBack();
     await tester.pumpAndSettle();
