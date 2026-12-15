@@ -9,6 +9,7 @@ make_snap()
 {
 	cat >"$1" <<'EOF'
 #!/bin/sh
+printf '%s\n' "${DCONF_PROFILE:-}" > "$HOME/dconf-profile-env"
 python3 - "$HOME/desktop-provision/init.socket" <<'PY'
 import socket
 import sys
@@ -42,12 +43,32 @@ runtime=$tmp/runtime
 mkdir -p "$runtime"
 make_provd "$tmp/provd-ok"
 make_snap "$tmp/snap-ok"
+mkdir -p "$tmp/snap-rev"
+ln -s "$tmp/snap-rev" "$tmp/snap-current"
 home=$tmp/home-ok
 mkdir -p "$home"
 HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok UDIS_SNAP=$tmp/snap-ok \
-	UDIS_WAIT_SECONDS=2 "$launch"
+	UDIS_SNAP_CURRENT=$tmp/snap-current UDIS_WAIT_SECONDS=2 "$launch"
 test -d "$home/desktop-provision"
 test -d "$home/.cache"
+profile=$home/snap/ubuntu-desktop-init/common/ubuntu-desktop-init-session/dconf-profile
+test "$(cat "$profile")" = "user-db:user"
+test "$(cat "$home/dconf-profile-env")" = "$profile"
+test -s "$home/.config/dconf/user"
+cmp -s "$home/.config/dconf/user" /usr/share/ubuntu-desktop-init-session/empty-user-db
+test -L "$home/snap/ubuntu-desktop-init/snap-rev/.config/dconf/user"
+test "$(readlink "$home/snap/ubuntu-desktop-init/snap-rev/.config/dconf/user")" = \
+	'../../../../../.config/dconf/user'
+test "$(readlink -f "$home/snap/ubuntu-desktop-init/snap-rev/.config/dconf/user")" = \
+	"$home/.config/dconf/user"
+
+# An existing user dconf database is kept.
+home=$tmp/home-existing
+mkdir -p "$home/.config/dconf"
+printf 'existing\n' > "$home/.config/dconf/user"
+HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok UDIS_SNAP=$tmp/snap-ok \
+	UDIS_SNAP_CURRENT=$tmp/snap-current UDIS_WAIT_SECONDS=2 "$launch"
+test "$(cat "$home/.config/dconf/user")" = existing
 
 cat >"$tmp/provd-dead" <<'EOF'
 #!/bin/sh

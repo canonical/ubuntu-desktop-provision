@@ -5,7 +5,11 @@
 override_dh_auto_build:
 	mkdir -p data/usr/share/ubuntu-desktop-init-session
 	dconf compile data/usr/share/ubuntu-desktop-init-session/ubuntu-desktop-init-session debian/dconf-db/db.d
+	tmp=$$(mktemp -d); \
+	dconf compile data/usr/share/ubuntu-desktop-init-session/empty-user-db $$tmp; \
+	rmdir $$tmp
 
 override_dh_clean:
 	dh_clean
+	rm -f data/usr/share/ubuntu-desktop-init-session/empty-user-db
 	rm -f data/usr/share/ubuntu-desktop-init-session/ubuntu-desktop-init-session
