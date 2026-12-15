@@ -6,35 +6,30 @@ UDIS_PROVD=${UDIS_PROVD:-/usr/libexec/provd}
 UDIS_SNAP=${UDIS_SNAP:-/snap/bin/ubuntu-desktop-init}
 UDIS_WAIT_SECONDS=${UDIS_WAIT_SECONDS:-30}
 
+if [ ! -x "$UDIS_SNAP" ]; then
+	echo "ubuntu-desktop-init snap is not available: $UDIS_SNAP" >&2
+	exit 1
+fi
+
 mkdir -p "$HOME/desktop-provision" "$HOME/.cache"
 
-# Make a snap-visible dconf profile and share the session user's dconf
-# database with the confined snap. gsettings reads the user database file
-# directly, while dconf-service writes it under the real home directory.
-# gsettings 0.2.x does not support file-db entries, so expose user-db only.
-snap_name=${UDIS_SNAP_NAME:-ubuntu-desktop-init}
+# The host dconf profile is not visible inside the confined snap, and
+# gsettings 0.2.x does not support file-db entries, so give the snap a
+# user-db-only profile in its common data directory.
+snap_name=$(basename "$UDIS_SNAP")
+snap_name=${snap_name%%.*}
 dconf_profile_dir="$HOME/snap/$snap_name/common/ubuntu-desktop-init-session"
 mkdir -p "$dconf_profile_dir"
 printf 'user-db:user\n' > "$dconf_profile_dir/dconf-profile"
 chmod 644 "$dconf_profile_dir/dconf-profile"
 
+# The session user's home is new on every boot. Make sure the user database
+# exists so the snap's desktop-launch links it into the snap's data directory
+# and gsettings can read it before dconf-service first writes it.
 mkdir -p "$HOME/.config/dconf"
 if [ ! -s "$HOME/.config/dconf/user" ]; then
 	install -m 600 /usr/share/ubuntu-desktop-init-session/empty-user-db \
 		"$HOME/.config/dconf/user"
-fi
-
-snap_current=${UDIS_SNAP_CURRENT:-/snap/$snap_name/current}
-if [ -L "$snap_current" ]; then
-	snap_revision=$(basename "$(readlink -f "$snap_current")")
-	snap_dconf_dir="$HOME/snap/$snap_name/$snap_revision/.config/dconf"
-	mkdir -p "$snap_dconf_dir"
-	ln -sfn '../../../../../.config/dconf/user' "$snap_dconf_dir/user"
-fi
-
-if [ ! -x "$UDIS_SNAP" ]; then
-	echo "ubuntu-desktop-init snap is not available: $UDIS_SNAP" >&2
-	exit 1
 fi
 
 "$UDIS_PROVD" &

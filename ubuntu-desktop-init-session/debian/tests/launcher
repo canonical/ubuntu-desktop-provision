@@ -44,12 +44,12 @@ runtime=$tmp/runtime
 mkdir -p "$runtime"
 make_provd "$tmp/provd-ok"
 make_snap "$tmp/snap-ok"
-mkdir -p "$tmp/snap-rev"
-ln -s "$tmp/snap-rev" "$tmp/snap-current"
+mkdir -p "$tmp/bin"
+make_snap "$tmp/bin/ubuntu-desktop-init"
 home=$tmp/home-ok
 mkdir -p "$home"
-HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok UDIS_SNAP=$tmp/snap-ok \
-	UDIS_SNAP_CURRENT=$tmp/snap-current UDIS_WAIT_SECONDS=2 \
+HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok \
+	UDIS_SNAP=$tmp/bin/ubuntu-desktop-init UDIS_WAIT_SECONDS=2 \
 	DCONF_PROFILE=gnome-initial-setup "$launch"
 test -d "$home/desktop-provision"
 test -d "$home/.cache"
@@ -60,19 +60,18 @@ test "$(cat "$home/dconf-profile-env")" = "$profile"
 test "$(cat "$home/provd-dconf-profile-env")" = gnome-initial-setup
 test -s "$home/.config/dconf/user"
 cmp -s "$home/.config/dconf/user" /usr/share/ubuntu-desktop-init-session/empty-user-db
-test -L "$home/snap/ubuntu-desktop-init/snap-rev/.config/dconf/user"
-test "$(readlink "$home/snap/ubuntu-desktop-init/snap-rev/.config/dconf/user")" = \
-	'../../../../../.config/dconf/user'
-test "$(readlink -f "$home/snap/ubuntu-desktop-init/snap-rev/.config/dconf/user")" = \
-	"$home/.config/dconf/user"
 
-# An existing user dconf database is kept.
+# An existing user dconf database is kept, and the snap name is taken from
+# the snap/app command name.
+make_snap "$tmp/bin/ubuntu-desktop-init.app"
 home=$tmp/home-existing
 mkdir -p "$home/.config/dconf"
 printf 'existing\n' > "$home/.config/dconf/user"
-HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok UDIS_SNAP=$tmp/snap-ok \
-	UDIS_SNAP_CURRENT=$tmp/snap-current UDIS_WAIT_SECONDS=2 "$launch"
+HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok \
+	UDIS_SNAP=$tmp/bin/ubuntu-desktop-init.app UDIS_WAIT_SECONDS=2 "$launch"
 test "$(cat "$home/.config/dconf/user")" = existing
+profile=$home/snap/ubuntu-desktop-init/common/ubuntu-desktop-init-session/dconf-profile
+test "$(cat "$home/dconf-profile-env")" = "$profile"
 
 cat >"$tmp/provd-dead" <<'EOF'
 #!/bin/sh
@@ -107,5 +106,8 @@ if HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-silent UDIS_SNAP=$t
 	echo "launcher accepted a missing snap" >&2
 	exit 1
 fi
+test ! -e "$home/desktop-provision"
+test ! -e "$home/snap"
+test ! -e "$home/.config/dconf/user"
 
 echo OK
