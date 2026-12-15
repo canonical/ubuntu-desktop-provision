@@ -26,6 +26,7 @@ make_provd()
 {
 	cat >"$1" <<'EOF'
 #!/bin/sh
+printf '%s\n' "${DCONF_PROFILE:-}" > "$HOME/provd-dconf-profile-env"
 exec python3 - "$HOME/desktop-provision/init.socket" <<'PY'
 import socket
 import sys
@@ -48,12 +49,15 @@ ln -s "$tmp/snap-rev" "$tmp/snap-current"
 home=$tmp/home-ok
 mkdir -p "$home"
 HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok UDIS_SNAP=$tmp/snap-ok \
-	UDIS_SNAP_CURRENT=$tmp/snap-current UDIS_WAIT_SECONDS=2 "$launch"
+	UDIS_SNAP_CURRENT=$tmp/snap-current UDIS_WAIT_SECONDS=2 \
+	DCONF_PROFILE=gnome-initial-setup "$launch"
 test -d "$home/desktop-provision"
 test -d "$home/.cache"
 profile=$home/snap/ubuntu-desktop-init/common/ubuntu-desktop-init-session/dconf-profile
 test "$(cat "$profile")" = "user-db:user"
 test "$(cat "$home/dconf-profile-env")" = "$profile"
+# provd runs on the host and keeps the session profile.
+test "$(cat "$home/provd-dconf-profile-env")" = gnome-initial-setup
 test -s "$home/.config/dconf/user"
 cmp -s "$home/.config/dconf/user" /usr/share/ubuntu-desktop-init-session/empty-user-db
 test -L "$home/snap/ubuntu-desktop-init/snap-rev/.config/dconf/user"

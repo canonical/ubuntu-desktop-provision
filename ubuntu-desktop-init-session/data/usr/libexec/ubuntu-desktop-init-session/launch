@@ -17,7 +17,6 @@ dconf_profile_dir="$HOME/snap/$snap_name/common/ubuntu-desktop-init-session"
 mkdir -p "$dconf_profile_dir"
 printf 'user-db:user\n' > "$dconf_profile_dir/dconf-profile"
 chmod 644 "$dconf_profile_dir/dconf-profile"
-export DCONF_PROFILE="$dconf_profile_dir/dconf-profile"
 
 mkdir -p "$HOME/.config/dconf"
 if [ ! -s "$HOME/.config/dconf/user" ]; then
@@ -62,4 +61,6 @@ while [ ! -S "$HOME/desktop-provision/init.socket" ]; do
 done
 
 trap - 0 1 2 3 15
-exec "$UDIS_SNAP"
+# Only the snap gets the generated profile; host processes such as provd keep
+# the session profile and its file-db.
+DCONF_PROFILE="$dconf_profile_dir/dconf-profile" exec "$UDIS_SNAP"
