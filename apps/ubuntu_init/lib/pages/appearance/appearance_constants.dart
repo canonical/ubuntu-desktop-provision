@@ -4,7 +4,7 @@ import 'package:yaru/yaru.dart';
 const kAppearancePreviewWindowLight = YaruColors.porcelain;
 
 /// The background colour of a dark style preview window.
-final kAppearancePreviewWindowDark = YaruColors.jet.scale(lightness: 0.018);
+const kAppearancePreviewWindowDark = YaruColors.jet;
 
 /// The title bar colour of a light style preview window.
 const kAppearancePreviewTitleBarLight = YaruColors.titleBarLight;
@@ -13,15 +13,10 @@ const kAppearancePreviewTitleBarLight = YaruColors.titleBarLight;
 const kAppearancePreviewTitleBarDark = YaruColors.titleBarDark;
 
 /// The border colour around an unselected light style preview.
-final kAppearancePreviewBorderLight =
-    YaruColors.porcelain.scale(lightness: -0.165);
+const kAppearancePreviewBorderLight = YaruColors.porcelain;
 
 /// The border colour around an unselected dark style preview.
 const kAppearancePreviewBorderDark = YaruColors.inkstone;
-
-/// The description colour in the dark theme.
-final kAppearanceDescriptionDark =
-    YaruColors.porcelain.scale(lightness: -0.104);
 
 /// The maximum width of the style previews.
 const kAppearancePreviewMaxWidth = 640.0;

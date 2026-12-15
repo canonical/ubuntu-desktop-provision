@@ -25,7 +25,7 @@ void main() {
     );
     expect(
       kAppearancePreviewWindowDark,
-      const Color.fromARGB(255, 36, 36, 36),
+      const Color.fromARGB(255, 32, 32, 32),
     );
     expect(
       kAppearancePreviewTitleBarLight,
@@ -37,15 +37,11 @@ void main() {
     );
     expect(
       kAppearancePreviewBorderLight,
-      const Color.fromARGB(255, 209, 209, 209),
+      const Color.fromARGB(255, 250, 250, 250),
     );
     expect(
       kAppearancePreviewBorderDark,
       const Color.fromARGB(255, 59, 59, 59),
-    );
-    expect(
-      kAppearanceDescriptionDark,
-      const Color.fromARGB(255, 224, 224, 224),
     );
     expect(kAppearanceAccentSwatchLayoutGap, 4.0);
   });

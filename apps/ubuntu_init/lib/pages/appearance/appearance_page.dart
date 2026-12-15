@@ -30,10 +30,6 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
     final model = ref.watch(appearanceModelProvider);
     final notifier = ref.read(appearanceModelProvider.notifier);
     final theme = Theme.of(context);
-    final secondaryTextColor =
-        !theme.colorScheme.isHighContrast && theme.brightness == Brightness.dark
-            ? kAppearanceDescriptionDark
-            : theme.colorScheme.onSurfaceVariant;
 
     return WizardPage(
       title: YaruWindowTitleBar(
@@ -71,7 +67,7 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                   l10n.appearanceDescription,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: secondaryTextColor,
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: kAppearanceSectionSpacing),
@@ -133,7 +129,7 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
                     l10n.appearanceOledNote,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: secondaryTextColor,
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
