@@ -105,7 +105,7 @@ class ErrorPage extends ConsumerWidget with ProvisioningPage {
                       FocusBorderFocus(
                         autofocus: true,
                         child: Semantics(
-                          // TODO: Re-enable `header: true` once upstream Flutter Linux AT-SPI bug is fixed. https://github.com/flutter/flutter/issues/184568
+                          header: true,
                           child: Text(
                             errorDetails?.title ?? lang.errorPageTitle,
                             style: Theme.of(context).textTheme.titleLarge,

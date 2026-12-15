@@ -125,6 +125,25 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('exposes the title as a header', (tester) async {
+    final semantics = tester.ensureSemantics();
+
+    final model = buildAppearanceModel();
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AppearancePage));
+    final l10n = AppearanceLocalizations.of(context);
+
+    expect(
+      tester.getSemantics(find.text(l10n.appearanceHeader)),
+      isSemantics(label: l10n.appearanceHeader, isHeader: true),
+    );
+
+    semantics.dispose();
+  });
+
   testWidgets('exposes focus state for style options and swatches', (
     tester,
   ) async {
