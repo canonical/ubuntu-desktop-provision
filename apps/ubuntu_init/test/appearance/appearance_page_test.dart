@@ -78,6 +78,19 @@ void main() {
     }
   });
 
+  testWidgets('hides the close button', (tester) async {
+    final model = buildAppearanceModel();
+
+    await tester.pumpApp((_) => buildPage(model));
+    await tester.pumpAndSettle();
+
+    final titleBar = tester.widget<YaruWindowTitleBar>(
+      find.byType(YaruWindowTitleBar),
+    );
+    expect(titleBar.isClosable, isFalse);
+    expect(titleBar.heroTag, isNull);
+  });
+
   testWidgets('shows the OLED note on OLED displays', (tester) async {
     final model = buildAppearanceModel(hasOledDisplay: true);
 

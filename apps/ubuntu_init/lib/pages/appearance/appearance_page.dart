@@ -33,6 +33,10 @@ class _AppearancePageState extends ConsumerState<AppearancePage> {
 
     return WizardPage(
       title: YaruWindowTitleBar(
+        isClosable: false,
+        // The window controls are absent on this page, so skip the shared
+        // title bar hero transition to pages that show them.
+        heroTag: null,
         title: Text(l10n.appearancePageTitle),
       ),
       bottomBar: WizardBar(
