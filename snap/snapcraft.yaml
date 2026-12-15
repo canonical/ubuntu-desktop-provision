@@ -6,10 +6,10 @@ description: |
   It comprises a Flutter-based UI and a go backend packaged separately as a deb.
 grade: stable
 confinement: strict
-base: core22
-architectures:
-  - build-on: amd64
-  - build-on: arm64
+base: core26
+platforms:
+  amd64:
+  arm64:
 
 apps:
   ubuntu-desktop-init:
@@ -19,11 +19,16 @@ apps:
     environment:
       LOG_LEVEL: debug
     plugs:
+      - account-control
+      - gsettings
       - hardware-observe
       - hostfs-usr-share-desktop-provision
+      - locale-control
       - run-provd-socket
       - network
       - network-manager
+      - timezone-control
+      - system-observe
       - var-log-installer
 
 parts:
@@ -31,7 +36,7 @@ parts:
     after: [flutter-git]
     plugin: nil
     source: .
-    source-commit: &commit-ref a5ec87697f7970411623841544ab2fb4e771e9f7
+    source-commit: &commit-ref face961357db6e3c778158703b8004b2e46d2c52
     source-type: git
     override-build: |
       set -eux
@@ -47,7 +52,7 @@ parts:
       # patch EULA directory path
       sed -i 's|/usr/share|/var/lib/snapd/hostfs/usr/share|'  packages/ubuntu_provision/lib/src/eula/eula_page.dart
 
-      cd packages/ubuntu_init
+      cd apps/ubuntu_init
       flutter build linux --release -v
       cp -r build/linux/*/release/bundle/* $CRAFT_PART_INSTALL/bin/
 
@@ -100,7 +105,7 @@ plugs:
   run-provd-socket:
     interface: system-files
     write:
-      - /run/gnome-initial-setup/desktop-provision/init.socket
+      - /run/gdm3/home/gnome-initial-setup/desktop-provision/init.socket
   hostfs-usr-share-desktop-provision:
     interface: system-files
     read:
