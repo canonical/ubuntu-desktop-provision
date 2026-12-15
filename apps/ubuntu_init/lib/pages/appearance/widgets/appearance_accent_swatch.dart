@@ -25,12 +25,26 @@ class AppearanceAccentSwatch extends StatelessWidget {
         2 *
             (kAppearanceAccentSwatchSelectionGap +
                 kAppearanceAccentSwatchSelectionWidth);
-    final gapSize =
-        kAppearanceAccentSwatchSize + 2 * kAppearanceAccentSwatchSelectionGap;
     final checkColor =
         ThemeData.estimateBrightnessForColor(accent.color) == Brightness.dark
             ? YaruColors.porcelain
             : YaruColors.jet;
+
+    final swatch = Container(
+      width: kAppearanceAccentSwatchSize,
+      height: kAppearanceAccentSwatchSize,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: accent.color,
+      ),
+      child: selected
+          ? Icon(
+              YaruIcons.checkmark,
+              size: kAppearanceAccentSwatchIconSize,
+              color: checkColor,
+            )
+          : null,
+    );
 
     final content = InkWell(
       onTap: onPressed,
@@ -52,36 +66,14 @@ class AppearanceAccentSwatch extends StatelessWidget {
                 height: outerSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
+                  color: theme.colorScheme.surface,
                   border: Border.all(
                     color: accent.color,
                     width: kAppearanceAccentSwatchSelectionWidth,
                   ),
                 ),
               ),
-            if (selected)
-              Container(
-                width: gapSize,
-                height: gapSize,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: theme.colorScheme.surface,
-                ),
-              ),
-            Container(
-              width: kAppearanceAccentSwatchSize,
-              height: kAppearanceAccentSwatchSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: accent.color,
-              ),
-              child: selected
-                  ? Icon(
-                      YaruIcons.checkmark,
-                      size: kAppearanceAccentSwatchIconSize,
-                      color: checkColor,
-                    )
-                  : null,
-            ),
+            swatch,
           ],
         ),
       ),
