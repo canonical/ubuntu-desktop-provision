@@ -13,19 +13,9 @@ fi
 
 mkdir -p "$HOME/desktop-provision" "$HOME/.cache"
 
-# The host dconf profile is not visible inside the confined snap, and
-# gsettings 0.2.x does not support file-db entries, so give the snap a
-# user-db-only profile in its common data directory.
-snap_name=$(basename "$UDIS_SNAP")
-snap_name=${snap_name%%.*}
-dconf_profile_dir="$HOME/snap/$snap_name/common/ubuntu-desktop-init-session"
-mkdir -p "$dconf_profile_dir"
-printf 'user-db:user\n' > "$dconf_profile_dir/dconf-profile"
-chmod 644 "$dconf_profile_dir/dconf-profile"
-
 # The session user's home is new on every boot. Make sure the user database
 # exists so the snap's desktop-launch links it into the snap's data directory
-# and gsettings can read it before dconf-service first writes it.
+# before dconf-service first writes it.
 mkdir -p "$HOME/.config/dconf"
 if [ ! -s "$HOME/.config/dconf/user" ]; then
 	install -m 600 /usr/share/ubuntu-desktop-init-session/empty-user-db \
@@ -56,6 +46,8 @@ while [ ! -S "$HOME/desktop-provision/init.socket" ]; do
 done
 
 trap - 0 1 2 3 15
-# Only the snap gets the generated profile; host processes such as provd keep
-# the session profile and its file-db.
-DCONF_PROFILE="$dconf_profile_dir/dconf-profile" exec "$UDIS_SNAP"
+# The session's dconf profile is not visible inside the confined snap. Without
+# DCONF_PROFILE the snap falls back to the default user-db:user profile, while
+# provd keeps the session profile and its file-db.
+unset DCONF_PROFILE
+exec "$UDIS_SNAP"
