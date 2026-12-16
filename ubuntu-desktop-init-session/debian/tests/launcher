@@ -10,7 +10,6 @@ make_snap()
 	cat >"$1" <<'EOF'
 #!/bin/sh
 printf '%s\n' "${DCONF_PROFILE-unset}" > "$HOME/dconf-profile-env"
-cat "$HOME/systemctl-args" > "$HOME/systemctl-args-at-snap" 2>/dev/null || true
 python3 - "$HOME/desktop-provision/init.socket" <<'PY'
 import socket
 import sys
@@ -41,16 +40,6 @@ EOF
 	chmod 755 "$1"
 }
 
-mkdir -p "$tmp/bin"
-cat >"$tmp/bin/systemctl" <<'EOF'
-#!/bin/sh
-printf '%s\n' "$*" > "$HOME/systemctl-args"
-exit "${SYSTEMCTL_RC:-0}"
-EOF
-chmod 755 "$tmp/bin/systemctl"
-PATH=$tmp/bin:$PATH
-export PATH
-
 runtime=$tmp/runtime
 mkdir -p "$runtime"
 make_provd "$tmp/provd-ok"
@@ -66,15 +55,6 @@ test "$(cat "$home/dconf-profile-env")" = unset
 test "$(cat "$home/provd-dconf-profile-env")" = gnome-initial-setup
 test -s "$home/.config/dconf/user"
 cmp -s "$home/.config/dconf/user" /usr/share/ubuntu-desktop-init-session/empty-user-db
-# dconf-service is started before the snap runs.
-test "$(cat "$home/systemctl-args-at-snap")" = "--user start dconf.service"
-
-# Failing to start dconf-service does not stop the snap from running.
-home=$tmp/home-nodconf
-mkdir -p "$home"
-HOME=$home XDG_RUNTIME_DIR=$runtime UDIS_PROVD=$tmp/provd-ok UDIS_SNAP=$tmp/snap-ok \
-	UDIS_WAIT_SECONDS=2 SYSTEMCTL_RC=1 "$launch"
-test -e "$home/dconf-profile-env"
 
 # An existing user dconf database is kept.
 home=$tmp/home-existing
@@ -120,6 +100,5 @@ fi
 test ! -e "$home/desktop-provision"
 test ! -e "$home/snap"
 test ! -e "$home/.config/dconf/user"
-test ! -e "$home/systemctl-args"
 
 echo OK

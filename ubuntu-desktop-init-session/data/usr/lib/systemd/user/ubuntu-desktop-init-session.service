@@ -3,7 +3,11 @@ Description=Ubuntu Desktop first-boot setup
 RefuseManualStart=yes
 RefuseManualStop=yes
 BindsTo=gnome-session.target
-After=gnome-session.target
+# dbus-daemon checks an activation request against the service's assumed
+# AppArmor label, which dconf does not set, so it denies the confined snap's
+# first write if that write has to start dconf-service.
+Wants=dconf.service
+After=gnome-session.target dconf.service
 
 [Service]
 Type=simple
