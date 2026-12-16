@@ -6,5 +6,7 @@ ubuntu-desktop-init-session (0.1) UNRELEASED; urgency=medium
     Set the sticky bit so the snap cannot remove or replace installer files.
   * Make sure the session user's dconf database exists and unset the
     session's DCONF_PROFILE for the snap, which cannot see the host profile.
+  * Start dconf.service before the snap, since dbus-daemon's AppArmor
+    mediation denies the confined snap's first write if it has to activate it.
 
  -- Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>  Tue, 01 Dec 2026 00:00:00 +0000
