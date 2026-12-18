@@ -4,7 +4,7 @@ ubuntu-desktop-init-session (0.1) UNRELEASED; urgency=medium
   * Depend on provd for the daemon that the session launches.
   * Create /var/log/installer and grant the initial-setup snap write access.
     Set the sticky bit so the snap cannot remove or replace installer files.
-  * Make sure the session user's dconf database exists and unset the
+  * Create the session user's empty dconf database at launch and unset the
     session's DCONF_PROFILE for the snap, which cannot see the host profile.
   * Order the session after dconf.service, since dbus-daemon's AppArmor
     mediation denies the confined snap's first write if it has to activate it.

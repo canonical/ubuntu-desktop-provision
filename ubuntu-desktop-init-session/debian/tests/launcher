@@ -53,8 +53,10 @@ test -d "$home/.cache"
 # The snap falls back to the default profile; provd keeps the session profile.
 test "$(cat "$home/dconf-profile-env")" = unset
 test "$(cat "$home/provd-dconf-profile-env")" = gnome-initial-setup
-test -s "$home/.config/dconf/user"
-cmp -s "$home/.config/dconf/user" /usr/share/ubuntu-desktop-init-session/empty-user-db
+test "$(head -c 8 "$home/.config/dconf/user")" = GVariant
+test "$(stat -c %a "$home/.config/dconf/user")" = 600
+printf 'user-db:user\n' > "$tmp/dconf-profile"
+test -z "$(XDG_CONFIG_HOME=$home/.config DCONF_PROFILE=$tmp/dconf-profile dconf dump /)"
 
 # An existing user dconf database is kept.
 home=$tmp/home-existing

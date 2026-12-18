@@ -13,13 +13,14 @@ fi
 
 mkdir -p "$HOME/desktop-provision" "$HOME/.cache"
 
-# The session user's home is new on every boot. Make sure the user database
-# exists so the snap's desktop-launch links it into the snap's data directory
-# before dconf-service first writes it.
+# The session user's home is new on every boot, and dconf-service only creates
+# the user database on the first change. Create an empty one now so the snap's
+# desktop-launch links it into the snap's data directory.
 mkdir -p "$HOME/.config/dconf"
 if [ ! -s "$HOME/.config/dconf/user" ]; then
-	install -m 600 /usr/share/ubuntu-desktop-init-session/empty-user-db \
-		"$HOME/.config/dconf/user"
+	empty=$(mktemp -d)
+	(umask 077 && dconf compile "$HOME/.config/dconf/user" "$empty")
+	rmdir "$empty"
 fi
 
 "$UDIS_PROVD" &
