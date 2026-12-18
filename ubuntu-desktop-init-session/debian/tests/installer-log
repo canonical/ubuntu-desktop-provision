@@ -1,0 +1,83 @@
+#!/bin/sh
+set -eu
+
+conf=/usr/lib/tmpfiles.d/ubuntu-desktop-init-session.conf
+dir=/var/log/installer
+backup=
+dir_created=no
+
+cleanup()
+{
+	if [ -n "$backup" ] && [ -d "$backup/installer" ]; then
+		rm -rf "$dir"
+		cp -a "$backup/installer" "$dir"
+	elif [ "$dir_created" = yes ]; then
+		rm -rf "$dir"
+	fi
+	if [ -n "$backup" ]; then
+		rm -rf "$backup"
+	fi
+}
+trap cleanup EXIT
+
+systemd-sysusers
+getent group adm >/dev/null
+gid=$(getent group gnome-initial-setup | cut -d: -f3)
+test -n "$gid"
+
+if [ -e "$dir" ]; then
+	backup=$(mktemp -d)
+	cp -a "$dir" "$backup/installer"
+else
+	dir_created=yes
+fi
+
+# New image or first boot: create the directory with installer permissions
+# plus the sticky bit and grant the dynamic session group write access.
+rm -rf "$dir"
+systemd-tmpfiles --create "$conf"
+test "$(stat -c '%a %U:%G' "$dir")" = "1770 root:adm"
+getfacl -p "$dir" | grep -Fxq 'group:gnome-initial-setup:rwx'
+
+# The session can create and rotate its own log without gaining read access to
+# root-only installer logs, and cannot remove or replace them.
+touch "$dir/root-owned.log"
+chown root:root "$dir/root-owned.log"
+chmod 600 "$dir/root-owned.log"
+setpriv --reuid=65534 --regid="$gid" --clear-groups -- sh -c '
+set -eu
+touch "$1/snap.log"
+ln -s snap.log.1 "$1/session.log"
+mv "$1/session.log" "$1/session.log.1"
+if cat "$1/root-owned.log" >/dev/null 2>&1; then
+	echo "snap group can read root-only installer log" >&2
+	exit 1
+fi
+if rm -f "$1/root-owned.log" 2>/dev/null; then
+	echo "snap group can remove root-owned installer log" >&2
+	exit 1
+fi
+if mv "$1/root-owned.log" "$1/moved.log" 2>/dev/null; then
+	echo "snap group can rename root-owned installer log" >&2
+	exit 1
+fi
+if mv -f "$1/snap.log" "$1/root-owned.log" 2>/dev/null; then
+	echo "snap group can replace root-owned installer log" >&2
+	exit 1
+fi
+' sh "$dir"
+test "$(stat -c '%U:%G' "$dir/root-owned.log")" = root:root
+
+# Re-running tmpfiles on an installer-created directory is idempotent and
+# keeps the installer ownership and existing files.
+rm -rf "$dir"
+mkdir -m 0770 "$dir"
+chown root:adm "$dir"
+touch "$dir/existing.log"
+systemd-tmpfiles --create "$conf"
+systemd-tmpfiles --create "$conf"
+test "$(stat -c '%a %U:%G' "$dir")" = "1770 root:adm"
+test -f "$dir/existing.log"
+getfacl -p "$dir" | grep -Fxq 'group:gnome-initial-setup:rwx'
+
+echo OK

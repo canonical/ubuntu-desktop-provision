@@ -9,3 +9,7 @@ Restrictions: needs-root, allow-stderr
 Tests: launcher
 Depends: @, python3
 Restrictions: allow-stderr
+
+Tests: installer-log
+Depends: @, acl, systemd, util-linux
+Restrictions: needs-root, allow-stderr

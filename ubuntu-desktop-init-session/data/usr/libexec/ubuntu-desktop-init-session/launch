@@ -6,11 +6,21 @@ UDIS_PROVD=${UDIS_PROVD:-/usr/libexec/provd}
 UDIS_SNAP=${UDIS_SNAP:-/snap/bin/ubuntu-desktop-init}
 UDIS_WAIT_SECONDS=${UDIS_WAIT_SECONDS:-30}
 
-mkdir -p "$HOME/desktop-provision" "$HOME/.cache"
-
 if [ ! -x "$UDIS_SNAP" ]; then
 	echo "ubuntu-desktop-init snap is not available: $UDIS_SNAP" >&2
 	exit 1
+fi
+
+mkdir -p "$HOME/desktop-provision" "$HOME/.cache"
+
+# The session user's home is new on every boot, and dconf-service only creates
+# the user database on the first change. Create an empty one now so the snap's
+# desktop-launch links it into the snap's data directory.
+mkdir -p "$HOME/.config/dconf"
+if [ ! -s "$HOME/.config/dconf/user" ]; then
+	empty=$(mktemp -d)
+	(umask 077 && dconf compile "$HOME/.config/dconf/user" "$empty")
+	rmdir "$empty"
 fi
 
 "$UDIS_PROVD" &
@@ -37,4 +47,8 @@ while [ ! -S "$HOME/desktop-provision/init.socket" ]; do
 done
 
 trap - 0 1 2 3 15
+# The session's dconf profile is not visible inside the confined snap. Without
+# DCONF_PROFILE the snap falls back to the default user-db:user profile, while
+# provd keeps the session profile and its file-db.
+unset DCONF_PROFILE
 exec "$UDIS_SNAP"
