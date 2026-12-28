@@ -22,7 +22,7 @@ dependencies:
   ubuntu_init: ^0.1.0
   ubuntu_provision: ^0.1.0
   ubuntu_service: ^0.4.0
-  ubuntu_test: ^0.2.2
+  ubuntu_test: ^0.3.0
   ubuntu_utils: ^0.1.0
   ubuntu_wizard: ^0.1.0
   yaru: ^10.2.0

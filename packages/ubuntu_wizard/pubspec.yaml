@@ -23,5 +23,5 @@ dev_dependencies:
   # html 0.15.7 removed query_selector's matches(), which flutter_html 3.0.0 still calls
   html: '>=0.15.4 <0.15.7'
   ubuntu_lints: ^0.4.0
-  ubuntu_test: ^0.2.2
+  ubuntu_test: ^0.3.0
   yaru_test: ^0.3.0
