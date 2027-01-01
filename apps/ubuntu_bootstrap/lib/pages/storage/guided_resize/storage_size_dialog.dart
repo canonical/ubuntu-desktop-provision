@@ -78,12 +78,22 @@ class StorageSizeDialog extends StatelessWidget {
       contentPadding: const EdgeInsets.all(kYaruPagePadding),
       actionsPadding: const EdgeInsets.all(kYaruPagePadding),
       buttonPadding: EdgeInsets.zero,
-      content: CallbackShortcuts(
-        bindings: {
-          if (canAccept)
-            const SingleActivator(LogicalKeyboardKey.enter): () {
-              Navigator.of(context).pop(size);
-            },
+      content: Focus(
+        canRequestFocus: false,
+        skipTraversal: true,
+        onKeyEvent: (node, event) {
+          final focusedContext = FocusManager.instance.primaryFocus?.context;
+          final editingSize =
+              focusedContext?.findAncestorWidgetOfExactType<EditableText>() !=
+                  null;
+          if (canAccept &&
+              editingSize &&
+              event is KeyDownEvent &&
+              event.logicalKey == LogicalKeyboardKey.enter) {
+            Navigator.of(context).pop(size);
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
         },
         child: FormLayout(
           rowSpacing: kWizardSpacing,
